@@ -12152,14 +12152,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 367659804791791592, guid: 3682a0ecdb5a584429873091dcd18863, type: 3}
-      propertyPath: healthText
-      value: 
-      objectReference: {fileID: 114131164}
-    - target: {fileID: 367659804791791592, guid: 3682a0ecdb5a584429873091dcd18863, type: 3}
-      propertyPath: healthSlider
-      value: 
-      objectReference: {fileID: 1883185464}
-    - target: {fileID: 367659804791791592, guid: 3682a0ecdb5a584429873091dcd18863, type: 3}
       propertyPath: deathParticleLife
       value: 2
       objectReference: {fileID: 0}
@@ -18272,9 +18264,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e8e727a1c60bcd64bbea6a2dabc161ec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerCombatUI
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerProgressUI
   playerCombat: {fileID: 1358217532}
-  playerController: {fileID: 1358217543}
+  playerStats: {fileID: 0}
   expSlider: {fileID: 1830991392}
   levelText: {fileID: 2089239037}
   expText: {fileID: 1130039762}
@@ -20347,6 +20339,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1883185463}
   - component: {fileID: 1883185464}
+  - component: {fileID: 1883185465}
   m_Layer: 5
   m_Name: PlayerHealthBar
   m_TagString: Untagged
@@ -20430,6 +20423,21 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1883185465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1883185462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96130e097e854ae295a96f31ebca2ba4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthUI
+  playerHealth: {fileID: 1358217544}
+  healthSlider: {fileID: 1883185464}
+  healthText: {fileID: 114131164}
 --- !u!1 &1938345260
 GameObject:
   m_ObjectHideFlags: 0

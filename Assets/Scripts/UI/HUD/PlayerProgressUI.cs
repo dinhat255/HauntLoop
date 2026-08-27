@@ -1,8 +1,8 @@
-﻿using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
-public class PlayerCombatUI : MonoBehaviour
+public class PlayerProgressUI : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private PlayerCombat playerCombat;
@@ -17,19 +17,13 @@ public class PlayerCombatUI : MonoBehaviour
 
     private void Awake()
     {
-        if (playerCombat == null)
-        {
-            playerCombat = GetComponentInParent<PlayerCombat>();
-        }
-
-        if (playerStats == null)
-        {
-            playerStats = GetComponentInParent<PlayerStats>();
-        }
+        ResolveReferences();
     }
 
     private void OnEnable()
     {
+        ResolveReferences();
+
         if (playerCombat != null)
         {
             playerCombat.StatsChanged += RefreshUI;
@@ -60,6 +54,29 @@ public class PlayerCombatUI : MonoBehaviour
         }
     }
 
+    private void ResolveReferences()
+    {
+        if (playerCombat == null)
+        {
+            playerCombat = GetComponentInParent<PlayerCombat>();
+        }
+
+        if (playerCombat == null)
+        {
+            playerCombat = FindFirstObjectByType<PlayerCombat>();
+        }
+
+        if (playerStats == null)
+        {
+            playerStats = GetComponentInParent<PlayerStats>();
+        }
+
+        if (playerStats == null)
+        {
+            playerStats = FindFirstObjectByType<PlayerStats>();
+        }
+    }
+
     private void InitializeExpUI()
     {
         if (expSlider == null || playerCombat == null)
@@ -69,6 +86,7 @@ public class PlayerCombatUI : MonoBehaviour
 
         expSlider.minValue = 0;
         expSlider.maxValue = playerCombat.ExpToNextLevel;
+        expSlider.interactable = false;
     }
 
     private void RefreshUI()
@@ -80,6 +98,7 @@ public class PlayerCombatUI : MonoBehaviour
 
         if (expSlider != null)
         {
+            expSlider.maxValue = playerCombat.ExpToNextLevel;
             expSlider.value = playerCombat.CurrentEXP;
         }
 

@@ -63,12 +63,14 @@ ProjectSettings/     Unity editor, build, input, physics, and render settings
 - `Assets/Scripts/Enemy/EnemyAI.cs` - enemy movement, attack timing, damage, death, VFX, and EXP drops
 - `Assets/Scripts/Player/Core/PlayerController.cs` - player input, movement, facing, animation parameters, and movement SFX state
 - `Assets/Scripts/Player/Combat/PlayerCombat.cs` - EXP collection, level-up, damage scaling, healing, and stat-change events
-- `Assets/Scripts/Player/Combat/PlayerHealth.cs` - health UI, damage, invulnerability, death routine, and death event
+- `Assets/Scripts/Player/Combat/PlayerHealth.cs` - gameplay health state, damage, invulnerability, death routine, and health/death events
 - `Assets/Scripts/Player/Weapons/WeaponHolder.cs` - current weapon ownership, attack input, aim direction, and equip flow
 - `Assets/Scripts/Player/Weapons/WeaponBase.cs` - shared runtime base class for reusable weapons
 - `Assets/Scripts/Player/Weapons/WeaponData.cs` - ScriptableObject config for weapon identity, damage multiplier, cooldown, range, and knockback
 - `Assets/Scripts/Player/Weapons/SwordWeapon.cs` - sword-specific animation, slash pooling, slash flip events, and hitbox activation
 - `Assets/Scripts/Player/Weapons/WeaponHitbox.cs` - player weapon collision and per-swing enemy hit tracking
+- `Assets/Scripts/UI/HUD/PlayerHealthUI.cs` - HUD health slider/text bound to `PlayerHealth`
+- `Assets/Scripts/UI/HUD/PlayerProgressUI.cs` - HUD EXP, level, damage, and speed display
 - `Assets/Scripts/UI/SaveManager.cs` - local top-five score persistence through `PlayerPrefs`
 - `Assets/Scripts/Audio/AudioManager.cs` - persistent scene-aware music and SFX playback
 

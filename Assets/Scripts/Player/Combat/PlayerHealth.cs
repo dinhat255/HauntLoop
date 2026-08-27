@@ -1,17 +1,12 @@
-﻿using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
 using System;
+using UnityEngine;
 
 [RequireComponent(typeof(PlayerStats))]
 public class PlayerHealth : MonoBehaviour
 {
     private float currentHealth;
+    public float CurrentHealth => currentHealth;
     public float MaxHealth => playerStats.MaxHealth;
-
-    [Header("UI")]
-    public Slider healthSlider;
-    public TextMeshProUGUI healthText;
 
     [Header("Hit Effect")]
     public float invulnerableTime = 0.5f;
@@ -32,6 +27,7 @@ public class PlayerHealth : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private Color originalColor;
 
+    public event Action<float, float> HealthChanged;
     public event Action PlayerDied;
 
     private void Awake()
@@ -50,7 +46,6 @@ public class PlayerHealth : MonoBehaviour
     private void Start()
     {
         currentHealth = MaxHealth;
-        SetupHealthUI();
 
         spriteRenderer = GetComponent<SpriteRenderer>();
         if (spriteRenderer == null)
@@ -63,7 +58,7 @@ public class PlayerHealth : MonoBehaviour
             originalColor = spriteRenderer.color;
         }
 
-        UpdateHealthText();
+        NotifyHealthChanged();
     }
 
     private void OnDisable()
@@ -83,13 +78,7 @@ public class PlayerHealth : MonoBehaviour
 
         currentHealth -= damageAmount;
         currentHealth = Mathf.Clamp(currentHealth, 0, MaxHealth);
-
-        if (healthSlider != null)
-        {
-            healthSlider.value = currentHealth;
-        }
-
-        UpdateHealthText();
+        NotifyHealthChanged();
 
         if (AudioManager.Instance != null)
         {
@@ -211,52 +200,20 @@ public class PlayerHealth : MonoBehaviour
         isInvulnerable = false;
     }
 
-    private void SetupHealthUI()
-    {
-        if (healthSlider == null)
-        {
-            return;
-        }
-
-        healthSlider.minValue = 0f;
-        healthSlider.maxValue = MaxHealth;
-        healthSlider.value = currentHealth;
-        healthSlider.interactable = false;
-    }
-
     private void RefreshFromStats()
     {
         currentHealth = Mathf.Clamp(currentHealth, 0, MaxHealth);
-
-        if (healthSlider != null)
-        {
-            healthSlider.maxValue = MaxHealth;
-            healthSlider.value = currentHealth;
-        }
-
-        UpdateHealthText();
+        NotifyHealthChanged();
     }
 
-    private void UpdateHealthText()
+    private void NotifyHealthChanged()
     {
-        if (healthText != null)
-        {
-            int cur = Mathf.RoundToInt(currentHealth);
-            int max = Mathf.RoundToInt(MaxHealth);
-            healthText.text = cur + " / " + max;
-        }
+        HealthChanged?.Invoke(currentHealth, MaxHealth);
     }
 
     public void Heal(float amount)
     {
         currentHealth = Mathf.Clamp(currentHealth + amount, 0, MaxHealth);
-
-        if (healthSlider != null)
-        {
-            healthSlider.value = currentHealth;
-        }
-
-        UpdateHealthText();
+        NotifyHealthChanged();
     }
-
 }
