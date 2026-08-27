@@ -148,7 +148,7 @@ GameObject:
   - component: {fileID: 3097094398727596307}
   - component: {fileID: 5382025867571971105}
   m_Layer: 0
-  m_Name: MainPlayer
+  m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -315,7 +315,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c87868b494dc656499b4e02e53004b5a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MainPlayerController
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
 --- !u!95 &3105189184816325250
 Animator:
   serializedVersion: 7

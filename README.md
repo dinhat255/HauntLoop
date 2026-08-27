@@ -61,10 +61,10 @@ ProjectSettings/     Unity editor, build, input, physics, and render settings
 - `Assets/Scripts/GameManager.cs` - HUD refresh, timer, wave transition UI, game-over flow, restart/menu navigation
 - `Assets/Scripts/Enemy/EnemyManager.cs` - wave lifecycle, spawn timing, enemy unlocks, scaling, and enemy/EXP pool setup
 - `Assets/Scripts/Enemy/EnemyAI.cs` - enemy movement, attack timing, damage, death, VFX, and EXP drops
-- `Assets/Scripts/MainPlayer/MainPlayerController.cs` - player input, movement, facing, animation parameters, and movement SFX state
-- `Assets/Scripts/MainPlayer/PlayerCombat.cs` - EXP collection, level-up, damage scaling, healing, and stat-change events
-- `Assets/Scripts/MainPlayer/PlayerHealth.cs` - health UI, damage, invulnerability, death routine, and death event
-- `Assets/Scripts/MainPlayer/Sword.cs` - attack input, weapon rotation, slash pooling, slash flip events, and hitbox activation
+- `Assets/Scripts/Player/PlayerController.cs` - player input, movement, facing, animation parameters, and movement SFX state
+- `Assets/Scripts/Player/PlayerCombat.cs` - EXP collection, level-up, damage scaling, healing, and stat-change events
+- `Assets/Scripts/Player/PlayerHealth.cs` - health UI, damage, invulnerability, death routine, and death event
+- `Assets/Scripts/Player/Sword.cs` - attack input, weapon rotation, slash pooling, slash flip events, and hitbox activation
 - `Assets/Scripts/UI/SaveManager.cs` - local top-five score persistence through `PlayerPrefs`
 - `Assets/Scripts/Audio/AudioManager.cs` - persistent scene-aware music and SFX playback
 

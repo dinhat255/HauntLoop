@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 [DefaultExecutionOrder(10000)]
 public class CameraFollow2D : MonoBehaviour
@@ -28,7 +28,7 @@ public class CameraFollow2D : MonoBehaviour
     {
         if (target == null)
         {
-            MainPlayerController player = FindFirstObjectByType<MainPlayerController>();
+            PlayerController player = FindFirstObjectByType<PlayerController>();
             if (player != null)
             {
                 target = player.transform;

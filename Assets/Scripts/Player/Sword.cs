@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 
@@ -11,9 +11,9 @@ public class Sword : MonoBehaviour
     [SerializeField] private Transform weaponCollider;
     [SerializeField] private int slashPoolPrewarm = 8;
 
-    private MainPlayerInput playerControls;
+    private PlayerInput playerControls;
     private Animator animatorRef;
-    private MainPlayerController playerController;
+    private PlayerController playerController;
     private ActiveWeapon activeWeapon;
     private Camera mainCamera;
 
@@ -24,10 +24,10 @@ public class Sword : MonoBehaviour
 
     private void Awake()
     {
-        playerController = GetComponentInParent<MainPlayerController>();
+        playerController = GetComponentInParent<PlayerController>();
         activeWeapon = GetComponentInParent<ActiveWeapon>();
         animatorRef = GetComponent<Animator>();
-        playerControls = new MainPlayerInput();
+        playerControls = new PlayerInput();
         mainCamera = Camera.main;
 
         if (slashAnimPrefab == null)

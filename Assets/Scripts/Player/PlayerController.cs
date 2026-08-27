@@ -1,7 +1,7 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 [RequireComponent(typeof(PlayerStats))]
-public class MainPlayerController : MonoBehaviour
+public class PlayerController : MonoBehaviour
 {
     private const string MoveXParam = "moveX";
     private const string MoveYParam = "moveY";
@@ -16,7 +16,7 @@ public class MainPlayerController : MonoBehaviour
     public float CurrentMoveSpeed => playerStats.MoveSpeed;
 
     private PlayerStats playerStats;
-    private MainPlayerInput playerControls;
+    private PlayerInput playerControls;
     private Vector2 movement;
     private Rigidbody2D rb;
     private Animator animatorRef;
@@ -27,7 +27,7 @@ public class MainPlayerController : MonoBehaviour
 
     private void Awake()
     {
-        playerControls = new MainPlayerInput();
+        playerControls = new PlayerInput();
         rb = GetComponent<Rigidbody2D>();
         animatorRef = GetComponent<Animator>();
         spriteRendererRef = GetComponent<SpriteRenderer>();

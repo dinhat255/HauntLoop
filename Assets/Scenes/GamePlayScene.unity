@@ -12237,7 +12237,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3911095356620139871, guid: 3682a0ecdb5a584429873091dcd18863, type: 3}
       propertyPath: m_Name
-      value: MainPlayer
+      value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 3946135887364685328, guid: 3682a0ecdb5a584429873091dcd18863, type: 3}
       propertyPath: m_Layer
@@ -19130,7 +19130,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c87868b494dc656499b4e02e53004b5a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MainPlayerController
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
 --- !u!114 &1358217544 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 367659804791791592, guid: 3682a0ecdb5a584429873091dcd18863, type: 3}

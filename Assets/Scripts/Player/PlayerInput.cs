@@ -1,19 +1,19 @@
-﻿
+
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Utilities;
 
-public partial class @MainPlayerInput: IInputActionCollection2, IDisposable
+public partial class @PlayerInput: IInputActionCollection2, IDisposable
 {
     public InputActionAsset asset { get; }
 
-    public @MainPlayerInput()
+    public @PlayerInput()
     {
         asset = InputActionAsset.FromJson(@"{
     ""version"": 1,
-    ""name"": ""MainPlayerInput"",
+    ""name"": ""PlayerInput"",
     ""maps"": [
         {
             ""name"": ""Movement"",
@@ -124,10 +124,10 @@ public partial class @MainPlayerInput: IInputActionCollection2, IDisposable
         m_Combat_Attack = m_Combat.FindAction("Attack", throwIfNotFound: true);
     }
 
-    ~@MainPlayerInput()
+    ~@PlayerInput()
     {
-        UnityEngine.Debug.Assert(!m_Movement.enabled, "This will cause a leak and performance issues, MainPlayerInput.Movement.Disable() has not been called.");
-        UnityEngine.Debug.Assert(!m_Combat.enabled, "This will cause a leak and performance issues, MainPlayerInput.Combat.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_Movement.enabled, "This will cause a leak and performance issues, PlayerInput.Movement.Disable() has not been called.");
+        UnityEngine.Debug.Assert(!m_Combat.enabled, "This will cause a leak and performance issues, PlayerInput.Combat.Disable() has not been called.");
     }
 
     public void Dispose()
@@ -191,9 +191,9 @@ public partial class @MainPlayerInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_Movement_Move;
     public struct MovementActions
     {
-        private @MainPlayerInput m_Wrapper;
+        private @PlayerInput m_Wrapper;
 
-        public MovementActions(@MainPlayerInput wrapper) { m_Wrapper = wrapper; }
+        public MovementActions(@PlayerInput wrapper) { m_Wrapper = wrapper; }
         public InputAction @Move => m_Wrapper.m_Movement_Move;
         public InputActionMap Get() { return m_Wrapper.m_Movement; }
         public void Enable() { Get().Enable(); }
@@ -237,9 +237,9 @@ public partial class @MainPlayerInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_Combat_Attack;
     public struct CombatActions
     {
-        private @MainPlayerInput m_Wrapper;
+        private @PlayerInput m_Wrapper;
 
-        public CombatActions(@MainPlayerInput wrapper) { m_Wrapper = wrapper; }
+        public CombatActions(@PlayerInput wrapper) { m_Wrapper = wrapper; }
         public InputAction @Attack => m_Wrapper.m_Combat_Attack;
         public InputActionMap Get() { return m_Wrapper.m_Combat; }
         public void Enable() { Get().Enable(); }
