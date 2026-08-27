@@ -97,3 +97,12 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# Unity recovery/autosave scenes
+/[Aa]ssets/_Recovery/
+
+# Visual Studio generated solution format
+*.slnx
+
+# Local notes / personal scratch files
+HR_Interview_Questions_HauntLoop.txt

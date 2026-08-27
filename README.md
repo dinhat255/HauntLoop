@@ -1,24 +1,100 @@
 # HauntLoop: Endless Waves
 
+HauntLoop: Endless Waves is a Halloween-themed 2D survival arena prototype built in Unity. The player survives escalating enemy waves, fights with a sword slash, collects EXP gems, levels up during a run, and records high scores on a local leaderboard.
+
 ## Overview
 
-- Unity 6.0.2f1 project that prototypes a Halloween-themed 2D survival arena with melee combat, EXP progression, and scalable enemy waves.
-- Designed for tight gameplay loops, responsive UI, atmospheric audio, and performance-safe VFX using pooling.
+- Engine: Unity `6000.2.4f1`
+- Render stack: Universal Render Pipeline, 2D renderer workflow
+- Genre: 2D endless survival arena
+- Input: Unity Input System
+- UI: Unity UI and TextMesh Pro
+- Main scenes:
+  - `Assets/Scenes/MenuScene.unity`
+  - `Assets/Scenes/GamePlayScene.unity`
 
 ## Play & Demo
 
-[https://dinhat255.itch.io/hauntloopendlesswaves](https://dinhat255.itch.io/hauntloopendlesswaves)
+- Itch.io: <https://dinhat255.itch.io/hauntloopendlesswaves>
 
-## Highlights
+## Core Loop
 
-- **Core gameplay loop**: player movement, sword melee combat, **enemy AI**, EXP pickups, and progressive wave scaling.
-- **Performance optimization**: **object pooling** for enemies, EXP gems, and VFX to reduce allocations and avoid GC spikes during intense combat.
-- **UI & audio systems**: HUD, **leaderboard**, tutorial overlay, pause/menu, FPS counter, and an **Audio Manager** with state-based BGM/SFX transitions.
-- **Scalable architecture**: structured scenes, **prefabs**, **animation controllers**, and assets for modular Halloween content.
-- **Version control**: **Git** workflow (feature → develop → main) with clean commit history.
+1. Start from the main menu.
+2. Move around the arena and aim attacks with the mouse.
+3. Defeat Halloween enemies with sword slashes.
+4. Collect EXP gems dropped by enemies.
+5. Level up to gain health, damage, and movement speed.
+6. Survive progressively larger and harder waves.
+7. Save the final score and survival time after game over.
 
-## Tech stack
+## Implemented Features
 
-- Unity 6.0.2f1 (URP, Tilemap, physics-driven collisions)
-- C# + Unity Input System + TextMesh Pro
-- Git workflow (feature → develop → main)
+- Player movement, mouse-facing, melee combat, slash animation, and weapon hitbox handling
+- Player health, invulnerability flash, death VFX, game-over flow, and score saving
+- Enemy spawning by wave, timed enemy unlocks, difficulty scaling, enemy AI, attack hitboxes, and EXP drops
+- Object pooling for enemies, EXP gems, slash effects, and enemy hit particles
+- HUD for wave, timer, points, health, level, EXP, damage, and speed
+- Menu, tutorial overlay, pause toggle, FPS counter, and local leaderboard
+- Scene-aware audio manager for menu/gameplay music and SFX
+
+## Project Structure
+
+```text
+Assets/
+  Anim/              Animation assets and controllers
+  Art/               Game art assets
+  Audio/             Music and sound assets
+  Prefabs/           Player, enemy, UI, VFX, and gameplay prefabs
+  Resources/         Runtime-loaded Unity resources
+  Scenes/            MenuScene and GamePlayScene
+  Scripts/           Game-owned C# runtime code
+  Settings/          URP and project rendering settings
+  SimplePixelUI/     Imported UI/font assets
+  TextMesh Pro/      TextMesh Pro resources
+  Tilemap/           Tilemap palettes and tiles
+Packages/            Unity package manifest and lock file
+ProjectSettings/     Unity editor, build, input, physics, and render settings
+```
+
+## Important Scripts
+
+- `Assets/Scripts/GameManager.cs` - HUD refresh, timer, wave transition UI, game-over flow, restart/menu navigation
+- `Assets/Scripts/Enemy/EnemyManager.cs` - wave lifecycle, spawn timing, enemy unlocks, scaling, and enemy/EXP pool setup
+- `Assets/Scripts/Enemy/EnemyAI.cs` - enemy movement, attack timing, damage, death, VFX, and EXP drops
+- `Assets/Scripts/MainPlayer/MainPlayerController.cs` - player input, movement, facing, animation parameters, and movement SFX state
+- `Assets/Scripts/MainPlayer/PlayerCombat.cs` - EXP collection, level-up, damage scaling, healing, and stat-change events
+- `Assets/Scripts/MainPlayer/PlayerHealth.cs` - health UI, damage, invulnerability, death routine, and death event
+- `Assets/Scripts/MainPlayer/Sword.cs` - attack input, weapon rotation, slash pooling, slash flip events, and hitbox activation
+- `Assets/Scripts/UI/SaveManager.cs` - local top-five score persistence through `PlayerPrefs`
+- `Assets/Scripts/Audio/AudioManager.cs` - persistent scene-aware music and SFX playback
+
+## Development Setup
+
+1. Open the project folder in Unity Hub.
+2. Use Unity `6000.2.4f1` or a compatible Unity 6 editor.
+3. Open `Assets/Scenes/MenuScene.unity` or `Assets/Scenes/GamePlayScene.unity`.
+4. Let Unity restore packages from `Packages/manifest.json`.
+5. Press Play in the editor.
+
+## Validation
+
+For code or documentation changes, prefer the closest practical validation:
+
+- Open the project in Unity and wait for script compilation.
+- Check the Console for C# compile errors and missing serialized references.
+- Play `MenuScene` to confirm menu navigation.
+- Play `GamePlayScene` to confirm movement, attack, enemy spawning, EXP pickup, level-up, pause, game over, and leaderboard save.
+- For documentation-only edits, confirm Markdown renders cleanly.
+
+## Future Development Ideas
+
+- Level-up upgrade selection instead of automatic stat gains
+- Modular weapon system for new weapons such as wand, aura, bomb, or scythe
+- Boss waves every few waves
+- Enemy-specific roles and attack patterns
+- Pickup radius, dash, damage popups, screen shake, and stronger hit feedback
+- Meta progression and unlockable characters
+
+## Notes
+
+Generated Unity folders such as `Library/`, `Temp/`, `Logs/`, `obj/`, and local IDE folders are not source-of-truth project content. Avoid editing them unless a task explicitly requires it.
