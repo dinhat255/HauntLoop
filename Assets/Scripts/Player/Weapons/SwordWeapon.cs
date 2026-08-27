@@ -58,6 +58,7 @@ public class SwordWeapon : WeaponBase
         }
 
         isAttacking = true;
+        AimHitbox(aimDirection);
         animatorRef.SetTrigger(AttackTrigger);
         weaponHitbox.EnableHitbox(GetDamage());
         slashAnim.transform.SetPositionAndRotation(slashAnimSpawnPoint.position, Quaternion.identity);
@@ -147,6 +148,17 @@ public class SwordWeapon : WeaponBase
         }
 
         return CreateSlashAnimInstance();
+    }
+
+    private void AimHitbox(Vector2 aimDirection)
+    {
+        if (weaponHitbox == null || aimDirection.sqrMagnitude <= 0.0001f)
+        {
+            return;
+        }
+
+        float angle = Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg;
+        weaponHitbox.transform.rotation = Quaternion.Euler(0f, 0f, angle);
     }
 
     private void ReturnSlashAnimToPool(GameObject slashObject)

@@ -118,8 +118,7 @@ public class WeaponHolder : MonoBehaviour
         float angle = Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg;
         bool facingLeft = aimDirection.x < 0f;
 
-        transform.rotation = facingLeft
-            ? Quaternion.Euler(0f, -180f, angle)
-            : Quaternion.Euler(0f, 0f, angle);
+        transform.rotation = Quaternion.Euler(0f, 0f, angle);
+        transform.localScale = new Vector3(1f, facingLeft ? -1f : 1f, 1f);
     }
 }
