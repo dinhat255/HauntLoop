@@ -6,21 +6,22 @@ public class WeaponHitbox : MonoBehaviour
     public float damage = 1f;
 
     private readonly HashSet<EnemyAI> alreadyHitEnemies = new HashSet<EnemyAI>();
-    private PlayerCombat playerCombat;
 
     private void Awake()
     {
-        playerCombat = GetComponentInParent<PlayerCombat>();
+        gameObject.SetActive(false);
     }
 
-    private void OnEnable()
+    public void EnableHitbox(float damageAmount)
     {
+        damage = damageAmount;
         alreadyHitEnemies.Clear();
+        gameObject.SetActive(true);
+    }
 
-        if (playerCombat != null)
-        {
-            damage = playerCombat.CurrentDamage;
-        }
+    public void DisableHitbox()
+    {
+        gameObject.SetActive(false);
     }
 
     private void OnTriggerEnter2D(Collider2D other)

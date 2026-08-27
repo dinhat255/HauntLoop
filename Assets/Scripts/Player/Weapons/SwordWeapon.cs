@@ -1,34 +1,25 @@
-using UnityEngine;
-using UnityEngine.InputSystem;
 using System.Collections.Generic;
+using UnityEngine;
 
-public class Sword : MonoBehaviour
+public class SwordWeapon : WeaponBase
 {
     private const string AttackTrigger = "Attack";
 
     [SerializeField] private GameObject slashAnimPrefab;
     [SerializeField] private Transform slashAnimSpawnPoint;
-    [SerializeField] private Transform weaponCollider;
+    [SerializeField] private WeaponHitbox weaponHitbox;
     [SerializeField] private int slashPoolPrewarm = 8;
 
-    private PlayerInput playerControls;
     private Animator animatorRef;
     private PlayerController playerController;
-    private ActiveWeapon activeWeapon;
-    private Camera mainCamera;
-
     private bool isAttacking = false;
-
     private GameObject slashAnim;
     private readonly Queue<GameObject> slashPool = new Queue<GameObject>();
 
     private void Awake()
     {
         playerController = GetComponentInParent<PlayerController>();
-        activeWeapon = GetComponentInParent<ActiveWeapon>();
         animatorRef = GetComponent<Animator>();
-        playerControls = new PlayerInput();
-        mainCamera = Camera.main;
 
         if (slashAnimPrefab == null)
         {
@@ -43,66 +34,47 @@ public class Sword : MonoBehaviour
         }
     }
 
-    private void OnEnable()
+    protected override bool CanAttack()
     {
-        playerControls.Enable();
-        playerControls.Combat.Attack.started += OnAttackStarted;
+        return base.CanAttack() &&
+            !isAttacking &&
+            slashAnimPrefab != null &&
+            slashAnimSpawnPoint != null &&
+            weaponHitbox != null &&
+            animatorRef != null;
     }
 
-    private void OnDisable()
+    protected override bool Attack(Vector2 aimDirection)
     {
-        playerControls.Combat.Attack.started -= OnAttackStarted;
-        playerControls.Disable();
-    }
-
-    private void OnDestroy()
-    {
-        playerControls.Dispose();
-    }
-
-    private void Update()
-    {
-        if (Time.timeScale == 0f) return;
-
-        MouseFollowWithOffset();
-    }
-
-    private void Attack()
-    {
-        if (isAttacking)
+        if (!CanAttack())
         {
-            return;
-        }
-
-        if (slashAnimPrefab == null || slashAnimSpawnPoint == null)
-        {
-            return;
+            return false;
         }
 
         slashAnim = RentSlashAnim();
         if (slashAnim == null)
         {
-            return;
+            return false;
         }
 
         isAttacking = true;
         animatorRef.SetTrigger(AttackTrigger);
-        weaponCollider.gameObject.SetActive(true);
+        weaponHitbox.EnableHitbox(GetDamage());
         slashAnim.transform.SetPositionAndRotation(slashAnimSpawnPoint.position, Quaternion.identity);
         slashAnim.SetActive(true);
-    }
 
-    private void OnAttackStarted(InputAction.CallbackContext _)
-    {
-        Attack();
+        return true;
     }
 
     public void DoneAttackingAnimEvent()
     {
-        weaponCollider.gameObject.SetActive(false);
+        if (weaponHitbox != null)
+        {
+            weaponHitbox.DisableHitbox();
+        }
+
         isAttacking = false;
     }
-
 
     public void SwingUpFlipAnimEvent()
     {
@@ -118,7 +90,7 @@ public class Sword : MonoBehaviour
             sprite.flipX = false;
         }
 
-        if (playerController.FacingLeft && sprite != null)
+        if (playerController != null && playerController.FacingLeft && sprite != null)
         {
             sprite.flipX = true;
         }
@@ -138,7 +110,7 @@ public class Sword : MonoBehaviour
             sprite.flipX = false;
         }
 
-        if (playerController.FacingLeft && sprite != null)
+        if (playerController != null && playerController.FacingLeft && sprite != null)
         {
             sprite.flipX = true;
         }
@@ -186,29 +158,5 @@ public class Sword : MonoBehaviour
 
         slashObject.SetActive(false);
         slashPool.Enqueue(slashObject);
-    }
-
-    private void MouseFollowWithOffset()
-    {
-        if (mainCamera == null || playerController == null || activeWeapon == null)
-        {
-            return;
-        }
-
-        Vector3 mousePos = Input.mousePosition;
-        Vector3 playerScreenPoint = mainCamera.WorldToScreenPoint(playerController.transform.position);
-
-        float angle = Mathf.Atan2(mousePos.y, mousePos.x) * Mathf.Rad2Deg;
-
-        if (mousePos.x < playerScreenPoint.x)
-        {
-            activeWeapon.transform.rotation = Quaternion.Euler(0, -180, angle);
-            weaponCollider.transform.rotation = Quaternion.Euler(0, -180, 0);
-        }
-        else
-        {
-            activeWeapon.transform.rotation = Quaternion.Euler(0, 0, angle);
-            weaponCollider.transform.rotation = Quaternion.Euler(0, 0, 0);
-        }
     }
 }

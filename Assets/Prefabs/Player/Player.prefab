@@ -125,10 +125,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c25b2d9f5775d4045ba3a3022989bdb3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Sword
+  m_EditorClassIdentifier: Assembly-CSharp::SwordWeapon
   slashAnimPrefab: {fileID: 1738126996854559738, guid: c7907bb3d13f16c40b8982d382bd4a06, type: 3}
   slashAnimSpawnPoint: {fileID: 8763047099420542994}
-  weaponCollider: {fileID: 7742856940522000657}
+  weaponHitbox: {fileID: 542872181547176294}
+  slashPoolPrewarm: 8
 --- !u!1 &3911095356620139871
 GameObject:
   m_ObjectHideFlags: 0
@@ -540,7 +541,7 @@ GameObject:
   - component: {fileID: 5007236971888227773}
   - component: {fileID: 516961056453204621}
   m_Layer: 0
-  m_Name: ActiveWeapon
+  m_Name: WeaponHolder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -574,4 +575,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e123ddd5c3b4ac74db8469f60bb6bbb2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ActiveWeapon
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponHolder
+  startingWeaponData: {fileID: 11400000, guid: 9277d876734e4cd887094b2643de4298, type: 2}
+  currentWeapon: {fileID: 7335887200337002063}
