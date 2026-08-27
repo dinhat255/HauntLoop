@@ -30,7 +30,7 @@ HauntLoop: Endless Waves is a Halloween-themed 2D survival arena prototype built
 ## Implemented Features
 
 - Player movement, mouse-facing, melee combat, slash animation, weapon data, and weapon hitbox handling
-- Player health, invulnerability flash, death VFX, game-over flow, and score saving
+- Player health, invulnerability flash, death VFX, game-over flow, score saving, and HUD event binding
 - Enemy spawning by wave, timed enemy unlocks, difficulty scaling, enemy AI, attack hitboxes, and EXP drops
 - Object pooling for enemies, EXP gems, slash effects, and enemy hit particles
 - HUD for wave, timer, points, health, level, EXP, damage, and speed
@@ -58,7 +58,7 @@ ProjectSettings/     Unity editor, build, input, physics, and render settings
 
 ## Important Scripts
 
-- `Assets/Scripts/GameManager.cs` - HUD refresh, timer, wave transition UI, game-over flow, restart/menu navigation
+- `Assets/Scripts/GameManager.cs` - run timer state, game-over event, score saving, restart/menu navigation
 - `Assets/Scripts/Enemy/EnemyManager.cs` - wave lifecycle, spawn timing, enemy unlocks, scaling, and enemy/EXP pool setup
 - `Assets/Scripts/Enemy/EnemyAI.cs` - enemy movement, attack timing, damage, death, VFX, and EXP drops
 - `Assets/Scripts/Player/Core/PlayerController.cs` - player input, movement, facing, animation parameters, and movement SFX state
@@ -71,6 +71,10 @@ ProjectSettings/     Unity editor, build, input, physics, and render settings
 - `Assets/Scripts/Player/Weapons/WeaponHitbox.cs` - player weapon collision and per-swing enemy hit tracking
 - `Assets/Scripts/UI/HUD/PlayerHealthUI.cs` - HUD health slider/text bound to `PlayerHealth`
 - `Assets/Scripts/UI/HUD/PlayerProgressUI.cs` - HUD EXP, level, damage, and speed display
+- `Assets/Scripts/UI/HUD/TimerHUDUI.cs` - HUD timer bound to `GameManager.PlayTimeChanged`
+- `Assets/Scripts/UI/HUD/ScoreHUDUI.cs` - HUD points text bound to `PlayerCombat`
+- `Assets/Scripts/UI/HUD/WaveHUDUI.cs` - HUD wave text and wave transition animation
+- `Assets/Scripts/UI/HUD/GameOverUI.cs` - game-over panel display bound to `GameManager.GameOverShown`
 - `Assets/Scripts/UI/SaveManager.cs` - local top-five score persistence through `PlayerPrefs`
 - `Assets/Scripts/Audio/AudioManager.cs` - persistent scene-aware music and SFX playback
 

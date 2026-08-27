@@ -17822,6 +17822,7 @@ GameObject:
   - component: {fileID: 965903586}
   - component: {fileID: 965903588}
   - component: {fileID: 965903587}
+  - component: {fileID: 965903589}
   m_Layer: 5
   m_Name: TimerText
   m_TagString: Untagged
@@ -17939,6 +17940,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &965903589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 965903585}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afaca780bc5f43e8b4146db957c89f2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TimerHUDUI
+  gameManager: {fileID: 1476573375}
+  timerText: {fileID: 965903587}
 --- !u!222 &965903588
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -19449,6 +19464,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1476573374}
   - component: {fileID: 1476573375}
+  - component: {fileID: 1476573376}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -19485,14 +19501,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   playerCombat: {fileID: 1358217532}
   playerHealth: {fileID: 1358217544}
-  enemyManager: {fileID: 608629156}
-  waveText: {fileID: 1787326277}
-  timerText: {fileID: 965903587}
-  pointsText: {fileID: 2116380953}
-  waveMoveOutDuration: 0.5
-  waveCountDuration: 1
-  waveMoveBackDuration: 0.5
-  waveScaleMultiplier: 2
+--- !u!114 &1476573376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1476573373}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae2adfde7aa54d31ba2ba8606eb9448a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameOverUI
+  gameManager: {fileID: 1476573375}
   gameOverPanel: {fileID: 1625567533}
   finalTimeText: {fileID: 1619918962}
   finalPointsText: {fileID: 400877428}
@@ -19943,6 +19964,7 @@ GameObject:
   - component: {fileID: 1787326276}
   - component: {fileID: 1787326278}
   - component: {fileID: 1787326277}
+  - component: {fileID: 1787326279}
   m_Layer: 5
   m_Name: WaveText
   m_TagString: Untagged
@@ -20060,6 +20082,24 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1787326279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1787326275}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0defc4ad98e749a8be85e30c412bdd88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaveHUDUI
+  enemyManager: {fileID: 608629156}
+  waveText: {fileID: 1787326277}
+  moveOutDuration: 0.5
+  countDuration: 1
+  moveBackDuration: 0.5
+  scaleMultiplier: 2
 --- !u!222 &1787326278
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -21219,6 +21259,7 @@ GameObject:
   - component: {fileID: 2116380955}
   - component: {fileID: 2116380954}
   - component: {fileID: 2116380953}
+  - component: {fileID: 2116380956}
   m_Layer: 5
   m_Name: PointText
   m_TagString: Untagged
@@ -21317,6 +21358,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2116380956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2116380952}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46b86518fbc24aad99d6043ca06b1ea3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreHUDUI
+  playerCombat: {fileID: 1358217532}
+  pointsText: {fileID: 2116380953}
 --- !u!222 &2116380954
 CanvasRenderer:
   m_ObjectHideFlags: 0
