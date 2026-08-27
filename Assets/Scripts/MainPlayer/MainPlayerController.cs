@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 
+[RequireComponent(typeof(PlayerStats))]
 public class MainPlayerController : MonoBehaviour
 {
     private const string MoveXParam = "moveX";
@@ -12,9 +13,9 @@ public class MainPlayerController : MonoBehaviour
         private set => facingLeft = value;
     }
 
-    [SerializeField] private float moveSpeed = 1f;
-    public float CurrentMoveSpeed => moveSpeed;
+    public float CurrentMoveSpeed => playerStats.MoveSpeed;
 
+    private PlayerStats playerStats;
     private MainPlayerInput playerControls;
     private Vector2 movement;
     private Rigidbody2D rb;
@@ -31,6 +32,7 @@ public class MainPlayerController : MonoBehaviour
         animatorRef = GetComponent<Animator>();
         spriteRendererRef = GetComponent<SpriteRenderer>();
         mainCamera = Camera.main;
+        playerStats = GetComponent<PlayerStats>();
     }
 
     private void OnEnable()
@@ -75,7 +77,7 @@ public class MainPlayerController : MonoBehaviour
 
     private void Move()
     {
-        rb.MovePosition(rb.position + movement * (moveSpeed * Time.fixedDeltaTime));
+        rb.MovePosition(rb.position + movement * (CurrentMoveSpeed * Time.fixedDeltaTime));
     }
 
     private void AdjustPlayerFacingDirection()
@@ -98,11 +100,6 @@ public class MainPlayerController : MonoBehaviour
             spriteRendererRef.flipX = false;
             FacingLeft = false;
         }
-    }
-
-    public void AddMoveSpeedMultiplier(float multiplier)
-    {
-        moveSpeed *= multiplier;
     }
 
     private void UpdateMoveSfxState()

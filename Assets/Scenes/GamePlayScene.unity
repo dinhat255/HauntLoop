@@ -12152,10 +12152,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 367659804791791592, guid: 3682a0ecdb5a584429873091dcd18863, type: 3}
-      propertyPath: maxHealth
-      value: 500
-      objectReference: {fileID: 0}
-    - target: {fileID: 367659804791791592, guid: 3682a0ecdb5a584429873091dcd18863, type: 3}
       propertyPath: healthText
       value: 
       objectReference: {fileID: 114131164}
@@ -12236,20 +12232,8 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 320134992}
     - target: {fileID: 3097094398727596307, guid: 3682a0ecdb5a584429873091dcd18863, type: 3}
-      propertyPath: healPerLevel
-      value: 60
-      objectReference: {fileID: 0}
-    - target: {fileID: 3097094398727596307, guid: 3682a0ecdb5a584429873091dcd18863, type: 3}
       propertyPath: expToNextLevel
       value: 36
-      objectReference: {fileID: 0}
-    - target: {fileID: 3097094398727596307, guid: 3682a0ecdb5a584429873091dcd18863, type: 3}
-      propertyPath: speedMultiplierPerLevel
-      value: 1.025
-      objectReference: {fileID: 0}
-    - target: {fileID: 3097094398727596307, guid: 3682a0ecdb5a584429873091dcd18863, type: 3}
-      propertyPath: damageMultiplierPerLevel
-      value: 1.05
       objectReference: {fileID: 0}
     - target: {fileID: 3911095356620139871, guid: 3682a0ecdb5a584429873091dcd18863, type: 3}
       propertyPath: m_Name

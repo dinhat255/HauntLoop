@@ -6,7 +6,7 @@ public class PlayerCombatUI : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private PlayerCombat playerCombat;
-    [SerializeField] private MainPlayerController playerController;
+    [SerializeField] private PlayerStats playerStats;
 
     [Header("UI")]
     [SerializeField] private Slider expSlider;
@@ -22,9 +22,9 @@ public class PlayerCombatUI : MonoBehaviour
             playerCombat = GetComponentInParent<PlayerCombat>();
         }
 
-        if (playerController == null)
+        if (playerStats == null)
         {
-            playerController = GetComponentInParent<MainPlayerController>();
+            playerStats = GetComponentInParent<PlayerStats>();
         }
     }
 
@@ -33,6 +33,11 @@ public class PlayerCombatUI : MonoBehaviour
         if (playerCombat != null)
         {
             playerCombat.StatsChanged += RefreshUI;
+        }
+
+        if (playerStats != null)
+        {
+            playerStats.StatsChanged += RefreshUI;
         }
     }
 
@@ -47,6 +52,11 @@ public class PlayerCombatUI : MonoBehaviour
         if (playerCombat != null)
         {
             playerCombat.StatsChanged -= RefreshUI;
+        }
+
+        if (playerStats != null)
+        {
+            playerStats.StatsChanged -= RefreshUI;
         }
     }
 
@@ -63,7 +73,7 @@ public class PlayerCombatUI : MonoBehaviour
 
     private void RefreshUI()
     {
-        if (playerCombat == null)
+        if (playerCombat == null || playerStats == null)
         {
             return;
         }
@@ -85,12 +95,12 @@ public class PlayerCombatUI : MonoBehaviour
 
         if (damageText != null)
         {
-            damageText.text = "Damage: " + playerCombat.CurrentDamage.ToString("0.0");
+            damageText.text = "Damage: " + playerStats.Damage.ToString("0.0");
         }
 
-        if (speedText != null && playerController != null)
+        if (speedText != null)
         {
-            speedText.text = "Speed: " + playerController.CurrentMoveSpeed.ToString("0.0");
+            speedText.text = "Speed: " + playerStats.MoveSpeed.ToString("0.0");
         }
     }
 }

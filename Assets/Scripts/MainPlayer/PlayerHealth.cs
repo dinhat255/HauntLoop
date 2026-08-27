@@ -3,11 +3,11 @@ using UnityEngine.UI;
 using TMPro;
 using System;
 
+[RequireComponent(typeof(PlayerStats))]
 public class PlayerHealth : MonoBehaviour
 {
-    [Header("Health")]
-    public float maxHealth = 100f;
     private float currentHealth;
+    public float MaxHealth => playerStats.MaxHealth;
 
     [Header("UI")]
     public Slider healthSlider;
@@ -28,14 +28,28 @@ public class PlayerHealth : MonoBehaviour
 
     private bool isInvulnerable = false;
     private bool isDying = false;
+    private PlayerStats playerStats;
     private SpriteRenderer spriteRenderer;
     private Color originalColor;
 
     public event Action PlayerDied;
 
+    private void Awake()
+    {
+        playerStats = GetComponent<PlayerStats>();
+    }
+
+    private void OnEnable()
+    {
+        if (playerStats != null)
+        {
+            playerStats.StatsChanged += RefreshFromStats;
+        }
+    }
+
     private void Start()
     {
-        currentHealth = maxHealth;
+        currentHealth = MaxHealth;
         SetupHealthUI();
 
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -52,6 +66,14 @@ public class PlayerHealth : MonoBehaviour
         UpdateHealthText();
     }
 
+    private void OnDisable()
+    {
+        if (playerStats != null)
+        {
+            playerStats.StatsChanged -= RefreshFromStats;
+        }
+    }
+
     public void TakeDamage(float damageAmount)
     {
         if (isInvulnerable || isDying)
@@ -60,7 +82,7 @@ public class PlayerHealth : MonoBehaviour
         }
 
         currentHealth -= damageAmount;
-        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+        currentHealth = Mathf.Clamp(currentHealth, 0, MaxHealth);
 
         if (healthSlider != null)
         {
@@ -197,9 +219,22 @@ public class PlayerHealth : MonoBehaviour
         }
 
         healthSlider.minValue = 0f;
-        healthSlider.maxValue = maxHealth;
+        healthSlider.maxValue = MaxHealth;
         healthSlider.value = currentHealth;
         healthSlider.interactable = false;
+    }
+
+    private void RefreshFromStats()
+    {
+        currentHealth = Mathf.Clamp(currentHealth, 0, MaxHealth);
+
+        if (healthSlider != null)
+        {
+            healthSlider.maxValue = MaxHealth;
+            healthSlider.value = currentHealth;
+        }
+
+        UpdateHealthText();
     }
 
     private void UpdateHealthText()
@@ -207,14 +242,14 @@ public class PlayerHealth : MonoBehaviour
         if (healthText != null)
         {
             int cur = Mathf.RoundToInt(currentHealth);
-            int max = Mathf.RoundToInt(maxHealth);
+            int max = Mathf.RoundToInt(MaxHealth);
             healthText.text = cur + " / " + max;
         }
     }
 
     public void Heal(float amount)
     {
-        currentHealth = Mathf.Clamp(currentHealth + amount, 0, maxHealth);
+        currentHealth = Mathf.Clamp(currentHealth + amount, 0, MaxHealth);
 
         if (healthSlider != null)
         {

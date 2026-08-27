@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using System;
 
+[RequireComponent(typeof(PlayerStats))]
 public class PlayerCombat : MonoBehaviour
 {
     private const string ExperienceTag = "Experience";
@@ -12,29 +13,20 @@ public class PlayerCombat : MonoBehaviour
     private int currentEXP = 0;
     public int totalEXP = 0;
 
-    [Header("Player Stat Scaling")]
-    public float healPerLevel = 10f;
-    public float damageMultiplierPerLevel = 1.03f;
-    public float speedMultiplierPerLevel = 1.02f;
-
-    [Header("Base Combat Stats")]
-    public float baseDamage = 10f;
-
-    public float CurrentDamage { get; private set; }
+    public float CurrentDamage => playerStats.Damage;
     public int CurrentEXP => currentEXP;
     public int ExpToNextLevel => expToNextLevel;
 
+    private PlayerStats playerStats;
     private PlayerHealth playerHealth;
-    private MainPlayerController playerController;
 
     public event Action StatsChanged;
 
     private void Start()
     {
+        playerStats = GetComponent<PlayerStats>();
         playerHealth = GetComponent<PlayerHealth>();
-        playerController = GetComponent<MainPlayerController>();
 
-        CurrentDamage = baseDamage;
         StatsChanged?.Invoke();
     }
 
@@ -81,16 +73,11 @@ public class PlayerCombat : MonoBehaviour
 
         if (playerHealth != null)
         {
-            playerHealth.Heal(healPerLevel);
+            playerHealth.Heal(playerStats.HealPerLevel);
         }
 
-        CurrentDamage *= damageMultiplierPerLevel;
-
-        if (playerController != null)
-        {
-            playerController.AddMoveSpeedMultiplier(speedMultiplierPerLevel);
-        }
-
+        playerStats.AddDamageMultiplier(playerStats.DamageMultiplierPerLevel);
+        playerStats.AddMoveSpeedMultiplier(playerStats.SpeedMultiplierPerLevel);
         StatsChanged?.Invoke();
     }
 

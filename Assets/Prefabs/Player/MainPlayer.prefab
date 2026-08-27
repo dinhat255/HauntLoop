@@ -144,6 +144,7 @@ GameObject:
   - component: {fileID: 367659804791791592}
   - component: {fileID: 2223530680426123499}
   - component: {fileID: 3105189184816325250}
+  - component: {fileID: 7252536853184099341}
   - component: {fileID: 3097094398727596307}
   - component: {fileID: 5382025867571971105}
   m_Layer: 0
@@ -303,7 +304,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff371ebe3bea9754f8fc0be10c77a072, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  maxHealth: 1000
 --- !u!114 &2223530680426123499
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -316,7 +316,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c87868b494dc656499b4e02e53004b5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainPlayerController
-  moveSpeed: 4
 --- !u!95 &3105189184816325250
 Animator:
   serializedVersion: 7
@@ -339,6 +338,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7252536853184099341
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3911095356620139871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a6b914ae247420ab29e06fbed490331, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
+  baseStats: {fileID: 11400000, guid: 5f99308c0635460a8bb7c53eedbd0ed6, type: 2}
 --- !u!114 &3097094398727596307
 MonoBehaviour:
   m_ObjectHideFlags: 0
