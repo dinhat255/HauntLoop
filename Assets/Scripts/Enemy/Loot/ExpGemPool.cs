@@ -20,20 +20,20 @@ public class ExpGemPool
                 continue;
             }
 
-            EnemyAI enemyAI = enemyPrefab.GetComponent<EnemyAI>();
-            if (enemyAI == null || enemyAI.expGem == null)
+            EnemyAgent enemy = enemyPrefab.GetComponent<EnemyAgent>();
+            if (enemy == null || enemy.expGem == null)
             {
                 continue;
             }
 
-            EnsurePoolExists(enemyAI.expGem);
+            EnsurePoolExists(enemy.expGem);
 
             for (int i = 0; i < countPerGem; i++)
             {
-                ExpGemPickup pickup = CreatePooledGem(enemyAI.expGem);
+                ExpGemPickup pickup = CreatePooledGem(enemy.expGem);
                 if (pickup != null)
                 {
-                    pools[enemyAI.expGem].Enqueue(pickup);
+                    pools[enemy.expGem].Enqueue(pickup);
                 }
             }
         }

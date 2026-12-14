@@ -2,7 +2,7 @@
 using System;
 using System.Collections.Generic;
 
-public class EnemyAI : MonoBehaviour
+public class EnemyAgent : MonoBehaviour
 {
     private const string MoveXParam = "MoveX";
     private const string MoveYParam = "MoveY";
@@ -54,20 +54,23 @@ public class EnemyAI : MonoBehaviour
     private float defaultAttackDamage;
     private float defaultMoveSpeed;
 
-    private float thinkTimer;
-    private float attackRangeSqr;
-    private float farDistanceSqr;
-    private Vector2 desiredDirection;
+    private readonly ChaseMovement chase = new ChaseMovement();
+    private bool initialized;
     private float lastAnimX;
     private float lastAnimY;
 
-    private Action<EnemyAI> returnToPoolAction;
+    private Action<EnemyAgent> returnToPoolAction;
     private Action<GameObject, Vector3> spawnExpDropAction;
 
     private static readonly Dictionary<int, Queue<ParticleSystem>> HitParticlePools = new Dictionary<int, Queue<ParticleSystem>>();
 
-    private void Awake()
+    protected virtual void Awake() => Initialize();
+
+    // A pooled instance can be configured before its first activation.
+    private void Initialize()
     {
+        if (initialized) return;
+        initialized = true;
         rb = GetComponent<Rigidbody2D>();
         animatorRef = GetComponent<Animator>();
         baseScale = transform.localScale;
@@ -78,29 +81,22 @@ public class EnemyAI : MonoBehaviour
 
         currentHealth = baseHealth;
         attackTimer = 0f;
-        RecalculateCachedThresholds();
     }
 
-    private void OnEnable()
+    protected virtual void OnEnable()
     {
         DisableAttackHitbox();
-        desiredDirection = Vector2.zero;
-        thinkTimer = UnityEngine.Random.Range(0f, Mathf.Max(0.01f, aiTickInterval));
+        chase.Reset(UnityEngine.Random.Range(0f, Mathf.Max(.01f, aiTickInterval)));
     }
 
-    private void OnValidate()
+    public void ConfigureForSpawn(Transform playerTarget, float healthMul, float damageMul, float speedMul, Action<EnemyAgent> returnToPool)
     {
-        RecalculateCachedThresholds();
-    }
-
-    public void ConfigureForSpawn(Transform playerTarget, float healthMul, float damageMul, float speedMul, Action<EnemyAI> returnToPool)
-    {
+        Initialize();
         player = playerTarget;
         returnToPoolAction = returnToPool;
 
         isDead = false;
         attackTimer = 0f;
-        desiredDirection = Vector2.zero;
         transform.localScale = baseScale;
 
         baseHealth = defaultBaseHealth * healthMul;
@@ -136,7 +132,7 @@ public class EnemyAI : MonoBehaviour
         spawnExpDropAction = expDropSpawner;
     }
 
-    private void FixedUpdate()
+    protected virtual void FixedUpdate()
     {
         if (isDead || player == null)
         {
@@ -148,17 +144,8 @@ public class EnemyAI : MonoBehaviour
             attackTimer -= Time.fixedDeltaTime;
         }
 
-        thinkTimer -= Time.fixedDeltaTime;
-        if (thinkTimer <= 0f)
-        {
-            Vector2 toPlayer = player.position - transform.position;
-            float sqrDistanceToPlayer = toPlayer.sqrMagnitude;
-
-            desiredDirection = sqrDistanceToPlayer > attackRangeSqr ? toPlayer.normalized : Vector2.zero;
-
-            float nextTick = sqrDistanceToPlayer > farDistanceSqr ? farAiTickInterval : aiTickInterval;
-            thinkTimer = Mathf.Max(0.01f, nextTick);
-        }
+        Vector2 desiredDirection = chase.Tick(player.position - transform.position, Time.fixedDeltaTime,
+            attackRange, farDistance, aiTickInterval, farAiTickInterval);
 
         if (desiredDirection == Vector2.zero)
         {
@@ -429,11 +416,5 @@ public class EnemyAI : MonoBehaviour
                 Instantiate(expGem, dropPos, Quaternion.identity);
             }
         }
-    }
-
-    private void RecalculateCachedThresholds()
-    {
-        attackRangeSqr = attackRange * attackRange;
-        farDistanceSqr = farDistance * farDistance;
     }
 }

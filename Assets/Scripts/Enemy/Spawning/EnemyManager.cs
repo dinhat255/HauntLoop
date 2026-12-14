@@ -156,8 +156,8 @@ public class EnemyManager : MonoBehaviour
         }
 
         GameObject prefab = availableEnemies[UnityEngine.Random.Range(0, availableEnemies.Count)];
-        EnemyAI ai = GetEnemyFromPool(prefab);
-        if (ai == null)
+        EnemyAgent enemy = enemyPool.Rent(prefab);
+        if (enemy == null)
         {
             return;
         }
@@ -166,14 +166,15 @@ public class EnemyManager : MonoBehaviour
         float radius = UnityEngine.Random.Range(minSpawnRadius, maxSpawnRadius);
         Vector3 spawnPos = player.position + new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0) * radius;
 
-        ai.transform.SetPositionAndRotation(spawnPos, Quaternion.identity);
+        enemy.transform.SetPositionAndRotation(spawnPos, Quaternion.identity);
 
         float h = Mathf.Pow(healthMultiplierPerWave, currentWave - 1);
         float d = Mathf.Pow(damageMultiplierPerWave, currentWave - 1);
         float s = Mathf.Pow(speedMultiplierPerWave, currentWave - 1);
 
-        ai.ConfigureForSpawn(player, h, d, s, ReturnEnemyToPool);
-        ai.SetExpDropSpawner(expGemPool.Spawn);
+        enemy.ConfigureForSpawn(player, h, d, s, ReturnEnemyToPool);
+        enemy.SetExpDropSpawner(expGemPool.Spawn);
+        enemy.gameObject.SetActive(true);
         activeEnemyCount++;
     }
 
@@ -237,19 +238,14 @@ public class EnemyManager : MonoBehaviour
         expGemPool.PrewarmFromEnemies(uniquePrefabs, expPoolPrewarmPerType);
     }
 
-    private EnemyAI GetEnemyFromPool(GameObject prefab)
+    private void ReturnEnemyToPool(EnemyAgent enemy)
     {
-        return enemyPool.Rent(prefab);
-    }
-
-    private void ReturnEnemyToPool(EnemyAI ai)
-    {
-        if (ai == null)
+        if (enemy == null)
         {
             return;
         }
 
-        enemyPool.Return(ai);
+        enemyPool.Return(enemy);
         activeEnemyCount = Mathf.Max(0, activeEnemyCount - 1);
     }
 }

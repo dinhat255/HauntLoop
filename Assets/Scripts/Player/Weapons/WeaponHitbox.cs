@@ -5,7 +5,7 @@ public class WeaponHitbox : MonoBehaviour
 {
     public float damage = 1f;
 
-    private readonly HashSet<EnemyAI> alreadyHitEnemies = new HashSet<EnemyAI>();
+    private readonly HashSet<EnemyAgent> alreadyHitEnemies = new HashSet<EnemyAgent>();
 
     private void Awake()
     {
@@ -26,7 +26,7 @@ public class WeaponHitbox : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        EnemyAI enemy = other.GetComponentInParent<EnemyAI>();
+        EnemyAgent enemy = other.GetComponentInParent<EnemyAgent>();
         if (enemy == null || enemy.IsDead())
         {
             return;
