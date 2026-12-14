@@ -222,18 +222,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51e2b01c7b491f54db4d9a84dda22a5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
-  moveSpeed: 3
-  attackRange: 1.2
+  definition: {fileID: 11400000, guid: 9e481d9fca344f388bd1ded314c3a70e, type: 2}
   useSpriteFlipping: 0
   aiTickInterval: 0.08
   farAiTickInterval: 0.18
   farDistance: 12
   logSpawnScaling: 0
-  baseHealth: 45
-  attackDamage: 20
-  attackCooldown: 2
   expGem: {fileID: 7235711706064244352, guid: e60c210b910b900438f29f28d8687416, type: 3}
-  expDropCount: 8
   attackHitbox: {fileID: 4224916176156646045}
   hitParticlePrefab: {fileID: 5664566316518861445, guid: 05d36baf1c107484f8cab89336257b15, type: 3}
   hitParticleOffset: {x: 0, y: 0, z: 0}

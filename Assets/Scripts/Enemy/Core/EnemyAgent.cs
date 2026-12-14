@@ -14,6 +14,9 @@ public class EnemyAgent : MonoBehaviour
     private const float DropScatterRadius = 0.3f;
     private const float DestroyDelay = 1.5f;
 
+    [SerializeField] private EnemyDefinition definition;
+    public EnemyDefinition Definition => definition;
+
     [Header("Movement")]
     public float moveSpeed = 3f;
     public float attackRange = 1.5f;
@@ -74,6 +77,17 @@ public class EnemyAgent : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animatorRef = GetComponent<Animator>();
         baseScale = transform.localScale;
+
+        // Older prefabs without a definition keep their serialized defaults.
+        if (definition != null)
+        {
+            baseHealth = definition.Health;
+            moveSpeed = definition.Speed;
+            attackDamage = definition.Damage;
+            attackRange = definition.Range;
+            attackCooldown = definition.Cooldown;
+            expDropCount = definition.Gems;
+        }
 
         defaultBaseHealth = baseHealth;
         defaultAttackDamage = attackDamage;
