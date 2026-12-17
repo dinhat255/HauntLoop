@@ -66,8 +66,11 @@ public class EnemyManager : MonoBehaviour
     private EnemyCrowd crowd;
     private SpawnFormation formation;
     private int spawnSequence;
+    private EnemyAgent boss;
     private Action<EnemyAgent> returnAgent;
     private Action<GameObject, Vector3, Transform> spawnGem;
+    public event Action<EnemyAgent> BossChanged;
+    public EnemyAgent Boss => boss;
     private EnemyPool enemyPool;
     private ExpGemPool expGemPool;
 
@@ -146,7 +149,7 @@ public class EnemyManager : MonoBehaviour
         if (activeAgents.Count >= maxEnemies) return;
         if (SpawnEnemy())
         {
-            spawnTimer = CalculateSpawnInterval();
+            spawnTimer = boss && spawnedInWave == 0 ? 6f : CalculateSpawnInterval();
             spawnedInWave++;
         }
         else spawnTimer = .1f;
@@ -165,7 +168,8 @@ public class EnemyManager : MonoBehaviour
 
     private bool SpawnEnemy()
     {
-        int index = roster.Pick(currentWave, gameTimer, UnityEngine.Random.value);
+        if (boss && activeAgents.Count >= 3) return false;
+        int index = roster.Pick(currentWave, spawnedInWave, gameTimer, boss, UnityEngine.Random.value);
         if (index < 0) return false;
         formation.ClearOccupants();
         foreach (var agent in activeAgents)
@@ -186,6 +190,11 @@ public class EnemyManager : MonoBehaviour
         slots.Add(enemy, index);
         roster.Spawned(index);
         enemy.gameObject.SetActive(true);
+        if (enemy.IsBoss)
+        {
+            boss = enemy;
+            BossChanged?.Invoke(boss);
+        }
         return true;
     }
 
@@ -239,7 +248,7 @@ public class EnemyManager : MonoBehaviour
 
         foreach (GameObject prefab in uniquePrefabs)
         {
-            enemyPool.Prewarm(prefab, poolPrewarmPerEnemyType);
+            enemyPool.Prewarm(prefab, prefab.GetComponent<EnemyAgent>().IsBoss ? 1 : poolPrewarmPerEnemyType);
         }
 
         expGemPool.PrewarmFromEnemies(uniquePrefabs, expPoolPrewarmPerType);
@@ -255,6 +264,11 @@ public class EnemyManager : MonoBehaviour
 
         roster.Returned(slots[enemy]);
         slots.Remove(enemy);
+        if (enemy == boss)
+        {
+            boss = null;
+            BossChanged?.Invoke(null);
+        }
         enemyPool.Return(enemy);
     }
 }

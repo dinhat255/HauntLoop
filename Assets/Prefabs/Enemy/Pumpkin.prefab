@@ -203,6 +203,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
   definition: {fileID: 11400000, guid: 9e481d9fca344f388bd1ded314c3a70e, type: 2}
+  phased: 0
   expGem: {fileID: 7235711706064244352, guid: e60c210b910b900438f29f28d8687416, type: 3}
 --- !u!114 &6693571244509573808
 MonoBehaviour:

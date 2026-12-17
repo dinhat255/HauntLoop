@@ -61,18 +61,19 @@ public sealed class EnemyBrain
             }
             return;
         }
+        if (owner.UpdatePhase(dt)) { movement.Stop(); return; }
         float range = owner.Definition.Range;
         if (visible && cooldown <= 0 && offset.sqrMagnitude <= range * range)
         {
             for (int i = 0; i < attacks.Length; i++)
             {
                 var attack = attacks[next];
-                if (!attack.enabled)
+                if (!attack.enabled || (attack.SecondPhaseOnly && !owner.Enraged))
                 {
                     next = (next + 1) % attacks.Length;
                     continue;
                 }
-                if (crowd != null && !crowd.TryStartAttack()) break;
+                if (crowd != null && !crowd.TryStartAttack(owner.IsBoss)) break;
                 next = (next + 1) % attacks.Length;
                 movement.Stop();
                 owner.StopMoving();

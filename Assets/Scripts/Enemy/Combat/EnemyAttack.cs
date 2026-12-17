@@ -6,8 +6,10 @@ public abstract class EnemyAttack : MonoBehaviour
     [SerializeField, Min(0)] private float windup = .3f;
     [SerializeField, Min(0)] private float contact = .15f;
     [SerializeField, Min(0)] private float recovery = .28f;
+    [SerializeField] private bool secondPhaseOnly;
     [SerializeField] private string clip;
 
+    public bool SecondPhaseOnly => secondPhaseOnly;
     public string Clip => clip;
     protected EnemyAgent Agent { get; private set; }
     protected Vector2 Origin { get; private set; }

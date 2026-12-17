@@ -42,10 +42,10 @@ public sealed class EnemyCrowd
     }
 
     // Stagger new warnings only. Never retime a committed attack.
-    public bool TryStartAttack()
+    public bool TryStartAttack(bool boss)
     {
-        if (attackDelay > 0f) return false;
-        attackDelay = .12f;
+        if (!boss && attackDelay > 0f) return false;
+        attackDelay = boss ? .32f : .12f;
         return true;
     }
 

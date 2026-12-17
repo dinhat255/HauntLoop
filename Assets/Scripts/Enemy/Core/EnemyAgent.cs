@@ -5,12 +5,13 @@ using UnityEngine;
 public class EnemyAgent : MonoBehaviour
 {
     [SerializeField] private EnemyDefinition definition;
+    [SerializeField] private bool phased;
     public GameObject expGem;
 
     private Rigidbody2D body;
     private Collider2D[] colliders;
     private Camera arenaCamera;
-    private float currentSpeed, vanish;
+    private float currentSpeed, transition, vanish;
     private Rect bounds;
     private Action<EnemyAgent> returnToPool;
     private Action<GameObject, Vector3, Transform> drop;
@@ -23,11 +24,15 @@ public class EnemyAgent : MonoBehaviour
     public float Health { get; private set; }
     public float MaxHealth { get; private set; }
     public float Damage { get; private set; }
-    public float VanishDuration => .30f;
+    public bool Enraged { get; private set; }
+    public bool IsBoss => phased;
+    public float Transition => transition;
+    public float VanishDuration => phased ? .8f : .30f;
     public bool WindingUp => Brain.Clock.Phase == AttackPhase.Warning;
     public bool Striking => Brain.Clock.Phase == AttackPhase.Active;
     public event Action Damaged;
     public event Action Died;
+    public event Action PhaseChanged;
 
     protected virtual void Awake() => Initialize();
 
@@ -55,7 +60,8 @@ public class EnemyAgent : MonoBehaviour
         Health = MaxHealth = definition.Health * healthMul;
         Damage = definition.Damage * damageMul;
         currentSpeed = Mathf.Min(definition.Speed * speedMul, 125f / 16f);
-        vanish = 0;
+        transition = vanish = 0;
+        Enraged = false;
         body.position = transform.position;
         body.linearVelocity = Vector2.zero;
         body.angularVelocity = 0;
@@ -80,6 +86,20 @@ public class EnemyAgent : MonoBehaviour
         // The pixel camera shows 384 x 216 pixels at 16 pixels per unit.
         bool visible = Mathf.Abs(delta.x) < 11.4f && Mathf.Abs(delta.y) < 6.1f;
         Brain.Tick(PlayerTarget.position - transform.position, Time.fixedDeltaTime, visible);
+    }
+
+    public bool UpdatePhase(float dt)
+    {
+        if (!phased) return false;
+        if (!Enraged && Health <= MaxHealth * .5f)
+        {
+            Enraged = true;
+            transition = .75f;
+            StopMoving();
+            PhaseChanged?.Invoke();
+        }
+        transition = Mathf.Max(0, transition - dt);
+        return transition > 0;
     }
 
     public bool IsDead() => Health <= 0;
