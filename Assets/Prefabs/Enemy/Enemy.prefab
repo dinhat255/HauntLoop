@@ -238,6 +238,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21380c42deb1468587c5e348860f8cc6, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::KeepDistanceMovement
+  personalRadius: 0.85
+  flankWidth: 1.1
+  leadSeconds: 0.18
+  sway: 0.12
+  yieldStrength: 1
+  retreatFraction: 0.48
+  strafeSpeed: 0.31
 --- !u!114 &5700800209988000021
 MonoBehaviour:
   m_ObjectHideFlags: 0

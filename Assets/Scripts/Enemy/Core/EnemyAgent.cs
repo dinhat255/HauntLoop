@@ -42,7 +42,8 @@ public class EnemyAgent : MonoBehaviour
     }
 
     public void ConfigureForSpawn(PlayerHealth player, float healthMul, float damageMul, float speedMul,
-        Rect arena, EnemyProjectiles shots, Action<EnemyAgent> onReturn, Action<GameObject, Vector3, Transform> onDrop)
+        Rect arena, EnemyProjectiles shots, Action<EnemyAgent> onReturn, Action<GameObject, Vector3, Transform> onDrop,
+        EnemyCrowd crowd = null, int spawnId = 0)
     {
         Initialize();
         Victim = player;
@@ -59,7 +60,7 @@ public class EnemyAgent : MonoBehaviour
         body.linearVelocity = Vector2.zero;
         body.angularVelocity = 0;
         foreach (var collider in colliders) collider.enabled = true;
-        Brain.Reset();
+        Brain.PrepareForSpawn(crowd, spawnId);
     }
 
     protected virtual void FixedUpdate()

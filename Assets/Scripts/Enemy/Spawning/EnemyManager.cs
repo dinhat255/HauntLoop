@@ -2,6 +2,8 @@ using UnityEngine;
 using System.Collections.Generic;
 using System;
 
+// Gather a shared snapshot before any EnemyAgent makes its movement decision.
+[DefaultExecutionOrder(-20)]
 public class EnemyManager : MonoBehaviour
 {
     private const string PlayerTag = "Player";
@@ -61,6 +63,8 @@ public class EnemyManager : MonoBehaviour
     private EncounterRoster roster;
     private EnemyProjectiles shots;
     private PlayerHealth victim;
+    private EnemyCrowd crowd;
+    private int spawnSequence;
     private Action<EnemyAgent> returnAgent;
     private Action<GameObject, Vector3, Transform> spawnGem;
     private EnemyPool enemyPool;
@@ -84,9 +88,18 @@ public class EnemyManager : MonoBehaviour
         spawnGem = expGemPool.Spawn;
         victim = player.GetComponent<PlayerHealth>();
         roster = new EncounterRoster(spawnWaves);
+        crowd = new EnemyCrowd(spawnBounds, maxEnemies, player.position);
         shots = new EnemyProjectiles(transform, player.GetComponent<SpriteRenderer>().sharedMaterial, victim);
         InitializePools();
         BeginWave(currentWave);
+    }
+
+    private void FixedUpdate()
+    {
+        if (!player || crowd == null) return;
+        crowd.BeginStep(player.position, Time.fixedDeltaTime);
+        foreach (var enemy in activeAgents)
+            if (enemy && !enemy.IsDead()) enemy.Brain.RegisterPosition(enemy.transform.position);
     }
 
     private void Update()
@@ -170,7 +183,7 @@ public class EnemyManager : MonoBehaviour
         float speedScale = Mathf.Pow(speedMultiplierPerWave, currentWave - 1);
 
         enemy.ConfigureForSpawn(victim, healthScale, damageScale, speedScale, spawnBounds,
-            shots, returnAgent, spawnGem);
+            shots, returnAgent, spawnGem, crowd, ++spawnSequence);
         activeAgents.Add(enemy);
         slots.Add(enemy, index);
         roster.Spawned(index);
