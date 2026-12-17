@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Warlock
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDefinition
   id: warlock
-  health: 80
+  health: 62
   speed: 2
-  damage: 30
-  cooldown: 2
-  range: 1.5
+  damage: 23
+  cooldown: 2.6
+  range: 5
   gems: 12
   moveClip: warlock
   attackClip: cast

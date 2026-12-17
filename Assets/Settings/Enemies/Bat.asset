@@ -16,7 +16,7 @@ MonoBehaviour:
   health: 40
   speed: 4
   damage: 10
-  cooldown: 1
+  cooldown: 1.35
   range: 1
   gems: 4
   moveClip: fly

@@ -47,10 +47,34 @@ MonoBehaviour:
   spawnWaves:
   - enemyPrefab: {fileID: 7505135120004679682, guid: 83ce05c5381cd8c4e9bcb0a048b4dd96, type: 3}
     timeToStartSpawning: 1
+    firstWave: 1
+    lastWave: 0
+    weight: 3
+    limit: 0
   - enemyPrefab: {fileID: 6348368564321319079, guid: 044d0aaa84ad013498370923bc577753, type: 3}
     timeToStartSpawning: 10
+    firstWave: 1
+    lastWave: 0
+    weight: 4
+    limit: 0
   - enemyPrefab: {fileID: 4691547327568382703, guid: 8b8b278d85541cf4b87a49d019b9a9af, type: 3}
     timeToStartSpawning: 20
+    firstWave: 1
+    lastWave: 0
+    weight: 2
+    limit: 2
+  - enemyPrefab: {fileID: 4691547327568382703, guid: e97c3a9a9f644ff8810dedcf2a9cbf86, type: 3}
+    timeToStartSpawning: 0
+    firstWave: 2
+    lastWave: 0
+    weight: 2
+    limit: 1
+  - enemyPrefab: {fileID: 4691547327568382703, guid: 395dbfd5636f4347ad5b1dc87eb1a6cd, type: 3}
+    timeToStartSpawning: 0
+    firstWave: 2
+    lastWave: 0
+    weight: 2
+    limit: 1
   initialSpawnInterval: 3
   minSpawnInterval: 2
   maxEnemies: 30
@@ -58,7 +82,9 @@ MonoBehaviour:
   maxSpawnRadius: 15
   poolPrewarmPerEnemyType: 10
   expPoolPrewarmPerType: 24
-  waveInterval: 30
+  baseEnemiesPerWave: 12
+  enemiesPerWaveIncrement: 4
+  nextWaveDelay: 1
   healthMultiplierPerWave: 1.15
   damageMultiplierPerWave: 1.1
   speedMultiplierPerWave: 1.05

@@ -26,6 +26,7 @@ public class ExpGemPool
                 continue;
             }
 
+            if (pools.ContainsKey(enemy.expGem)) continue;
             EnsurePoolExists(enemy.expGem);
 
             for (int i = 0; i < countPerGem; i++)
@@ -39,7 +40,7 @@ public class ExpGemPool
         }
     }
 
-    public void Spawn(GameObject expPrefab, Vector3 position)
+    public void Spawn(GameObject expPrefab, Vector3 position, Transform target)
     {
         if (expPrefab == null)
         {
@@ -53,6 +54,7 @@ public class ExpGemPool
         }
 
         pickup.transform.SetPositionAndRotation(position, Quaternion.identity);
+        pickup.Launch(target);
     }
 
     private ExpGemPickup Rent(GameObject expPrefab)
@@ -70,7 +72,9 @@ public class ExpGemPool
             }
         }
 
-        return CreatePooledGem(expPrefab);
+        var created = CreatePooledGem(expPrefab);
+        if (created != null) created.gameObject.SetActive(true);
+        return created;
     }
 
     private void Return(ExpGemPickup pickup)

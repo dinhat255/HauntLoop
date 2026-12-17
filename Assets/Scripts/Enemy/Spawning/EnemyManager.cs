@@ -1,18 +1,10 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections.Generic;
 using System;
-
-[System.Serializable]
-public class EnemySpawnWave
-{
-    public GameObject enemyPrefab;
-    public float timeToStartSpawning = 0f;
-}
 
 public class EnemyManager : MonoBehaviour
 {
     private const string PlayerTag = "Player";
-    private const string EnemyTag = "Enemy";
     private const float SpawnRampDuration = 90f;
 
     [Header("Enemy Unlock Waves")]
@@ -40,7 +32,24 @@ public class EnemyManager : MonoBehaviour
     public int currentWave = 1;
     private float spawnTimer = 0f;
     private float gameTimer = 0f;
-    private int activeEnemyCount = 0;
+    [SerializeField] private Rect spawnBounds = new Rect(-10.4625f, -11.1955f, 33.945f, 20.865f);
+    public int ActiveEnemyCount => activeAgents.Count;
+    private readonly HashSet<EnemyAgent> activeAgents = new HashSet<EnemyAgent>();
+
+    public Transform NearestTarget(Vector2 origin)
+    {
+        Transform nearest = null;
+        float best = float.PositiveInfinity;
+        foreach (var agent in activeAgents)
+        {
+            if (!agent || agent.IsDead()) continue;
+            float distance = ((Vector2)agent.transform.position - origin).sqrMagnitude;
+            if (distance >= best) continue;
+            best = distance;
+            nearest = agent.transform;
+        }
+        return nearest;
+    }
     private bool spawnPaused = false;
     private bool waveActive = false;
     private int spawnedInWave = 0;
@@ -48,7 +57,12 @@ public class EnemyManager : MonoBehaviour
     private float nextWaveTimer = 0f;
 
     private Transform player;
-    private readonly List<GameObject> availableEnemies = new List<GameObject>();
+    private readonly Dictionary<EnemyAgent, int> slots = new();
+    private EncounterRoster roster;
+    private EnemyProjectiles shots;
+    private PlayerHealth victim;
+    private Action<EnemyAgent> returnAgent;
+    private Action<GameObject, Vector3, Transform> spawnGem;
     private EnemyPool enemyPool;
     private ExpGemPool expGemPool;
 
@@ -66,15 +80,18 @@ public class EnemyManager : MonoBehaviour
             return;
         }
 
-        activeEnemyCount = GameObject.FindGameObjectsWithTag(EnemyTag).Length;
+        returnAgent = ReturnEnemyToPool;
+        spawnGem = expGemPool.Spawn;
+        victim = player.GetComponent<PlayerHealth>();
+        roster = new EncounterRoster(spawnWaves);
+        shots = new EnemyProjectiles(transform, player.GetComponent<SpriteRenderer>().sharedMaterial, victim);
         InitializePools();
-        UpdateAvailableEnemies();
         BeginWave(currentWave);
     }
 
     private void Update()
     {
-        if (player == null)
+        if (player == null || Time.timeScale == 0f)
         {
             return;
         }
@@ -82,7 +99,7 @@ public class EnemyManager : MonoBehaviour
         gameTimer += Time.deltaTime;
         spawnTimer -= Time.deltaTime;
 
-        UpdateAvailableEnemies();
+        shots.Tick(Time.deltaTime);
 
         if (!waveActive)
         {
@@ -111,13 +128,13 @@ public class EnemyManager : MonoBehaviour
             return;
         }
 
-        spawnTimer = CalculateSpawnInterval();
-
-        if (CanSpawnMoreEnemies())
+        if (activeAgents.Count >= maxEnemies) return;
+        if (SpawnEnemy())
         {
-            SpawnEnemy();
+            spawnTimer = CalculateSpawnInterval();
             spawnedInWave++;
         }
+        else spawnTimer = .1f;
     }
 
     private void HandleNextWaveCountdown()
@@ -131,51 +148,34 @@ public class EnemyManager : MonoBehaviour
         BeginWave(currentWave);
     }
 
-    private void UpdateAvailableEnemies()
+    private bool SpawnEnemy()
     {
-        foreach (var wave in spawnWaves)
+        int index = roster.Pick(currentWave, gameTimer, UnityEngine.Random.value);
+        if (index < 0) return false;
+        Vector2 spawn = player.position;
+        for (int attempt = 0; attempt < 48; attempt++)
         {
-            if (wave == null || wave.enemyPrefab == null)
-            {
-                continue;
-            }
-
-            if (gameTimer >= wave.timeToStartSpawning &&
-                !availableEnemies.Contains(wave.enemyPrefab))
-            {
-                availableEnemies.Add(wave.enemyPrefab);
-            }
+            float angle = UnityEngine.Random.value * Mathf.PI * 2;
+            float radius = UnityEngine.Random.Range(minSpawnRadius, maxSpawnRadius);
+            spawn = (Vector2)player.position + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
+            if (spawnBounds.Contains(spawn)) break;
         }
-    }
-
-    private void SpawnEnemy()
-    {
-        if (availableEnemies.Count == 0)
-        {
-            return;
-        }
-
-        GameObject prefab = availableEnemies[UnityEngine.Random.Range(0, availableEnemies.Count)];
+        if (!spawnBounds.Contains(spawn)) return false;
+        GameObject prefab = spawnWaves[index].enemyPrefab;
         EnemyAgent enemy = enemyPool.Rent(prefab);
-        if (enemy == null)
-        {
-            return;
-        }
+        if (!enemy) return false;
+        enemy.transform.SetPositionAndRotation(spawn, Quaternion.identity);
+        float healthScale = Mathf.Pow(healthMultiplierPerWave, currentWave - 1);
+        float damageScale = Mathf.Pow(damageMultiplierPerWave, currentWave - 1);
+        float speedScale = Mathf.Pow(speedMultiplierPerWave, currentWave - 1);
 
-        float angle = UnityEngine.Random.Range(0f, 360f) * Mathf.Deg2Rad;
-        float radius = UnityEngine.Random.Range(minSpawnRadius, maxSpawnRadius);
-        Vector3 spawnPos = player.position + new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0) * radius;
-
-        enemy.transform.SetPositionAndRotation(spawnPos, Quaternion.identity);
-
-        float h = Mathf.Pow(healthMultiplierPerWave, currentWave - 1);
-        float d = Mathf.Pow(damageMultiplierPerWave, currentWave - 1);
-        float s = Mathf.Pow(speedMultiplierPerWave, currentWave - 1);
-
-        enemy.ConfigureForSpawn(player, h, d, s, ReturnEnemyToPool);
-        enemy.SetExpDropSpawner(expGemPool.Spawn);
+        enemy.ConfigureForSpawn(victim, healthScale, damageScale, speedScale, spawnBounds,
+            shots, returnAgent, spawnGem);
+        activeAgents.Add(enemy);
+        slots.Add(enemy, index);
+        roster.Spawned(index);
         enemy.gameObject.SetActive(true);
-        activeEnemyCount++;
+        return true;
     }
 
     private float CalculateSpawnInterval()
@@ -183,14 +183,9 @@ public class EnemyManager : MonoBehaviour
         return Mathf.Lerp(initialSpawnInterval, minSpawnInterval, gameTimer / SpawnRampDuration);
     }
 
-    private bool CanSpawnMoreEnemies()
-    {
-        return activeEnemyCount < maxEnemies;
-    }
-
     private bool IsCurrentWaveCompleted()
     {
-        return spawnedInWave >= targetEnemiesInWave && activeEnemyCount <= 0;
+        return spawnedInWave >= targetEnemiesInWave && activeAgents.Count == 0;
     }
 
     private void EndCurrentWave()
@@ -240,12 +235,14 @@ public class EnemyManager : MonoBehaviour
 
     private void ReturnEnemyToPool(EnemyAgent enemy)
     {
+        if (!activeAgents.Remove(enemy)) return;
         if (enemy == null)
         {
             return;
         }
 
+        roster.Returned(slots[enemy]);
+        slots.Remove(enemy);
         enemyPool.Return(enemy);
-        activeEnemyCount = Mathf.Max(0, activeEnemyCount - 1);
     }
 }
