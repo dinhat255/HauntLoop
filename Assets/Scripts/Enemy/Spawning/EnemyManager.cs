@@ -64,6 +64,7 @@ public class EnemyManager : MonoBehaviour
     private EnemyProjectiles shots;
     private PlayerHealth victim;
     private EnemyCrowd crowd;
+    private SpawnFormation formation;
     private int spawnSequence;
     private Action<EnemyAgent> returnAgent;
     private Action<GameObject, Vector3, Transform> spawnGem;
@@ -89,6 +90,7 @@ public class EnemyManager : MonoBehaviour
         victim = player.GetComponent<PlayerHealth>();
         roster = new EncounterRoster(spawnWaves);
         crowd = new EnemyCrowd(spawnBounds, maxEnemies, player.position);
+        formation = new SpawnFormation(spawnBounds, minSpawnRadius, maxSpawnRadius, maxEnemies);
         shots = new EnemyProjectiles(transform, player.GetComponent<SpriteRenderer>().sharedMaterial, victim);
         InitializePools();
         BeginWave(currentWave);
@@ -165,15 +167,11 @@ public class EnemyManager : MonoBehaviour
     {
         int index = roster.Pick(currentWave, gameTimer, UnityEngine.Random.value);
         if (index < 0) return false;
-        Vector2 spawn = player.position;
-        for (int attempt = 0; attempt < 48; attempt++)
-        {
-            float angle = UnityEngine.Random.value * Mathf.PI * 2;
-            float radius = UnityEngine.Random.Range(minSpawnRadius, maxSpawnRadius);
-            spawn = (Vector2)player.position + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
-            if (spawnBounds.Contains(spawn)) break;
-        }
-        if (!spawnBounds.Contains(spawn)) return false;
+        formation.ClearOccupants();
+        foreach (var agent in activeAgents)
+            if (agent) formation.Avoid(agent.transform.position);
+        if (!formation.TryChoose(player.position, crowd.TargetVelocity, spawnedInWave,
+                UnityEngine.Random.value, out Vector2 spawn)) return false;
         GameObject prefab = spawnWaves[index].enemyPrefab;
         EnemyAgent enemy = enemyPool.Rent(prefab);
         if (!enemy) return false;
@@ -210,6 +208,7 @@ public class EnemyManager : MonoBehaviour
 
     private void BeginWave(int waveNumber)
     {
+        formation.BeginWave(UnityEngine.Random.value * 360f);
         waveActive = true;
         spawnedInWave = 0;
         targetEnemiesInWave = Mathf.Max(1, baseEnemiesPerWave + (waveNumber - 1) * enemiesPerWaveIncrement);
