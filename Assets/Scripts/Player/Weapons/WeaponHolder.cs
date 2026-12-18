@@ -12,6 +12,7 @@ public class WeaponHolder : MonoBehaviour
     private PlayerStats playerStats;
     private PlayerController playerController;
     private Camera mainCamera;
+    public System.Func<Vector2, bool> PointerOverControl { get; set; }
 
     private void Awake()
     {
@@ -81,7 +82,8 @@ public class WeaponHolder : MonoBehaviour
 
     private void OnAttackStarted(InputAction.CallbackContext _)
     {
-        if (Time.timeScale == 0f || currentWeapon == null)
+        if (Time.timeScale == 0f || currentWeapon == null ||
+            (Mouse.current != null && PointerOverControl?.Invoke(Mouse.current.position.ReadValue()) == true))
         {
             return;
         }

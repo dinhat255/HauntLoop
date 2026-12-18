@@ -25,7 +25,6 @@ public class PauseToggleButton : MonoBehaviour
 
     public void TogglePause()
     {
-        if (!isPaused && Time.timeScale == 0f) return;
         SetPausedState(!isPaused);
     }
 

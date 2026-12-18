@@ -1,0 +1,999 @@
+{
+  "frames": [
+    {
+      "id": "night",
+      "x": 1,
+      "y": 1,
+      "w": 384,
+      "h": 216
+    },
+    {
+      "id": "ghost",
+      "x": 387,
+      "y": 1,
+      "w": 32,
+      "h": 32
+    },
+    {
+      "id": "witch0",
+      "x": 421,
+      "y": 1,
+      "w": 72,
+      "h": 72
+    },
+    {
+      "id": "witch1",
+      "x": 495,
+      "y": 1,
+      "w": 72,
+      "h": 72
+    },
+    {
+      "id": "witch2",
+      "x": 569,
+      "y": 1,
+      "w": 72,
+      "h": 72
+    },
+    {
+      "id": "witch3",
+      "x": 643,
+      "y": 1,
+      "w": 72,
+      "h": 72
+    },
+    {
+      "id": "witch4",
+      "x": 717,
+      "y": 1,
+      "w": 72,
+      "h": 72
+    },
+    {
+      "id": "witch5",
+      "x": 791,
+      "y": 1,
+      "w": 72,
+      "h": 72
+    },
+    {
+      "id": "witch6",
+      "x": 865,
+      "y": 1,
+      "w": 72,
+      "h": 72
+    },
+    {
+      "id": "witch7",
+      "x": 939,
+      "y": 1,
+      "w": 72,
+      "h": 72
+    },
+    {
+      "id": "pumpkin",
+      "x": 1,
+      "y": 219,
+      "w": 16,
+      "h": 16
+    },
+    {
+      "id": "logo",
+      "x": 19,
+      "y": 219,
+      "w": 244,
+      "h": 64
+    },
+    {
+      "id": "play",
+      "x": 265,
+      "y": 219,
+      "w": 126,
+      "h": 24
+    },
+    {
+      "id": "playOn",
+      "x": 393,
+      "y": 219,
+      "w": 126,
+      "h": 24
+    },
+    {
+      "id": "help",
+      "x": 521,
+      "y": 219,
+      "w": 126,
+      "h": 24
+    },
+    {
+      "id": "helpOn",
+      "x": 649,
+      "y": 219,
+      "w": 126,
+      "h": 24
+    },
+    {
+      "id": "scores",
+      "x": 777,
+      "y": 219,
+      "w": 126,
+      "h": 24
+    },
+    {
+      "id": "scoresOn",
+      "x": 1,
+      "y": 285,
+      "w": 126,
+      "h": 24
+    },
+    {
+      "id": "retry",
+      "x": 129,
+      "y": 285,
+      "w": 126,
+      "h": 24
+    },
+    {
+      "id": "retryOn",
+      "x": 257,
+      "y": 285,
+      "w": 126,
+      "h": 24
+    },
+    {
+      "id": "back",
+      "x": 385,
+      "y": 285,
+      "w": 126,
+      "h": 24
+    },
+    {
+      "id": "backOn",
+      "x": 513,
+      "y": 285,
+      "w": 126,
+      "h": 24
+    },
+    {
+      "id": "resume",
+      "x": 641,
+      "y": 285,
+      "w": 126,
+      "h": 24
+    },
+    {
+      "id": "resumeOn",
+      "x": 769,
+      "y": 285,
+      "w": 126,
+      "h": 24
+    },
+    {
+      "id": "menu",
+      "x": 897,
+      "y": 285,
+      "w": 126,
+      "h": 24
+    },
+    {
+      "id": "menuOn",
+      "x": 1,
+      "y": 311,
+      "w": 126,
+      "h": 24
+    },
+    {
+      "id": "exit",
+      "x": 129,
+      "y": 311,
+      "w": 126,
+      "h": 24
+    },
+    {
+      "id": "exitOn",
+      "x": 257,
+      "y": 311,
+      "w": 126,
+      "h": 24
+    },
+    {
+      "id": "mute",
+      "x": 385,
+      "y": 311,
+      "w": 20,
+      "h": 20
+    },
+    {
+      "id": "muteOn",
+      "x": 407,
+      "y": 311,
+      "w": 20,
+      "h": 20
+    },
+    {
+      "id": "sound",
+      "x": 429,
+      "y": 311,
+      "w": 20,
+      "h": 20
+    },
+    {
+      "id": "soundOn",
+      "x": 451,
+      "y": 311,
+      "w": 20,
+      "h": 20
+    },
+    {
+      "id": "pause",
+      "x": 473,
+      "y": 311,
+      "w": 20,
+      "h": 20
+    },
+    {
+      "id": "pauseOn",
+      "x": 495,
+      "y": 311,
+      "w": 20,
+      "h": 20
+    },
+    {
+      "id": "shade",
+      "x": 517,
+      "y": 311,
+      "w": 384,
+      "h": 216
+    },
+    {
+      "id": "helpPage",
+      "x": 1,
+      "y": 529,
+      "w": 246,
+      "h": 182
+    },
+    {
+      "id": "scoresPage",
+      "x": 249,
+      "y": 529,
+      "w": 246,
+      "h": 182
+    },
+    {
+      "id": "pausedPage",
+      "x": 497,
+      "y": 529,
+      "w": 246,
+      "h": 182
+    },
+    {
+      "id": "overPage",
+      "x": 745,
+      "y": 529,
+      "w": 246,
+      "h": 182
+    },
+    {
+      "id": "digit0",
+      "x": 993,
+      "y": 529,
+      "w": 6,
+      "h": 9
+    },
+    {
+      "id": "digit1",
+      "x": 1001,
+      "y": 529,
+      "w": 6,
+      "h": 9
+    },
+    {
+      "id": "digit2",
+      "x": 1009,
+      "y": 529,
+      "w": 6,
+      "h": 9
+    },
+    {
+      "id": "digit3",
+      "x": 1017,
+      "y": 529,
+      "w": 6,
+      "h": 9
+    },
+    {
+      "id": "digit4",
+      "x": 1,
+      "y": 713,
+      "w": 6,
+      "h": 9
+    },
+    {
+      "id": "digit5",
+      "x": 9,
+      "y": 713,
+      "w": 6,
+      "h": 9
+    },
+    {
+      "id": "digit6",
+      "x": 17,
+      "y": 713,
+      "w": 6,
+      "h": 9
+    },
+    {
+      "id": "digit7",
+      "x": 25,
+      "y": 713,
+      "w": 6,
+      "h": 9
+    },
+    {
+      "id": "digit8",
+      "x": 33,
+      "y": 713,
+      "w": 6,
+      "h": 9
+    },
+    {
+      "id": "digit9",
+      "x": 41,
+      "y": 713,
+      "w": 6,
+      "h": 9
+    },
+    {
+      "id": "digit.",
+      "x": 49,
+      "y": 713,
+      "w": 6,
+      "h": 9
+    },
+    {
+      "id": "digit-",
+      "x": 57,
+      "y": 713,
+      "w": 6,
+      "h": 9
+    },
+    {
+      "id": "digit:",
+      "x": 65,
+      "y": 713,
+      "w": 6,
+      "h": 9
+    },
+    {
+      "id": "digit/",
+      "x": 73,
+      "y": 713,
+      "w": 6,
+      "h": 9
+    },
+    {
+      "id": "vitals",
+      "x": 81,
+      "y": 713,
+      "w": 107,
+      "h": 28
+    },
+    {
+      "id": "red",
+      "x": 190,
+      "y": 713,
+      "w": 84,
+      "h": 8
+    },
+    {
+      "id": "jade",
+      "x": 276,
+      "y": 713,
+      "w": 55,
+      "h": 4
+    },
+    {
+      "id": "clock",
+      "x": 333,
+      "y": 713,
+      "w": 80,
+      "h": 25
+    },
+    {
+      "id": "points",
+      "x": 415,
+      "y": 713,
+      "w": 56,
+      "h": 15
+    },
+    {
+      "id": "reward",
+      "x": 473,
+      "y": 713,
+      "w": 208,
+      "h": 40
+    },
+    {
+      "id": "gift0",
+      "x": 683,
+      "y": 713,
+      "w": 96,
+      "h": 130
+    },
+    {
+      "id": "gift0On",
+      "x": 781,
+      "y": 713,
+      "w": 96,
+      "h": 130
+    },
+    {
+      "id": "gift1",
+      "x": 879,
+      "y": 713,
+      "w": 96,
+      "h": 130
+    },
+    {
+      "id": "gift1On",
+      "x": 1,
+      "y": 845,
+      "w": 96,
+      "h": 130
+    },
+    {
+      "id": "gift2",
+      "x": 99,
+      "y": 845,
+      "w": 96,
+      "h": 130
+    },
+    {
+      "id": "gift2On",
+      "x": 197,
+      "y": 845,
+      "w": 96,
+      "h": 130
+    },
+    {
+      "id": "tip",
+      "x": 295,
+      "y": 845,
+      "w": 212,
+      "h": 16
+    },
+    {
+      "id": "bossI",
+      "x": 509,
+      "y": 845,
+      "w": 144,
+      "h": 20
+    },
+    {
+      "id": "bossII",
+      "x": 655,
+      "y": 845,
+      "w": 144,
+      "h": 20
+    },
+    {
+      "id": "bossBar",
+      "x": 801,
+      "y": 845,
+      "w": 132,
+      "h": 3
+    }
+  ],
+  "nodes": [
+    {
+      "screen": "menu",
+      "id": "night",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "screen": "menu",
+      "id": "ghost",
+      "x": 281,
+      "y": 134
+    },
+    {
+      "screen": "menu",
+      "id": "witch0",
+      "x": 45,
+      "y": 117
+    },
+    {
+      "screen": "menu",
+      "id": "pumpkin",
+      "x": 101,
+      "y": 172
+    },
+    {
+      "screen": "help",
+      "id": "night",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "screen": "help",
+      "id": "ghost",
+      "x": 281,
+      "y": 134
+    },
+    {
+      "screen": "help",
+      "id": "witch0",
+      "x": 45,
+      "y": 117
+    },
+    {
+      "screen": "help",
+      "id": "pumpkin",
+      "x": 101,
+      "y": 172
+    },
+    {
+      "screen": "scores",
+      "id": "night",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "screen": "scores",
+      "id": "ghost",
+      "x": 281,
+      "y": 134
+    },
+    {
+      "screen": "scores",
+      "id": "witch0",
+      "x": 45,
+      "y": 117
+    },
+    {
+      "screen": "scores",
+      "id": "pumpkin",
+      "x": 101,
+      "y": 172
+    },
+    {
+      "screen": "menu",
+      "id": "logo",
+      "x": 70,
+      "y": 31
+    },
+    {
+      "screen": "menu",
+      "id": "play",
+      "x": 129,
+      "y": 102,
+      "action": "play",
+      "hot": "playOn"
+    },
+    {
+      "screen": "menu",
+      "id": "help",
+      "x": 129,
+      "y": 130,
+      "action": "help",
+      "hot": "helpOn"
+    },
+    {
+      "screen": "menu",
+      "id": "scores",
+      "x": 129,
+      "y": 158,
+      "action": "scores",
+      "hot": "scoresOn"
+    },
+    {
+      "screen": "menu",
+      "id": "sound",
+      "x": 355,
+      "y": 8,
+      "action": "sound",
+      "hot": "soundOn"
+    },
+    {
+      "screen": "menu",
+      "id": "exit",
+      "x": 129,
+      "y": 186,
+      "action": "exit",
+      "hot": "exitOn",
+      "desktop": true
+    },
+    {
+      "screen": "help",
+      "id": "shade",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "screen": "scores",
+      "id": "shade",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "screen": "paused",
+      "id": "shade",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "screen": "over",
+      "id": "shade",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "screen": "upgrade",
+      "id": "shade",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "screen": "help",
+      "id": "helpPage",
+      "x": 69,
+      "y": 17
+    },
+    {
+      "screen": "help",
+      "id": "back",
+      "x": 129,
+      "y": 160,
+      "action": "back",
+      "hot": "backOn"
+    },
+    {
+      "screen": "scores",
+      "id": "scoresPage",
+      "x": 69,
+      "y": 17
+    },
+    {
+      "screen": "scores",
+      "id": "back",
+      "x": 129,
+      "y": 160,
+      "action": "back",
+      "hot": "backOn"
+    },
+    {
+      "screen": "paused",
+      "id": "pausedPage",
+      "x": 69,
+      "y": 17
+    },
+    {
+      "screen": "paused",
+      "id": "resume",
+      "x": 129,
+      "y": 117,
+      "action": "resume",
+      "hot": "resumeOn"
+    },
+    {
+      "screen": "paused",
+      "id": "menu",
+      "x": 129,
+      "y": 146,
+      "action": "menu",
+      "hot": "menuOn"
+    },
+    {
+      "screen": "paused",
+      "id": "sound",
+      "x": 282,
+      "y": 167,
+      "action": "sound",
+      "hot": "soundOn"
+    },
+    {
+      "screen": "over",
+      "id": "overPage",
+      "x": 69,
+      "y": 17
+    },
+    {
+      "screen": "over",
+      "id": "retry",
+      "x": 129,
+      "y": 117,
+      "action": "retry",
+      "hot": "retryOn"
+    },
+    {
+      "screen": "over",
+      "id": "menu",
+      "x": 129,
+      "y": 146,
+      "action": "menu",
+      "hot": "menuOn"
+    },
+    {
+      "screen": "over",
+      "id": "sound",
+      "x": 282,
+      "y": 167,
+      "action": "sound",
+      "hot": "soundOn"
+    },
+    {
+      "screen": "scores",
+      "id": "digit",
+      "x": 179,
+      "y": 68,
+      "value": "score0"
+    },
+    {
+      "screen": "scores",
+      "id": "digit",
+      "x": 257,
+      "y": 68,
+      "value": "time0"
+    },
+    {
+      "screen": "scores",
+      "id": "digit",
+      "x": 179,
+      "y": 86,
+      "value": "score1"
+    },
+    {
+      "screen": "scores",
+      "id": "digit",
+      "x": 257,
+      "y": 86,
+      "value": "time1"
+    },
+    {
+      "screen": "scores",
+      "id": "digit",
+      "x": 179,
+      "y": 104,
+      "value": "score2"
+    },
+    {
+      "screen": "scores",
+      "id": "digit",
+      "x": 257,
+      "y": 104,
+      "value": "time2"
+    },
+    {
+      "screen": "scores",
+      "id": "digit",
+      "x": 179,
+      "y": 122,
+      "value": "score3"
+    },
+    {
+      "screen": "scores",
+      "id": "digit",
+      "x": 257,
+      "y": 122,
+      "value": "time3"
+    },
+    {
+      "screen": "scores",
+      "id": "digit",
+      "x": 179,
+      "y": 140,
+      "value": "score4"
+    },
+    {
+      "screen": "scores",
+      "id": "digit",
+      "x": 257,
+      "y": 140,
+      "value": "time4"
+    },
+    {
+      "screen": "over",
+      "id": "digit",
+      "x": 255,
+      "y": 55,
+      "value": "wave"
+    },
+    {
+      "screen": "over",
+      "id": "digit",
+      "x": 255,
+      "y": 76,
+      "value": "time"
+    },
+    {
+      "screen": "over",
+      "id": "digit",
+      "x": 255,
+      "y": 97,
+      "value": "score"
+    },
+    {
+      "screen": "paused",
+      "id": "digit",
+      "x": 255,
+      "y": 55,
+      "value": "damage"
+    },
+    {
+      "screen": "paused",
+      "id": "digit",
+      "x": 255,
+      "y": 76,
+      "value": "speed"
+    },
+    {
+      "screen": "paused",
+      "id": "digit",
+      "x": 255,
+      "y": 97,
+      "value": "health"
+    },
+    {
+      "screen": "playing",
+      "id": "vitals",
+      "x": 7,
+      "y": 6
+    },
+    {
+      "screen": "playing",
+      "id": "red",
+      "x": 27,
+      "y": 10,
+      "fill": "hp"
+    },
+    {
+      "screen": "playing",
+      "id": "jade",
+      "x": 23,
+      "y": 23,
+      "fill": "xp"
+    },
+    {
+      "screen": "playing",
+      "id": "digit",
+      "x": 68,
+      "y": 10,
+      "value": "health"
+    },
+    {
+      "screen": "playing",
+      "id": "digit",
+      "x": 104,
+      "y": 23,
+      "value": "level"
+    },
+    {
+      "screen": "playing",
+      "id": "clock",
+      "x": 152,
+      "y": 5
+    },
+    {
+      "screen": "playing",
+      "id": "digit",
+      "x": 192,
+      "y": 9,
+      "value": "time"
+    },
+    {
+      "screen": "playing",
+      "id": "digit",
+      "x": 203,
+      "y": 21,
+      "value": "wave"
+    },
+    {
+      "screen": "playing",
+      "id": "points",
+      "x": 271,
+      "y": 8
+    },
+    {
+      "screen": "playing",
+      "id": "digit",
+      "x": 303,
+      "y": 12,
+      "value": "score"
+    },
+    {
+      "screen": "playing",
+      "id": "sound",
+      "x": 331,
+      "y": 6,
+      "action": "sound",
+      "hot": "soundOn"
+    },
+    {
+      "screen": "playing",
+      "id": "pause",
+      "x": 355,
+      "y": 6,
+      "action": "pause",
+      "hot": "pauseOn"
+    },
+    {
+      "screen": "upgrade",
+      "id": "reward",
+      "x": 88,
+      "y": 11
+    },
+    {
+      "screen": "upgrade",
+      "id": "gift0",
+      "x": 38,
+      "y": 57,
+      "action": "gift0",
+      "hot": "gift0On"
+    },
+    {
+      "screen": "upgrade",
+      "id": "gift1",
+      "x": 144,
+      "y": 57,
+      "action": "gift1",
+      "hot": "gift1On"
+    },
+    {
+      "screen": "upgrade",
+      "id": "gift2",
+      "x": 250,
+      "y": 57,
+      "action": "gift2",
+      "hot": "gift2On"
+    },
+    {
+      "screen": "upgrade",
+      "id": "tip",
+      "x": 86,
+      "y": 191
+    }
+  ],
+  "stats": {
+    "damageMultiplierPerLevel": 1.1,
+    "speedMultiplierPerLevel": 1.05,
+    "maxHealthPerLevel": 50,
+    "damage": 10,
+    "maxHealth": 500,
+    "moveSpeed": 4,
+    "healPerLevel": 60
+  },
+  "bob": [
+    0,
+    1,
+    2,
+    2,
+    2,
+    1,
+    0,
+    -1,
+    -2,
+    -2,
+    -2,
+    -1
+  ],
+  "idle": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    3,
+    4,
+    4,
+    4,
+    4,
+    5,
+    6,
+    6,
+    7,
+    7
+  ]
+}
