@@ -21,6 +21,10 @@ public class PlayerCombat : MonoBehaviour
     private PlayerHealth playerHealth;
 
     public event Action StatsChanged;
+    public event Action UpgradeOffered;
+    public event Action<Upgrade> UpgradeApplied;
+    public int PendingUpgrades { get; private set; }
+    public enum Upgrade { Damage, Speed, Health }
 
     private void Start()
     {
@@ -32,7 +36,7 @@ public class PlayerCombat : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!other.CompareTag(ExperienceTag)) return;
+        if (!other.gameObject.activeInHierarchy || !other.CompareTag(ExperienceTag)) return;
 
         ExpGemPickup pickup = other.GetComponent<ExpGemPickup>();
         int amount = pickup != null ? pickup.ExpValue : 1;
@@ -54,12 +58,14 @@ public class PlayerCombat : MonoBehaviour
         currentEXP += amount;
         totalEXP += amount;
 
-        while (currentEXP >= expToNextLevel)
+        bool wasPending = PendingUpgrades > 0;
+        while (expToNextLevel > 0 && currentEXP >= expToNextLevel)
         {
             currentEXP -= expToNextLevel;
             LevelUp();
         }
         StatsChanged?.Invoke();
+        if (!wasPending && PendingUpgrades > 0) UpgradeOffered?.Invoke();
     }
 
     private void LevelUp()
@@ -76,8 +82,28 @@ public class PlayerCombat : MonoBehaviour
             playerHealth.Heal(playerStats.HealPerLevel);
         }
 
-        playerStats.AddDamageMultiplier(playerStats.DamageMultiplierPerLevel);
-        playerStats.AddMoveSpeedMultiplier(playerStats.SpeedMultiplierPerLevel);
+        PendingUpgrades++;
+    }
+
+    public void ChooseUpgrade(Upgrade upgrade)
+    {
+        if (PendingUpgrades <= 0 || playerHealth.CurrentHealth <= 0) return;
+        switch (upgrade)
+        {
+            case Upgrade.Damage:
+                playerStats.AddDamageMultiplier(playerStats.DamageMultiplierPerLevel);
+                break;
+            case Upgrade.Speed:
+                playerStats.AddMoveSpeedMultiplier(playerStats.SpeedMultiplierPerLevel);
+                break;
+            case Upgrade.Health:
+                playerStats.AddMaxHealth(playerStats.MaxHealthPerLevel);
+                playerHealth.Heal(playerStats.MaxHealthPerLevel);
+                break;
+            default: return;
+        }
+        PendingUpgrades--;
+        UpgradeApplied?.Invoke(upgrade);
         StatsChanged?.Invoke();
     }
 

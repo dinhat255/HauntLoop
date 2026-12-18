@@ -18,5 +18,6 @@ MonoBehaviour:
   pickupRadius: 1
   attackCooldown: 0
   healPerLevel: 60
-  damageMultiplierPerLevel: 1.05
-  speedMultiplierPerLevel: 1.025
+  damageMultiplierPerLevel: 1.1
+  speedMultiplierPerLevel: 1.05
+  maxHealthPerLevel: 50

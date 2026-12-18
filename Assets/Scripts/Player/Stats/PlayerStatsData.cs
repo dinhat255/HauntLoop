@@ -14,4 +14,5 @@ public class PlayerStatsData : ScriptableObject
     public float healPerLevel = 10f;
     public float damageMultiplierPerLevel = 1.03f;
     public float speedMultiplierPerLevel = 1.02f;
+    public float maxHealthPerLevel = 50f;
 }

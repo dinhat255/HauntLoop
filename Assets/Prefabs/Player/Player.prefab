@@ -148,6 +148,7 @@ GameObject:
   - component: {fileID: 7252536853184099341}
   - component: {fileID: 3097094398727596307}
   - component: {fileID: 5382025867571971105}
+  - component: {fileID: 8256499718254304505}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -155,6 +156,18 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &8256499718254304505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3911095356620139871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d2862c6071141beaf9045b7e40e03b5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!4 &2538660449612299449
 Transform:
   m_ObjectHideFlags: 0

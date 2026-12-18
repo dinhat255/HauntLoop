@@ -35,6 +35,27 @@ public class PlayerProgressUI : MonoBehaviour
         }
     }
 
+    private GameManager game;
+
+    private void Update()
+    {
+        if (!playerCombat || playerCombat.PendingUpgrades == 0) return;
+        var keyboard = UnityEngine.InputSystem.Keyboard.current;
+        if (keyboard == null) return;
+        if (!game) game = FindFirstObjectByType<GameManager>();
+        if (!game) return;
+        if (keyboard.digit1Key.wasPressedThisFrame) game.ChooseUpgrade(PlayerCombat.Upgrade.Damage);
+        else if (keyboard.digit2Key.wasPressedThisFrame) game.ChooseUpgrade(PlayerCombat.Upgrade.Speed);
+        else if (keyboard.digit3Key.wasPressedThisFrame) game.ChooseUpgrade(PlayerCombat.Upgrade.Health);
+    }
+
+    private void OnGUI()
+    {
+        if (playerCombat && playerCombat.PendingUpgrades > 0)
+            GUI.Box(new Rect((Screen.width - 360) / 2f, Screen.height / 2f - 25, 360, 50),
+                "Choose an upgrade\n[1] Damage     [2] Speed     [3] Max HP");
+    }
+
     private void Start()
     {
         InitializeExpUI();

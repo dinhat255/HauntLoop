@@ -15,6 +15,7 @@ public class PlayerStats : MonoBehaviour
     public float HealPerLevel { get; private set; }
     public float DamageMultiplierPerLevel { get; private set; }
     public float SpeedMultiplierPerLevel { get; private set; }
+    public float MaxHealthPerLevel => baseStats.maxHealthPerLevel;
 
     public event Action StatsChanged;
 

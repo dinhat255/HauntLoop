@@ -25,16 +25,17 @@ public class PauseToggleButton : MonoBehaviour
 
     public void TogglePause()
     {
+        if (!isPaused && Time.timeScale == 0f) return;
         SetPausedState(!isPaused);
     }
 
     private void SetPausedState(bool paused)
     {
         isPaused = paused;
+        // Scaled animators freeze in place. Disabling them would discard mid-swing events.
         Time.timeScale = isPaused ? 0f : 1f;
 
         UpdateButtonSprite();
-        SetAnimators(!isPaused);
 
         if (pausePanel != null)
         {
@@ -56,15 +57,5 @@ public class PauseToggleButton : MonoBehaviour
         }
 
         buttonImage.sprite = isPaused ? playSprite : pauseSprite;
-    }
-
-    private void SetAnimators(bool state)
-    {
-        Animator[] animators = FindObjectsByType<Animator>(FindObjectsSortMode.None);
-
-        foreach (Animator anim in animators)
-        {
-            anim.enabled = state;
-        }
     }
 }
