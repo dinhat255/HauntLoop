@@ -6,9 +6,11 @@ public class WeaponHitbox : MonoBehaviour
     public float damage = 1f;
 
     private readonly HashSet<EnemyAgent> alreadyHitEnemies = new HashSet<EnemyAgent>();
+    private PlayerFeedback feedback;
 
     private void Awake()
     {
+        feedback = GetComponentInParent<PlayerFeedback>();
         gameObject.SetActive(false);
     }
 
@@ -26,8 +28,7 @@ public class WeaponHitbox : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        EnemyAgent enemy = other.GetComponentInParent<EnemyAgent>();
-        if (enemy == null || enemy.IsDead())
+        if (!other.TryGetComponent<EnemyAgent>(out var enemy) || enemy.IsDead())
         {
             return;
         }
@@ -38,6 +39,7 @@ public class WeaponHitbox : MonoBehaviour
         }
 
         alreadyHitEnemies.Add(enemy);
+        if (feedback != null) feedback.Hit(other.bounds.center);
         enemy.TakeDamage(damage);
 
         if (AudioManager.Instance != null)

@@ -12,7 +12,9 @@ public class WeaponHolder : MonoBehaviour
     private PlayerStats playerStats;
     private PlayerController playerController;
     private Camera mainCamera;
+    private EnemyManager enemies;
     public System.Func<Vector2, bool> PointerOverControl { get; set; }
+    private bool waitForRelease;
 
     private void Awake()
     {
@@ -20,6 +22,7 @@ public class WeaponHolder : MonoBehaviour
         playerStats = GetComponentInParent<PlayerStats>();
         playerController = GetComponentInParent<PlayerController>();
         mainCamera = Camera.main;
+        enemies = FindFirstObjectByType<EnemyManager>();
 
         if (currentWeapon == null)
         {
@@ -32,12 +35,10 @@ public class WeaponHolder : MonoBehaviour
     private void OnEnable()
     {
         playerControls.Enable();
-        playerControls.Combat.Attack.started += OnAttackStarted;
     }
 
     private void OnDisable()
     {
-        playerControls.Combat.Attack.started -= OnAttackStarted;
         playerControls.Disable();
     }
 
@@ -48,18 +49,23 @@ public class WeaponHolder : MonoBehaviour
 
     private void Update()
     {
-        if (Time.timeScale == 0f)
+        bool auto = Keyboard.current?.spaceKey.isPressed == true;
+        bool held = playerControls.Combat.Attack.IsPressed();
+        if (Time.timeScale == 0f || (held && Mouse.current != null &&
+            PointerOverControl?.Invoke(Mouse.current.position.ReadValue()) == true))
         {
+            waitForRelease = held || auto;
             return;
         }
-
-        Vector2 aimDirection = GetAimDirection();
-        AimWeapon(aimDirection);
-
-        if (currentWeapon != null)
-        {
-            currentWeapon.Tick(Time.deltaTime);
-        }
+        if (!held && !auto) waitForRelease = false;
+        if (currentWeapon == null) return;
+        currentWeapon.Tick(Time.deltaTime);
+        if (currentWeapon.LocksAim) return;
+        Transform target = auto && enemies != null ? enemies.NearestTarget(transform.position) : null;
+        Vector2 aim = target ? ((Vector2)(target.position - transform.position)).normalized : GetAimDirection();
+        AimWeapon(aim);
+        if ((held || auto || playerControls.Combat.Attack.WasPressedThisFrame()) && !waitForRelease)
+            currentWeapon.TryAttack(aim);
     }
 
     public void Equip(WeaponBase weapon, WeaponData weaponData)
@@ -78,17 +84,6 @@ public class WeaponHolder : MonoBehaviour
 
         Transform owner = playerController != null ? playerController.transform : transform.root;
         currentWeapon.Initialize(owner, playerStats, startingWeaponData);
-    }
-
-    private void OnAttackStarted(InputAction.CallbackContext _)
-    {
-        if (Time.timeScale == 0f || currentWeapon == null ||
-            (Mouse.current != null && PointerOverControl?.Invoke(Mouse.current.position.ReadValue()) == true))
-        {
-            return;
-        }
-
-        currentWeapon.TryAttack(GetAimDirection());
     }
 
     private Vector2 GetAimDirection()
@@ -118,7 +113,8 @@ public class WeaponHolder : MonoBehaviour
         }
 
         float angle = Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg;
-        bool facingLeft = aimDirection.x < 0f;
+        if (playerController != null) playerController.FaceAim(aimDirection);
+        bool facingLeft = playerController != null ? playerController.FacingLeft : aimDirection.x < 0f;
 
         transform.rotation = Quaternion.Euler(0f, 0f, angle);
         transform.localScale = new Vector3(1f, facingLeft ? -1f : 1f, 1f);

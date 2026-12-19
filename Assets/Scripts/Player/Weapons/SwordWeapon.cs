@@ -12,7 +12,10 @@ public class SwordWeapon : WeaponBase
 
     private Animator animatorRef;
     private PlayerController playerController;
+    private SpriteRenderer blade;
+    private SpriteRenderer actor;
     private bool isAttacking = false;
+    public override bool LocksAim => isAttacking;
     private GameObject slashAnim;
     private readonly Queue<GameObject> slashPool = new Queue<GameObject>();
 
@@ -20,6 +23,8 @@ public class SwordWeapon : WeaponBase
     {
         playerController = GetComponentInParent<PlayerController>();
         animatorRef = GetComponent<Animator>();
+        blade = GetComponent<SpriteRenderer>();
+        if (playerController != null) actor = playerController.GetComponent<SpriteRenderer>();
 
         if (slashAnimPrefab == null)
         {
@@ -28,10 +33,17 @@ public class SwordWeapon : WeaponBase
 
         for (int i = 0; i < slashPoolPrewarm; i++)
         {
-            GameObject pooled = CreateSlashAnimInstance();
-            pooled.SetActive(false);
-            slashPool.Enqueue(pooled);
+            slashPool.Enqueue(CreateSlashAnimInstance());
         }
+    }
+
+    private void LateUpdate()
+    {
+        if (blade == null || actor == null) return;
+        // Sort after the swing pose is evaluated, including overhead follow-through.
+        bool behind = transform.position.y > actor.transform.position.y + 0.25f;
+        int order = actor.sortingOrder + (behind ? -1 : 1);
+        if (blade.sortingOrder != order) blade.sortingOrder = order;
     }
 
     protected override bool CanAttack()
@@ -59,68 +71,54 @@ public class SwordWeapon : WeaponBase
 
         isAttacking = true;
         AimHitbox(aimDirection);
+        if (playerController != null) playerController.PlayStrike();
         animatorRef.SetTrigger(AttackTrigger);
-        weaponHitbox.EnableHitbox(GetDamage());
-        slashAnim.transform.SetPositionAndRotation(slashAnimSpawnPoint.position, Quaternion.identity);
-        slashAnim.SetActive(true);
+        slashAnim.transform.SetParent(GetSlashParent(), true);
+        slashAnim.transform.localScale = Vector3.one;
+        slashAnim.transform.SetPositionAndRotation(slashAnimSpawnPoint.position, weaponHitbox.transform.rotation);
 
         return true;
     }
 
-    public void DoneAttackingAnimEvent()
+    public void EndSweepAnimEvent()
     {
         if (weaponHitbox != null)
         {
             weaponHitbox.DisableHitbox();
         }
+    }
 
+    public void DoneAttackingAnimEvent()
+    {
+        EndSweepAnimEvent();
         isAttacking = false;
     }
 
-    public void SwingUpFlipAnimEvent()
+    public void SwingUpFlipAnimEvent() => SetSweep(true);
+    public void SwingDownFlipAnimEvent() => SetSweep(false);
+
+    private void SetSweep(bool upward)
     {
-        if (slashAnim == null)
-        {
-            return;
-        }
-
-        slashAnim.transform.rotation = Quaternion.Euler(-180, 0, 0);
-        SpriteRenderer sprite = slashAnim.GetComponent<SpriteRenderer>();
-        if (sprite != null)
-        {
-            sprite.flipX = false;
-        }
-
-        if (playerController != null && playerController.FacingLeft && sprite != null)
-        {
-            sprite.flipX = true;
-        }
+        if (!isAttacking) return;
+        weaponHitbox.EnableHitbox(GetDamage());
+        if (slashAnim == null) return;
+        var sprite = slashAnim.GetComponent<SpriteRenderer>();
+        sprite.flipY = upward ^ (playerController != null && playerController.FacingLeft);
+        slashAnim.SetActive(true);
     }
 
-    public void SwingDownFlipAnimEvent()
+    private void OnDisable()
     {
-        if (slashAnim == null)
-        {
-            return;
-        }
-
-        slashAnim.transform.rotation = Quaternion.Euler(0, 0, 0);
-        SpriteRenderer sprite = slashAnim.GetComponent<SpriteRenderer>();
-        if (sprite != null)
-        {
-            sprite.flipX = false;
-        }
-
-        if (playerController != null && playerController.FacingLeft && sprite != null)
-        {
-            sprite.flipX = true;
-        }
+        if (!isAttacking) return;
+        DoneAttackingAnimEvent();
+        if (slashAnim != null) ReturnSlashAnimToPool(slashAnim);
     }
 
     private GameObject CreateSlashAnimInstance()
     {
         GameObject instance = Instantiate(slashAnimPrefab, Vector3.zero, Quaternion.identity);
-        instance.transform.SetParent(transform.parent);
+        instance.SetActive(false);
+        instance.transform.SetParent(GetSlashParent(), true);
 
         SlashAnim slashAnimComp = instance.GetComponent<SlashAnim>();
         if (slashAnimComp != null)
@@ -150,6 +148,16 @@ public class SwordWeapon : WeaponBase
         return CreateSlashAnimInstance();
     }
 
+    private Transform GetSlashParent()
+    {
+        if (playerController != null)
+        {
+            return playerController.transform;
+        }
+
+        return transform.root;
+    }
+
     private void AimHitbox(Vector2 aimDirection)
     {
         if (weaponHitbox == null || aimDirection.sqrMagnitude <= 0.0001f)
@@ -169,6 +177,7 @@ public class SwordWeapon : WeaponBase
         }
 
         slashObject.SetActive(false);
+        if (slashObject == slashAnim) slashAnim = null;
         slashPool.Enqueue(slashObject);
     }
 }

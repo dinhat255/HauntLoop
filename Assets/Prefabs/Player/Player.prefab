@@ -27,13 +27,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3130973567326166864}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0, z: -0.7200667, w: -0.6939049}
-  m_LocalPosition: {x: 0.7, y: 0.7, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: -0.40673664, w: 0.91354546}
+  m_LocalPosition: {x: 0.72, y: -0.53, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5007236971888227773}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 452.12}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -48}
 --- !u!212 &8285279921262419104
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -59,7 +59,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -80,8 +80,8 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 162855587
   m_SortingLayer: 2
-  m_SortingOrder: 0
-  m_Sprite: {fileID: 1280912281, guid: 065f39a19a772c24189642656413d330, type: 3}
+  m_SortingOrder: 11
+  m_Sprite: {fileID: 21300000, guid: 5afb967715ccd0085d40a4e5a693d97d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -148,6 +148,7 @@ GameObject:
   - component: {fileID: 7252536853184099341}
   - component: {fileID: 3097094398727596307}
   - component: {fileID: 5382025867571971105}
+  - component: {fileID: 7490410866594632511}
   - component: {fileID: 8256499718254304505}
   m_Layer: 0
   m_Name: Player
@@ -156,18 +157,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &8256499718254304505
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3911095356620139871}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d2862c6071141beaf9045b7e40e03b5, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
 --- !u!4 &2538660449612299449
 Transform:
   m_ObjectHideFlags: 0
@@ -210,7 +199,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -231,8 +220,8 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 162855587
   m_SortingLayer: 2
-  m_SortingOrder: 0
-  m_Sprite: {fileID: 8943998719802223876, guid: 5872be722c531ce44abf0f3a88d0d6c1, type: 3}
+  m_SortingOrder: 10
+  m_Sprite: {fileID: 21300000, guid: 98a210cae20371b2936ba3f42b3e2023, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -302,7 +291,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
@@ -318,6 +307,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff371ebe3bea9754f8fc0be10c77a072, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  invulnerableTime: 0.5
+  flashInterval: 0.08
+  flashColor: {r: 1, g: 0.56, b: 0.68, a: 1}
+  deathParticleLife: 1.15
 --- !u!114 &2223530680426123499
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -493,11 +486,15 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -0.1087842, y: 2.2912767}
-      - {x: 0.806344, y: 0.573645}
-      - {x: 0.21377093, y: -0.8017998}
-      - {x: 1.7616482, y: -0.48566377}
-      - {x: 2.0376453, y: 1.474046}
+    - - {x: 0.08, y: 0.36}
+      - {x: 0.78, y: 1.1}
+      - {x: 1.42, y: 0.93}
+      - {x: 1.85, y: 0.53}
+      - {x: 1.96, y: 0}
+      - {x: 1.85, y: -0.53}
+      - {x: 1.42, y: -0.93}
+      - {x: 0.78, y: -1.1}
+      - {x: 0.08, y: -0.36}
   m_UseDelaunayMesh: 0
 --- !u!114 &542872181547176294
 MonoBehaviour:
@@ -537,7 +534,7 @@ Transform:
   m_GameObject: {fileID: 6805032162286449082}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.97, y: 0.38, z: 0}
+  m_LocalPosition: {x: 0.97, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -591,3 +588,41 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponHolder
   startingWeaponData: {fileID: 11400000, guid: 9277d876734e4cd887094b2643de4298, type: 2}
   currentWeapon: {fileID: 7335887200337002063}
+--- !u!114 &7490410866594632511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3911095356620139871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 324dedff8e4da160981afb0c1356976c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFeedback
+  shadow: {fileID: 21300000, guid: 0d0156e7266cde4174341308e34d08b9, type: 3}
+  dust:
+  - {fileID: 21300000, guid: 98cc6ab402d508958f6c49a90c227f9b, type: 3}
+  - {fileID: 21300002, guid: 98cc6ab402d508958f6c49a90c227f9b, type: 3}
+  - {fileID: 21300004, guid: 98cc6ab402d508958f6c49a90c227f9b, type: 3}
+  impact:
+  - {fileID: 21300000, guid: 0a40385628244a1bea9615cdde0c71d9, type: 3}
+  - {fileID: 21300002, guid: 0a40385628244a1bea9615cdde0c71d9, type: 3}
+  - {fileID: 21300004, guid: 0a40385628244a1bea9615cdde0c71d9, type: 3}
+  vanish:
+  - {fileID: 21300000, guid: 2b3ee0caa1c7c571476151696b87e80a, type: 3}
+  - {fileID: 21300002, guid: 2b3ee0caa1c7c571476151696b87e80a, type: 3}
+  - {fileID: 21300004, guid: 2b3ee0caa1c7c571476151696b87e80a, type: 3}
+  - {fileID: 21300006, guid: 2b3ee0caa1c7c571476151696b87e80a, type: 3}
+--- !u!114 &8256499718254304505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3911095356620139871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d2862c6071141beaf9045b7e40e03b5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:

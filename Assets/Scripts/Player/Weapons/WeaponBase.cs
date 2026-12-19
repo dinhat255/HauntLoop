@@ -7,6 +7,7 @@ public abstract class WeaponBase : MonoBehaviour
     protected WeaponData Data { get; private set; }
 
     private float cooldownTimer;
+    public virtual bool LocksAim => false;
 
     public virtual void Initialize(Transform owner, PlayerStats playerStats, WeaponData data)
     {

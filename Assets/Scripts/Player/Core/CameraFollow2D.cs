@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 [DefaultExecutionOrder(10000)]
 public class CameraFollow2D : MonoBehaviour
@@ -14,6 +15,7 @@ public class CameraFollow2D : MonoBehaviour
 
     private BoxCollider2D boundsCollider;
     private Camera targetCamera;
+    private PixelPerfectCamera pixelCamera;
 
     private void Awake()
     {
@@ -22,6 +24,7 @@ public class CameraFollow2D : MonoBehaviour
         {
             targetCamera = Camera.main;
         }
+        if (targetCamera != null) pixelCamera = targetCamera.GetComponent<PixelPerfectCamera>();
     }
 
     private void Start()
@@ -78,6 +81,13 @@ public class CameraFollow2D : MonoBehaviour
 
         float verticalExtent = targetCamera.orthographicSize;
         float horizontalExtent = verticalExtent * targetCamera.aspect;
+        // Stretch Fill renders the reference rectangle, even on a taller Game view.
+        if (pixelCamera && pixelCamera.isActiveAndEnabled &&
+            pixelCamera.cropFrame == PixelPerfectCamera.CropFrame.StretchFill)
+        {
+            verticalExtent = pixelCamera.refResolutionY * .5f / pixelCamera.assetsPPU;
+            horizontalExtent = pixelCamera.refResolutionX * .5f / pixelCamera.assetsPPU;
+        }
 
         float minX = map.min.x + horizontalExtent;
         float maxX = map.max.x - horizontalExtent;

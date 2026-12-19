@@ -5,13 +5,10 @@ public class PlayerController : MonoBehaviour
 {
     private const string MoveXParam = "moveX";
     private const string MoveYParam = "moveY";
-    private const float MoveThresholdSqr = 0.0001f;
+    private const float MoveThresholdSqr = 0.01f;
+    private static readonly int StrideRate = Animator.StringToHash("StrideRate");
 
-    public bool FacingLeft
-    {
-        get => facingLeft;
-        private set => facingLeft = value;
-    }
+    public bool FacingLeft { get; private set; }
 
     public float CurrentMoveSpeed => playerStats.MoveSpeed;
 
@@ -21,9 +18,7 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rb;
     private Animator animatorRef;
     private SpriteRenderer spriteRendererRef;
-    private Camera mainCamera;
-
-    private bool facingLeft = false;
+    private Vector2 lastPosition;
 
     private void Awake()
     {
@@ -31,12 +26,12 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animatorRef = GetComponent<Animator>();
         spriteRendererRef = GetComponent<SpriteRenderer>();
-        mainCamera = Camera.main;
         playerStats = GetComponent<PlayerStats>();
     }
 
     private void OnEnable()
     {
+        lastPosition = rb.position;
         playerControls.Enable();
     }
 
@@ -57,22 +52,23 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        ReadInput();
+        if (Time.timeScale == 0f) return;
+        movement = playerControls.Movement.Move.ReadValue<Vector2>();
+        animatorRef.SetFloat(StrideRate, Mathf.Clamp(CurrentMoveSpeed / 4f, 0.75f, 1.6f));
     }
 
     private void FixedUpdate()
     {
-        AdjustPlayerFacingDirection();
+        // Use displacement after collision resolution so pushing into a wall stops the walk cycle.
+        Vector2 velocity = (rb.position - lastPosition) / Time.fixedDeltaTime;
+        lastPosition = rb.position;
+        animatorRef.SetFloat(MoveXParam, velocity.x);
+        animatorRef.SetFloat(MoveYParam, velocity.y);
         Move();
-        UpdateMoveSfxState();
-    }
-
-    private void ReadInput()
-    {
-        movement = playerControls.Movement.Move.ReadValue<Vector2>();
-
-        animatorRef.SetFloat(MoveXParam, movement.x);
-        animatorRef.SetFloat(MoveYParam, movement.y);
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.SetPlayerMoveSfxActive(velocity.sqrMagnitude > MoveThresholdSqr);
+        }
     }
 
     private void Move()
@@ -80,37 +76,15 @@ public class PlayerController : MonoBehaviour
         rb.MovePosition(rb.position + movement * (CurrentMoveSpeed * Time.fixedDeltaTime));
     }
 
-    private void AdjustPlayerFacingDirection()
+    public void FaceAim(Vector2 direction)
     {
-        if (mainCamera == null)
-        {
-            return;
-        }
-
-        Vector3 mousePos = Input.mousePosition;
-        Vector3 playerScreenPoint = mainCamera.WorldToScreenPoint(transform.position);
-
-        if (mousePos.x < playerScreenPoint.x)
-        {
-            spriteRendererRef.flipX = true;
-            FacingLeft = true;
-        }
-        else
-        {
-            spriteRendererRef.flipX = false;
-            FacingLeft = false;
-        }
+        if (Mathf.Abs(direction.x) < 0.025f) return;
+        FacingLeft = direction.x < 0f;
+        spriteRendererRef.flipX = FacingLeft;
     }
 
-    private void UpdateMoveSfxState()
+    public void PlayStrike()
     {
-        if (AudioManager.Instance == null)
-        {
-            return;
-        }
-
-        bool isMoving = movement.sqrMagnitude > MoveThresholdSqr;
-        AudioManager.Instance.SetPlayerMoveSfxActive(isMoving);
+        animatorRef.Play("Base Layer.PlayerStrike", 0, 0f);
     }
-
 }

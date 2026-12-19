@@ -26,6 +26,7 @@ public class PlayerHealth : MonoBehaviour
     private PlayerStats playerStats;
     private SpriteRenderer spriteRenderer;
     private Color originalColor;
+    private PlayerFeedback feedback;
 
     public event Action<float, float> HealthChanged;
     public event Action PlayerDied;
@@ -33,6 +34,7 @@ public class PlayerHealth : MonoBehaviour
     private void Awake()
     {
         playerStats = GetComponent<PlayerStats>();
+        feedback = GetComponent<PlayerFeedback>();
     }
 
     private void OnEnable()
@@ -85,14 +87,14 @@ public class PlayerHealth : MonoBehaviour
             AudioManager.Instance.PlayPlayerHurtSfx();
         }
 
-        if (gameObject.activeInHierarchy)
-        {
-            StartCoroutine(HitFlashRoutine());
-        }
-
         if (currentHealth <= 0)
         {
             Die();
+        }
+        else if (gameObject.activeInHierarchy)
+        {
+            if (feedback != null) feedback.Hurt();
+            StartCoroutine(HitFlashRoutine());
         }
     }
 
@@ -104,6 +106,10 @@ public class PlayerHealth : MonoBehaviour
         }
 
         isDying = true;
+        var movement = GetComponent<PlayerController>();
+        if (movement != null) movement.enabled = false;
+        var holder = GetComponentInChildren<WeaponHolder>();
+        if (holder != null) holder.gameObject.SetActive(false);
         if (AudioManager.Instance != null)
         {
             AudioManager.Instance.SetPlayerMoveSfxActive(false);
@@ -130,13 +136,19 @@ public class PlayerHealth : MonoBehaviour
             col.enabled = false;
         }
 
-        SpawnDeathParticle();
-
         foreach (var sr in GetComponentsInChildren<SpriteRenderer>())
         {
             sr.enabled = false;
         }
 
+        if (feedback != null)
+        {
+            spriteRenderer.enabled = true;
+            feedback.BeginDeath();
+            yield return WaitUnscaled(1f / 3f);
+            feedback.FinishDeath();
+        }
+        SpawnDeathParticle();
         float elapsedSinceDeathStart = Time.unscaledTime - deathStartTime;
         float remainingDelay = deathParticleLife - elapsedSinceDeathStart;
         if (remainingDelay > 0f)
@@ -178,7 +190,7 @@ public class PlayerHealth : MonoBehaviour
         isInvulnerable = true;
 
         float timer = 0f;
-        bool flip = false;
+        bool flip = true;
 
         while (timer < invulnerableTime)
         {
