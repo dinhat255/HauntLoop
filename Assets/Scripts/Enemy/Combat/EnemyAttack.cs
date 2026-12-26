@@ -1,53 +1,67 @@
 using UnityEngine;
 
-// A reusable attack slot on the prefab. Execution order is the Inspector component order.
+// Base class for enemy attacks. An enemy uses its attacks in component order.
 public abstract class EnemyAttack : MonoBehaviour
 {
-    [SerializeField, Min(0)] private float windup = .3f;
-    [SerializeField, Min(0)] private float contact = .15f;
-    [SerializeField, Min(0)] private float recovery = .28f;
+    [SerializeField, Min(0)] private float windupTime = 0.3f;
+    [SerializeField, Min(0)] private float activeTime = 0.15f;
+    [SerializeField, Min(0)] private float recoveryTime = 0.28f;
     [SerializeField] private bool secondPhaseOnly;
-    [SerializeField] private string clip;
+    [Tooltip("Optional. Replaces the attack clip of the enemy data")]
+    [SerializeField] private SpriteClip clip;
 
     public bool SecondPhaseOnly => secondPhaseOnly;
-    public string Clip => clip;
-    protected EnemyAgent Agent { get; private set; }
+    public SpriteClip Clip => clip;
+    public virtual bool IsConfigured => true;
+
+    protected Enemy Enemy { get; private set; }
     protected Vector2 Origin { get; private set; }
     protected Vector2 Target { get; private set; }
     protected Vector2 Aim { get; private set; }
-    protected virtual void Telegraph() { }
-    protected virtual void Strike() { }
-    protected virtual void EndContact() { }
-    protected virtual void TickActive(float progress, float dt) { }
-    protected virtual void TickRecovery(float progress, float dt) { }
-    public virtual bool IsConfigured => true;
-    public virtual void Initialize(EnemyAgent agent) => Agent = agent;
 
-    public void Begin(AttackClock clock)
+    public void Initialize(Enemy enemy)
     {
-        Origin = Agent.transform.position;
-        Target = Agent.PlayerTarget.position;
+        Enemy = enemy;
+    }
+
+    public void Begin(AttackTimer timer)
+    {
+        Origin = Enemy.transform.position;
+        Target = Enemy.PlayerTarget.position;
         Aim = (Target - Origin).normalized;
         if (Aim == Vector2.zero) Aim = Vector2.right;
-        clock.Begin(windup, contact, recovery);
-        Telegraph();
+        timer.Begin(windupTime, activeTime, recoveryTime);
+        OnWindup();
     }
 
-    public void Step(AttackClock clock, float dt)
+    public void Tick(AttackTimer timer, float dt)
     {
-        var previous = clock.Phase;
-        clock.Advance(dt);
-        if (clock.Phase == AttackPhase.Active)
+        var previous = timer.Phase;
+        timer.Tick(dt);
+        if (timer.Phase == AttackPhase.Active)
         {
-            if (previous == AttackPhase.Warning) Strike();
-            TickActive(clock.Progress, dt);
+            if (previous == AttackPhase.Windup) OnAttack();
+            UpdateActive(timer.Progress, dt);
         }
-        else if (clock.Phase == AttackPhase.Recovery)
+        else if (timer.Phase == AttackPhase.Recovery)
         {
-            if (previous == AttackPhase.Active) EndContact();
-            TickRecovery(clock.Progress, dt);
+            if (previous == AttackPhase.Active) OnAttackEnd();
+            UpdateRecovery(timer.Progress, dt);
         }
     }
 
-    public virtual void Cancel() => EndContact();
+    public void Cancel()
+    {
+        OnAttackEnd();
+    }
+
+    protected virtual void OnWindup() { }
+
+    protected virtual void OnAttack() { }
+
+    protected virtual void OnAttackEnd() { }
+
+    protected virtual void UpdateActive(float progress, float dt) { }
+
+    protected virtual void UpdateRecovery(float progress, float dt) { }
 }

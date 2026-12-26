@@ -1,178 +1,163 @@
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
+
+// Groups of the audio mixer. Each one has an exposed parameter, for example "MusicVolume".
+public enum SoundGroup { Music, Sound }
 
 public class AudioManager : MonoBehaviour
 {
-    private const string DefaultMenuSceneName = "MenuScene";
-    private const string DefaultGameplaySceneName = "GamePlayScene";
+    public const int MaxVolume = 10;
+    private const string MenuSceneName = "MenuScene";
+    private const float SilentDecibels = -80;
 
-    public static AudioManager Instance { get; private set; }
+    // Gems picked up in a row go up in pitch, as notes of one chord.
+    private static readonly float[] PickupPitches = { 1, 1.122f, 1.189f, 1.498f };
 
-    [Header("Scene Names")]
-    [SerializeField] private string menuSceneName = DefaultMenuSceneName;
-    [SerializeField] private string gameplaySceneName = DefaultGameplaySceneName;
+    [SerializeField] private AudioMixer mixer;
+
+    [Header("Sources")]
+    [SerializeField] private AudioSource musicSource;
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioSource footstepSource;
+    [SerializeField] private AudioSource attackSource;
+    [SerializeField] private AudioSource hitSource;
+    [SerializeField] private AudioSource pickupSource;
+    [Tooltip("Explosion sound with a low pitch")]
+    [SerializeField] private AudioSource thunderSource;
 
     [Header("Music")]
     [SerializeField] private AudioClip menuMusic;
     [SerializeField] private AudioClip gameplayMusic;
-    [SerializeField] private float musicVolume = 0.7f;
-    [SerializeField] private bool loopMusic = true;
 
-    [Header("SFX")]
-    [SerializeField] private AudioClip gameOverSfx;
-    [SerializeField] private AudioClip playerMoveSfx;
+    [Header("Player")]
     [SerializeField] private AudioClip playerHurtSfx;
-    [SerializeField] private AudioClip hitEnemySfx;
+    [SerializeField] private AudioClip gameOverSfx;
+    [SerializeField] private AudioClip victorySfx;
     [SerializeField] private AudioClip expPickupSfx;
     [SerializeField] private AudioClip levelUpSfx;
-    [SerializeField] private float sfxVolume = 1f;
-    [SerializeField] private float moveSfxVolume = 5.0f;
 
-    [Header("Sources (Optional)")]
-    [SerializeField] private AudioSource musicSource;
-    [SerializeField] private AudioSource sfxSource;
-    [SerializeField] private AudioSource loopSfxSource;
+    [Header("Combat")]
+    [SerializeField] private AudioClip[] hitEnemySfx;
+    [SerializeField] private AudioClip explosionSfx;
+    [SerializeField] private AudioClip iceBurstSfx;
+    [SerializeField] private AudioClip echoSfx;
 
-    private float lastExpPickupTime = -1f;
-    private const float ExpPickupCooldown = 0.05f;
+    [Header("UI")]
+    [SerializeField] private AudioClip focusSfx;
+    [SerializeField] private AudioClip[] selectSfx;
+
+    [Header("Seconds between two sounds of the same type")]
+    [SerializeField] private float hitInterval = 0.065f;
+    [SerializeField] private float pickupInterval = 0.085f;
+    [SerializeField] private float explosionInterval = 0.15f;
+    [SerializeField] private float focusInterval = 0.08f;
+
+    private float nextHitTime;
+    private float nextPickupTime;
+    private float nextExplosionTime;
+    private float nextFocusTime;
+    private int hitCount;
+    private int attackCount;
+    private int pickupCount;
+
+    public static AudioManager Instance { get; private set; }
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
+        if (Instance)
         {
+            // Do not run Start on the second manager.
+            enabled = false;
             Destroy(gameObject);
             return;
         }
-
         Instance = this;
         DontDestroyOnLoad(gameObject);
-
-        SetupAudioSources();
-    }
-
-    private void OnEnable()
-    {
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     private void Start()
     {
-        HandleSceneMusic(SceneManager.GetActiveScene().name);
+        // The mixer ignores changes in Awake.
+        ApplyVolume(SoundGroup.Music);
+        ApplyVolume(SoundGroup.Sound);
+        PlayMusic(SceneManager.GetActiveScene());
     }
 
-    private void OnDisable()
+    private void OnDestroy()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
-    private void SetupAudioSources()
+    // From 0 to MaxVolume.
+    public static int GetVolume(SoundGroup group)
     {
-        if (musicSource == null)
-        {
-            musicSource = gameObject.AddComponent<AudioSource>();
-        }
-
-        if (sfxSource == null)
-        {
-            sfxSource = gameObject.AddComponent<AudioSource>();
-        }
-
-        if (loopSfxSource == null)
-        {
-            loopSfxSource = gameObject.AddComponent<AudioSource>();
-        }
-
-        musicSource.playOnAwake = false;
-        musicSource.loop = loopMusic;
-        musicSource.volume = Mathf.Clamp01(musicVolume);
-        musicSource.priority = 0; // Highest priority, prevent engine from culling BGM
-
-        sfxSource.playOnAwake = false;
-        sfxSource.loop = false;
-        sfxSource.volume = Mathf.Clamp01(sfxVolume);
-        sfxSource.priority = 128; // Default, lower than BGM
-
-        loopSfxSource.playOnAwake = false;
-        loopSfxSource.loop = true;
-        loopSfxSource.volume = Mathf.Clamp01(moveSfxVolume);
-        loopSfxSource.priority = 128;
+        return PlayerPrefs.GetInt(GetVolumeKey(group), MaxVolume);
     }
 
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    public void SetVolume(SoundGroup group, int volume)
     {
-        HandleSceneMusic(scene.name);
+        PlayerPrefs.SetInt(GetVolumeKey(group), volume);
+        PlayerPrefs.Save();
+        ApplyVolume(group);
     }
 
-    private void HandleSceneMusic(string sceneName)
+    public void PlayWeaponSfx(AudioClip clip)
     {
-        if (string.Equals(sceneName, menuSceneName))
-        {
-            PlayMusic(menuMusic);
-            return;
-        }
-
-        if (string.Equals(sceneName, gameplaySceneName))
-        {
-            PlayMusic(gameplayMusic);
-            return;
-        }
-
-        StopMusic();
+        attackSource.pitch = 0.96f + 0.04f * (attackCount % 3);
+        attackCount++;
+        Play(attackSource, clip);
     }
 
-    public void PlayMusic(AudioClip clip)
+    public void PlayHitEnemySfx()
     {
-        if (musicSource == null || clip == null)
-        {
-            return;
-        }
-
-        if (musicSource.clip == clip && musicSource.isPlaying)
-        {
-            return;
-        }
-
-        musicSource.loop = loopMusic;
-        musicSource.clip = clip;
-        musicSource.volume = Mathf.Clamp01(musicVolume);
-        musicSource.Play();
+        if (Time.unscaledTime < nextHitTime) return;
+        nextHitTime = Time.unscaledTime + hitInterval;
+        Play(hitSource, hitEnemySfx[hitCount % hitEnemySfx.Length]);
+        hitCount++;
     }
 
-    public void StopMusic()
+    public void PlayExpPickupSfx()
     {
-        if (musicSource == null)
-        {
-            return;
-        }
-
-        musicSource.Stop();
+        if (Time.unscaledTime < nextPickupTime) return;
+        // Start again with the lowest pitch after a short break.
+        if (Time.unscaledTime > nextPickupTime + 0.4f) pickupCount = 0;
+        nextPickupTime = Time.unscaledTime + pickupInterval;
+        pickupSource.pitch = PickupPitches[pickupCount % PickupPitches.Length];
+        pickupCount++;
+        Play(pickupSource, expPickupSfx);
     }
 
-    public void PlaySfx(AudioClip clip)
+    public void PlayExplosionSfx(bool isIce)
     {
-        if (sfxSource == null || clip == null)
-        {
-            return;
-        }
-
-        sfxSource.volume = Mathf.Clamp01(sfxVolume);
-        sfxSource.PlayOneShot(clip);
-
+        if (Time.unscaledTime < nextExplosionTime) return;
+        nextExplosionTime = Time.unscaledTime + explosionInterval;
+        PlaySfx(isIce ? iceBurstSfx : explosionSfx, 0.64f);
     }
 
-    public void PlaySfxWithVolume(AudioClip clip, float volume)
+    public void PlayThunderSfx()
     {
-        if (sfxSource == null || clip == null)
-        {
-            return;
-        }
-        sfxSource.volume = Mathf.Clamp01(volume);
-        sfxSource.PlayOneShot(clip);
+        Play(thunderSource, explosionSfx);
     }
 
-    public void PlayGameOverSfx()
+    public void PlayPumpkinSfx()
     {
-        PlaySfxWithVolume(gameOverSfx, Mathf.Min(1f, sfxVolume * 2f));
+        PlayThunderSfx();
+        PlaySfx(levelUpSfx);
+    }
+
+    public void PlayLevelUpSfx()
+    {
+        // The pickup sound would cover the start of the level up sound.
+        pickupSource.Stop();
+        nextPickupTime = Time.unscaledTime + 0.28f;
+        PlaySfx(levelUpSfx);
+    }
+
+    public void PlayEchoSfx()
+    {
+        PlaySfx(echoSfx);
     }
 
     public void PlayPlayerHurtSfx()
@@ -180,92 +165,71 @@ public class AudioManager : MonoBehaviour
         PlaySfx(playerHurtSfx);
     }
 
-    public void PlayHitEnemySfx()
+    public void PlayGameOverSfx()
     {
-        PlaySfx(hitEnemySfx);
+        PlaySfx(gameOverSfx);
     }
 
-    public void PlayExpPickupSfx()
+    public void PlayVictorySfx()
     {
-        if (Time.unscaledTime - lastExpPickupTime >= ExpPickupCooldown)
-        {
-            PlaySfx(expPickupSfx);
-            lastExpPickupTime = Time.unscaledTime;
-        }
+        PlaySfx(victorySfx);
     }
 
-    public void PlayLevelUpSfx()
+    public void PlayFocusSfx()
     {
-        PlaySfx(levelUpSfx);
+        if (Time.unscaledTime < nextFocusTime) return;
+        nextFocusTime = Time.unscaledTime + focusInterval;
+        PlaySfx(focusSfx);
     }
 
-    public void SetPlayerMoveSfxActive(bool active)
+    // Every card and button position has its own sound.
+    public void PlaySelectSfx(int index)
     {
-        if (loopSfxSource == null)
-        {
-            return;
-        }
-
-        if (!active)
-        {
-            if (loopSfxSource.isPlaying)
-            {
-                loopSfxSource.Stop();
-            }
-
-            return;
-        }
-
-        if (playerMoveSfx == null)
-        {
-            return;
-        }
-
-        if (loopSfxSource.clip != playerMoveSfx)
-        {
-            loopSfxSource.clip = playerMoveSfx;
-        }
-
-        loopSfxSource.volume = Mathf.Clamp01(moveSfxVolume);
-
-        if (!loopSfxSource.isPlaying)
-        {
-            loopSfxSource.Play();
-        }
+        PlaySfx(selectSfx[index % selectSfx.Length]);
     }
 
-    public void SetMusicVolume(float value)
+    public void SetPlayerMoveSfxActive(bool isActive)
     {
-        musicVolume = Mathf.Clamp01(value);
-
-        if (musicSource != null)
-        {
-            musicSource.volume = musicVolume;
-        }
+        if (isActive == footstepSource.isPlaying) return;
+        if (isActive) footstepSource.Play();
+        else footstepSource.Stop();
     }
 
-    public void SetSfxVolume(float value)
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        sfxVolume = Mathf.Clamp01(value);
-
-        if (sfxSource != null)
-        {
-            sfxSource.volume = sfxVolume;
-        }
+        SetPlayerMoveSfxActive(false);
+        PlayMusic(scene);
     }
 
-    public void SetMoveSfxVolume(float value)
+    // Also the name of the mixer parameter.
+    private static string GetVolumeKey(SoundGroup group)
     {
-        moveSfxVolume = Mathf.Clamp01(value);
-
-        if (loopSfxSource != null)
-        {
-            loopSfxSource.volume = moveSfxVolume;
-        }
+        return group + "Volume";
     }
 
-    public void MuteAll(bool muted)
+    private void ApplyVolume(SoundGroup group)
     {
-        AudioListener.pause = muted;
+        float volume = (float)GetVolume(group) / MaxVolume;
+        mixer.SetFloat(GetVolumeKey(group), volume > 0 ? Mathf.Log10(volume) * 20 : SilentDecibels);
+    }
+
+    private void PlayMusic(Scene scene)
+    {
+        var music = scene.name == MenuSceneName ? menuMusic : gameplayMusic;
+        if (musicSource.clip == music) return;
+        musicSource.clip = music;
+        musicSource.Play();
+    }
+
+    private void PlaySfx(AudioClip clip, float volume = 1)
+    {
+        sfxSource.PlayOneShot(clip, volume);
+    }
+
+    // Replaces the last sound of this source.
+    private static void Play(AudioSource source, AudioClip clip)
+    {
+        source.clip = clip;
+        source.Play();
     }
 }

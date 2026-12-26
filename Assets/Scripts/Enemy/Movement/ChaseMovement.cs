@@ -1,9 +1,13 @@
 using UnityEngine;
 
-public sealed class ChaseMovement : EnemyMovement
+// Walks to the player and stops inside the attack range.
+public class ChaseMovement : EnemyMovement
 {
-    [SerializeField, Range(.1f, 1)] private float stopFraction = .8f;
+    [Tooltip("Part of the attack range")]
+    [SerializeField, Range(0.1f, 1)] private float stopFraction = 0.8f;
 
-    protected override Vector2 DesiredMotion(Vector2 course, Vector2 tangent, float distance, float range)
-        => distance > range * stopFraction ? course : Vector2.zero;
+    protected override Vector2 GetDesiredVelocity(Vector2 direction, Vector2 tangent, float distance, float range)
+    {
+        return distance > range * stopFraction ? direction : Vector2.zero;
+    }
 }

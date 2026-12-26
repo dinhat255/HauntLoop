@@ -1,274 +1,243 @@
-using UnityEngine;
-using System.Collections.Generic;
 using System;
+using System.Collections.Generic;
+using UnityEngine;
+using Random = UnityEngine.Random;
 
-// Gather a shared snapshot before any EnemyAgent makes its movement decision.
+// Spawns enemies from the wave schedule and keeps track of all living enemies.
+// The boss ends a Midnight run. In Endless a new, harder night starts after the boss.
 [DefaultExecutionOrder(-20)]
+[RequireComponent(typeof(EnemyEffects))]
 public class EnemyManager : MonoBehaviour
 {
-    private const string PlayerTag = "Player";
-    private const float SpawnRampDuration = 90f;
+    private const float SpawnRetryDelay = 0.2f;
 
-    [Header("Enemy Unlock Waves")]
-    public EnemySpawnWave[] spawnWaves;
+    [SerializeField] private PlayerHealth player;
+    [SerializeField] private GameManager game;
+    [SerializeField] private ExpGemPickup gemPrefab;
 
-    [Header("Spawn Settings")]
-    public float initialSpawnInterval = 2.0f;
-    public float minSpawnInterval = 0.5f;
-    public int maxEnemies = 50;
-    public float minSpawnRadius = 10f;
-    public float maxSpawnRadius = 15f;
-    public int poolPrewarmPerEnemyType = 8;
-    public int expPoolPrewarmPerType = 24;
+    [Header("Spawning")]
+    [Tooltip("Enemies in the first wave of a run")]
+    [SerializeField] private int firstWaveSize = 3;
+    [Tooltip("Seconds after the boss arrives until normal enemies spawn again")]
+    [SerializeField] private float bossEscortDelay = 6;
 
-    [Header("Wave Flow")]
-    public int baseEnemiesPerWave = 12;
-    public int enemiesPerWaveIncrement = 4;
-    public float nextWaveDelay = 1.0f;
+    [Header("Created while the scene loads")]
+    [SerializeField] private int enemiesPerType = 8;
+    [SerializeField] private int gemCount = 24;
 
-    [Header("Difficulty Scaling")]
-    public float healthMultiplierPerWave = 1.15f;
-    public float damageMultiplierPerWave = 1.10f;
-    public float speedMultiplierPerWave = 1.05f;
-
-    public int currentWave = 1;
-    private float spawnTimer = 0f;
-    private float gameTimer = 0f;
-    [SerializeField] private Rect spawnBounds = new Rect(-10.4625f, -11.1955f, 33.945f, 20.865f);
-    public int ActiveEnemyCount => activeAgents.Count;
-    private readonly HashSet<EnemyAgent> activeAgents = new HashSet<EnemyAgent>();
-
-    public Transform NearestTarget(Vector2 origin)
-    {
-        Transform nearest = null;
-        float best = float.PositiveInfinity;
-        foreach (var agent in activeAgents)
-        {
-            if (!agent || agent.IsDead()) continue;
-            float distance = ((Vector2)agent.transform.position - origin).sqrMagnitude;
-            if (distance >= best) continue;
-            best = distance;
-            nearest = agent.transform;
-        }
-        return nearest;
-    }
-    private bool spawnPaused = false;
-    private bool waveActive = false;
-    private int spawnedInWave = 0;
-    private int targetEnemiesInWave = 0;
-    private float nextWaveTimer = 0f;
-
-    private Transform player;
-    private readonly Dictionary<EnemyAgent, int> slots = new();
-    private EncounterRoster roster;
-    private EnemyProjectiles shots;
-    private PlayerHealth victim;
+    private readonly Dictionary<EnemyData, PrefabPool<Enemy>> enemyPools = new Dictionary<EnemyData, PrefabPool<Enemy>>();
+    private readonly List<Enemy> activeEnemies = new List<Enemy>();
+    private WaveSchedule schedule;
+    private EnemyContext context;
     private EnemyCrowd crowd;
-    private SpawnFormation formation;
-    private int spawnSequence;
-    private EnemyAgent boss;
-    private Action<EnemyAgent> returnAgent;
-    private Action<GameObject, Vector3, Transform> spawnGem;
-    public event Action<EnemyAgent> BossChanged;
-    public EnemyAgent Boss => boss;
-    private EnemyPool enemyPool;
-    private ExpGemPool expGemPool;
+    private SpawnPositionPicker spawnPositions;
+    private ExpGemPool gems;
 
-    public event Action<int> WaveChanged;
+    // Current time in the schedule. Endless moves it back after every boss.
+    private float scheduleTime;
+    private float spawnTimer;
+    private float nextSpecialTime;
+    private int stageIndex = -1;
+    private int spawnedInStage;
+    private int lastSpawnId;
+    private int teleportCount;
+    private bool isBossFight;
+    private bool isEliteReady;
+
+    // Set by the Game Design window to start a run at a later time.
+    public static float StartTime { get; set; }
+
+    public Enemy CurrentBoss { get; private set; }
+    public Enemy CurrentElite { get; private set; }
+    public int KillCount { get; private set; }
+    public int Night { get; private set; } = 1;
+    public float TimeToBoss => schedule ? schedule.BossTime - scheduleTime : 0;
+
+    public event Action<Enemy> BossChanged;
+    // Raised with the position where a relic chest drops.
+    public event Action<Vector2> ChestDropped;
 
     private void Start()
     {
-        player = GameObject.FindGameObjectWithTag(PlayerTag)?.transform;
-        enemyPool = new EnemyPool();
-        expGemPool = new ExpGemPool();
-
-        if (player == null)
-        {
-            enabled = false;
-            return;
-        }
-
-        returnAgent = ReturnEnemyToPool;
-        spawnGem = expGemPool.Spawn;
-        victim = player.GetComponent<PlayerHealth>();
-        roster = new EncounterRoster(spawnWaves);
-        crowd = new EnemyCrowd(spawnBounds, maxEnemies, player.position);
-        formation = new SpawnFormation(spawnBounds, minSpawnRadius, maxSpawnRadius, maxEnemies);
-        shots = new EnemyProjectiles(transform, player.GetComponent<SpriteRenderer>().sharedMaterial, victim);
-        InitializePools();
-        BeginWave(currentWave);
+        schedule = WaveSchedule.Instance;
+        int maxEnemies = PlayerLoadout.IsEndless ? schedule.endless.maxEnemies : schedule.MaxEnemies;
+        crowd = new EnemyCrowd(player.transform.position);
+        spawnPositions = new SpawnPositionPicker();
+        gems = new ExpGemPool(gemPrefab, player.transform, gemCount);
+        context = new EnemyContext { Player = player, Crowd = crowd, Effects = GetComponent<EnemyEffects>() };
+        CreateEnemyPools(maxEnemies);
+        scheduleTime = StartTime;
+        StartStage(schedule.GetStageIndex(scheduleTime));
     }
 
     private void FixedUpdate()
     {
-        if (!player || crowd == null) return;
-        crowd.BeginStep(player.position, Time.fixedDeltaTime);
-        foreach (var enemy in activeAgents)
-            if (enemy && !enemy.IsDead()) enemy.Brain.RegisterPosition(enemy.transform.position);
+        crowd.BeginStep(player.transform.position, Time.fixedDeltaTime);
+        spawnPositions.ViewExtent = PixelView.Current.HalfSize;
+        Enemy distantEnemy = null;
+        foreach (var enemy in activeEnemies)
+        {
+            if (enemy.IsDead) continue;
+            enemy.Brain.RegisterPosition(enemy.transform.position);
+            Vector2 offset = enemy.transform.position - player.transform.position;
+            if (!enemy.Brain.CurrentAttack && spawnPositions.IsTooFar(offset)) distantEnemy = enemy;
+        }
+        // Move at most one distant enemy per step.
+        if (distantEnemy && TryGetSpawnPosition(teleportCount++, out Vector2 position)) distantEnemy.Teleport(position);
     }
 
     private void Update()
     {
-        if (player == null || Time.timeScale == 0f)
-        {
-            return;
-        }
-
-        gameTimer += Time.deltaTime;
+        if (Time.timeScale == 0 || player.IsDead) return;
+        scheduleTime += Time.deltaTime;
         spawnTimer -= Time.deltaTime;
 
-        shots.Tick(Time.deltaTime);
+        int currentStage = schedule.GetStageIndex(scheduleTime);
+        if (stageIndex != currentStage) StartStage(currentStage);
+        if (spawnTimer > 0) return;
 
-        if (!waveActive)
-        {
-            HandleNextWaveCountdown();
-            return;
-        }
-
-        if (IsCurrentWaveCompleted())
-        {
-            EndCurrentWave();
-            return;
-        }
-
-        if (spawnTimer > 0f)
-        {
-            return;
-        }
-
-        if (spawnPaused)
-        {
-            return;
-        }
-
-        if (spawnedInWave >= targetEnemiesInWave)
-        {
-            return;
-        }
-
-        if (activeAgents.Count >= maxEnemies) return;
-        if (SpawnEnemy())
-        {
-            spawnTimer = boss && spawnedInWave == 0 ? 6f : CalculateSpawnInterval();
-            spawnedInWave++;
-        }
-        else spawnTimer = .1f;
+        var stage = schedule.stages[stageIndex];
+        if (!isBossFight && stage.HasBoss) StartBossFight(stage.specialEnemy);
+        else SpawnWave(stage);
     }
 
-    private void HandleNextWaveCountdown()
+    public Transform GetNearestEnemy(Vector2 origin)
     {
-        if (nextWaveTimer > 0f)
+        Transform nearest = null;
+        float nearestDistance = float.PositiveInfinity;
+        foreach (var enemy in activeEnemies)
         {
-            nextWaveTimer -= Time.deltaTime;
-            return;
+            if (enemy.IsDead) continue;
+            float distance = ((Vector2)enemy.transform.position - origin).sqrMagnitude;
+            if (distance >= nearestDistance) continue;
+            nearestDistance = distance;
+            nearest = enemy.transform;
         }
-
-        BeginWave(currentWave);
+        return nearest;
     }
 
-    private bool SpawnEnemy()
+    private void CreateEnemyPools(int maxEnemies)
     {
-        if (boss && activeAgents.Count >= 3) return false;
-        int index = roster.Pick(currentWave, spawnedInWave, gameTimer, boss, UnityEngine.Random.value);
-        if (index < 0) return false;
-        formation.ClearOccupants();
-        foreach (var agent in activeAgents)
-            if (agent) formation.Avoid(agent.transform.position);
-        if (!formation.TryChoose(player.position, crowd.TargetVelocity, spawnedInWave,
-                UnityEngine.Random.value, out Vector2 spawn)) return false;
-        GameObject prefab = spawnWaves[index].enemyPrefab;
-        EnemyAgent enemy = enemyPool.Rent(prefab);
-        if (!enemy) return false;
-        enemy.transform.SetPositionAndRotation(spawn, Quaternion.identity);
-        float healthScale = Mathf.Pow(healthMultiplierPerWave, currentWave - 1);
-        float damageScale = Mathf.Pow(damageMultiplierPerWave, currentWave - 1);
-        float speedScale = Mathf.Pow(speedMultiplierPerWave, currentWave - 1);
-
-        enemy.ConfigureForSpawn(victim, healthScale, damageScale, speedScale, spawnBounds,
-            shots, returnAgent, spawnGem, crowd, ++spawnSequence);
-        activeAgents.Add(enemy);
-        slots.Add(enemy, index);
-        roster.Spawned(index);
-        enemy.gameObject.SetActive(true);
-        if (enemy.IsBoss)
+        foreach (var data in schedule.GetAllEnemies())
         {
-            boss = enemy;
-            BossChanged?.Invoke(boss);
+            int count = enemiesPerType;
+            if (data.IsBoss) count = 1;
+            else if (data == schedule.defaultEnemy) count = maxEnemies;
+            enemyPools[data] = new PrefabPool<Enemy>(data.Prefab, count, null, SubscribeToEnemy);
         }
-        return true;
     }
 
-    private float CalculateSpawnInterval()
+    private void SubscribeToEnemy(Enemy enemy)
     {
-        return Mathf.Lerp(initialSpawnInterval, minSpawnInterval, gameTimer / SpawnRampDuration);
+        enemy.Died += OnEnemyDied;
+        enemy.Disappeared += RemoveEnemy;
     }
 
-    private bool IsCurrentWaveCompleted()
+    private void StartStage(int index)
     {
-        return spawnedInWave >= targetEnemiesInWave && activeAgents.Count == 0;
+        stageIndex = index;
+        nextSpecialTime = scheduleTime;
+        isEliteReady = schedule.stages[index].eliteHealth > 0;
+        spawnedInStage = 0;
+        spawnTimer = 0;
+        spawnPositions.BeginWave(Random.value * 360f);
     }
 
-    private void EndCurrentWave()
+    private void SpawnWave(WaveSchedule.Stage stage)
     {
-        waveActive = false;
-        nextWaveTimer = Mathf.Max(0f, nextWaveDelay);
-        currentWave++;
-    }
-
-    private void BeginWave(int waveNumber)
-    {
-        formation.BeginWave(UnityEngine.Random.value * 360f);
-        waveActive = true;
-        spawnedInWave = 0;
-        targetEnemiesInWave = Mathf.Max(1, baseEnemiesPerWave + (waveNumber - 1) * enemiesPerWaveIncrement);
-        spawnTimer = 0f;
-        WaveChanged?.Invoke(waveNumber);
-    }
-
-    public void SetSpawnPaused(bool paused)
-    {
-        spawnPaused = paused;
-    }
-
-    private void InitializePools()
-    {
-        if (spawnWaves == null)
+        spawnTimer = stage.waveInterval;
+        int waveSize = schedule.endless.GetEnemyCount(stage.enemiesPerWave, Night);
+        if (stageIndex == 0 && spawnedInStage == 0) waveSize = firstWaveSize;
+        int maxEnemies = schedule.endless.GetEnemyCount(stage.maxEnemies, Night);
+        for (int i = 0; i < waveSize && activeEnemies.Count < maxEnemies; i++)
         {
-            return;
+            bool isSpecial = !isBossFight && stage.specialEnemy && scheduleTime >= nextSpecialTime;
+            var data = isSpecial ? stage.specialEnemy : schedule.PickEnemy(stage, spawnedInStage);
+            var enemy = SpawnEnemy(data);
+            if (!enemy) return;
+            if (isSpecial) OnSpecialSpawned(enemy, stage.eliteHealth);
+            spawnedInStage++;
         }
-
-        HashSet<GameObject> uniquePrefabs = new HashSet<GameObject>();
-        foreach (EnemySpawnWave wave in spawnWaves)
-        {
-            if (wave != null && wave.enemyPrefab != null)
-            {
-                uniquePrefabs.Add(wave.enemyPrefab);
-            }
-        }
-
-        foreach (GameObject prefab in uniquePrefabs)
-        {
-            enemyPool.Prewarm(prefab, prefab.GetComponent<EnemyAgent>().IsBoss ? 1 : poolPrewarmPerEnemyType);
-        }
-
-        expGemPool.PrewarmFromEnemies(uniquePrefabs, expPoolPrewarmPerType);
     }
 
-    private void ReturnEnemyToPool(EnemyAgent enemy)
+    // The first special enemy of a stage is an elite.
+    private void OnSpecialSpawned(Enemy enemy, float eliteHealth)
     {
-        if (!activeAgents.Remove(enemy)) return;
-        if (enemy == null)
-        {
-            return;
-        }
+        nextSpecialTime = scheduleTime + enemy.Data.SpecialInterval;
+        if (!isEliteReady) return;
+        isEliteReady = false;
+        enemy.MakeElite(eliteHealth * schedule.endless.GetHealthMultiplier(Night));
+        CurrentElite = enemy;
+    }
 
-        roster.Returned(slots[enemy]);
-        slots.Remove(enemy);
-        if (enemy == boss)
+    // Removes normal enemies before the boss fight, without EXP or kills.
+    private void StartBossFight(EnemyData bossData)
+    {
+        for (int i = activeEnemies.Count - 1; i >= 0; i--) RemoveEnemy(activeEnemies[i]);
+        context.Effects.Clear();
+        CurrentBoss = SpawnEnemy(bossData);
+        isBossFight = CurrentBoss;
+        spawnTimer = isBossFight ? bossEscortDelay : SpawnRetryDelay;
+        if (isBossFight) BossChanged?.Invoke(CurrentBoss);
+    }
+
+    // Returns null when there is no free position.
+    private Enemy SpawnEnemy(EnemyData data)
+    {
+        if (!TryGetSpawnPosition(spawnedInStage, out Vector2 position)) return null;
+        var enemy = enemyPools[data].Get(position);
+        var endless = schedule.endless;
+        float health = schedule.stages[stageIndex].healthMultiplier * endless.GetHealthMultiplier(Night);
+        enemy.Initialize(context, ++lastSpawnId, health, endless.GetDamageMultiplier(Night), endless.GetSpeedMultiplier(Night));
+        activeEnemies.Add(enemy);
+        return enemy;
+    }
+
+    private bool TryGetSpawnPosition(int index, out Vector2 position)
+    {
+        spawnPositions.ViewExtent = PixelView.Current.HalfSize;
+        spawnPositions.ClearOccupied();
+        foreach (var enemy in activeEnemies) spawnPositions.AddOccupied(enemy.transform.position);
+        return spawnPositions.TryPickPosition(player.transform.position, crowd.TargetVelocity, index, out position);
+    }
+
+    private void OnEnemyDied(Enemy enemy)
+    {
+        KillCount++;
+        if (enemy.Data.ExpDrop > 0) gems.Spawn(enemy.transform.position, enemy.Data.ExpDrop);
+    }
+
+    // Called after the death animation, or when the boss fight starts.
+    private void RemoveEnemy(Enemy enemy)
+    {
+        activeEnemies.Remove(enemy);
+        enemyPools[enemy.Data].Release(enemy);
+        if (enemy == CurrentElite) CurrentElite = null;
+        if (enemy.IsElite && enemy.IsDead) ChestDropped?.Invoke(enemy.transform.position);
+        if (enemy == CurrentBoss) OnBossKilled(enemy.transform.position);
+    }
+
+    private void OnBossKilled(Vector2 position)
+    {
+        CurrentBoss = null;
+        BossChanged?.Invoke(null);
+        if (PlayerLoadout.IsEndless)
         {
-            boss = null;
-            BossChanged?.Invoke(null);
+            ChestDropped?.Invoke(position);
+            StartNextNight();
         }
-        enemyPool.Return(enemy);
+        else
+        {
+            game.Win();
+        }
+    }
+
+    // Endless skips the easy first stages of the next night.
+    private void StartNextNight()
+    {
+        Night++;
+        isBossFight = false;
+        scheduleTime = schedule.endless.restartTime;
+        StartStage(schedule.GetStageIndex(scheduleTime));
     }
 }

@@ -1,110 +1,131 @@
-﻿using UnityEngine;
 using System;
+using System.Collections.Generic;
+using UnityEngine;
 
-[RequireComponent(typeof(PlayerStats))]
+[RequireComponent(typeof(PlayerStats), typeof(PlayerHealth))]
 public class PlayerCombat : MonoBehaviour
 {
-    private const string ExperienceTag = "Experience";
+    private enum ChoiceType { Level, Relic }
 
-    [Header("EXP & Level")]
-    public int currentLevel = 1;
-    public int expToNextLevel = 100;
+    [SerializeField] private UpgradeDatabase upgrades;
 
-    private int currentEXP = 0;
-    public int totalEXP = 0;
+    [Header("EXP for the next level")]
+    [SerializeField] private int firstLevelExp = 40;
+    [Tooltip("Added with every level")]
+    [SerializeField] private int expPerLevel = 24;
+    [Tooltip("Makes high levels more expensive. Multiplied by the square of the level")]
+    [SerializeField] private float expGrowth = 1.2f;
 
-    public float CurrentDamage => playerStats.Damage;
-    public int CurrentEXP => currentEXP;
-    public int ExpToNextLevel => expToNextLevel;
-
+    // Level ups and chests that wait for a card.
+    private readonly Queue<ChoiceType> pendingChoices = new Queue<ChoiceType>();
     private PlayerStats playerStats;
     private PlayerHealth playerHealth;
+    private AbilityDeck deck;
+    private RelicDeck relics;
+
+    public PlayerAbilities Abilities { get; } = new PlayerAbilities();
+    public int CurrentLevel { get; private set; } = 1;
+    public int CurrentExp { get; private set; }
+    public int TotalExp { get; private set; }
+    public int ExpToNextLevel { get; private set; }
+    public float PickupRadius => playerStats.PickupRadius;
+    public int PendingUpgrades => pendingChoices.Count;
+    public bool IsChoosingRelic => pendingChoices.Count > 0 && pendingChoices.Peek() == ChoiceType.Relic;
 
     public event Action StatsChanged;
     public event Action UpgradeOffered;
-    public event Action<Upgrade> UpgradeApplied;
-    public int PendingUpgrades { get; private set; }
-    public enum Upgrade { Damage, Speed, Health }
+    public event Action<Ability> UpgradeApplied;
 
-    private void Start()
+    private void Awake()
     {
         playerStats = GetComponent<PlayerStats>();
         playerHealth = GetComponent<PlayerHealth>();
+        deck = new AbilityDeck(upgrades, Abilities.GetLevel, PlayerLoadout.Hero);
+        relics = new RelicDeck(upgrades.relics);
+        ExpToNextLevel = GetExpForLevel(CurrentLevel);
+    }
 
-        StatsChanged?.Invoke();
+    private void OnDestroy()
+    {
+        Abilities.Clear();
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!other.gameObject.activeInHierarchy || !other.CompareTag(ExperienceTag)) return;
+        // The player has two colliders, so a gem can enter twice.
+        if (!other.TryGetComponent<ExpGemPickup>(out var gem) || !gem.isActiveAndEnabled) return;
+        GainExp(gem.ExpValue);
+        Abilities.OnGemCollected(gem.GemCount);
+        gem.Collect();
+    }
 
-        ExpGemPickup pickup = other.GetComponent<ExpGemPickup>();
-        int amount = pickup != null ? pickup.ExpValue : 1;
-
-        GainExp(amount);
-
-        if (pickup != null)
+    // Offers an ability when no relics are left.
+    public void AddRelicChoice()
+    {
+        int pendingRelics = 0;
+        foreach (var choice in pendingChoices)
         {
-            pickup.Collect();
+            if (choice == ChoiceType.Relic) pendingRelics++;
         }
-        else
-        {
-            Destroy(other.gameObject);
-        }
+        AddChoice(relics.HasEnough(pendingRelics) ? ChoiceType.Relic : ChoiceType.Level);
+    }
+
+    public CardData GetCard(int slot)
+    {
+        var ability = IsChoosingRelic ? relics.GetCard(slot) : deck.GetCard(slot);
+        int nextLevel = Abilities.GetLevel(ability) + 1;
+        var fusion = deck.FindFusion(ability);
+        if (!fusion || Abilities.GetLevel(fusion) > 0) return new CardData(ability, nextLevel);
+        var partner = fusion.GetPartner(ability);
+        return new CardData(ability, nextLevel, Abilities.GetLevel(partner) > 0 ? partner : null);
+    }
+
+    public void ChooseUpgrade(int slot)
+    {
+        if (pendingChoices.Count == 0 || playerHealth.IsDead) return;
+        var ability = GetCard(slot).Ability;
+        if (AudioManager.Instance) AudioManager.Instance.PlaySelectSfx(slot);
+        Abilities.Add(ability);
+        if (IsChoosingRelic) relics.Remove(slot);
+        else deck.DrawCards(ability);
+        pendingChoices.Dequeue();
+        if (IsChoosingRelic) relics.DrawCards();
+        UpgradeApplied?.Invoke(ability);
+        StatsChanged?.Invoke();
     }
 
     private void GainExp(int amount)
     {
-        currentEXP += amount;
-        totalEXP += amount;
-
-        bool wasPending = PendingUpgrades > 0;
-        while (expToNextLevel > 0 && currentEXP >= expToNextLevel)
+        CurrentExp += amount;
+        TotalExp += amount;
+        while (CurrentExp >= ExpToNextLevel)
         {
-            currentEXP -= expToNextLevel;
+            CurrentExp -= ExpToNextLevel;
             LevelUp();
         }
         StatsChanged?.Invoke();
-        if (!wasPending && PendingUpgrades > 0) UpgradeOffered?.Invoke();
     }
 
     private void LevelUp()
     {
-        currentLevel++;
-
-        if (AudioManager.Instance != null)
-        {
-            AudioManager.Instance.PlayLevelUpSfx();
-        }
-
-        if (playerHealth != null)
-        {
-            playerHealth.Heal(playerStats.HealPerLevel);
-        }
-
-        PendingUpgrades++;
+        CurrentLevel++;
+        ExpToNextLevel = GetExpForLevel(CurrentLevel);
+        if (AudioManager.Instance) AudioManager.Instance.PlayLevelUpSfx();
+        AddChoice(ChoiceType.Level);
     }
 
-    public void ChooseUpgrade(Upgrade upgrade)
+    private int GetExpForLevel(int level)
     {
-        if (PendingUpgrades <= 0 || playerHealth.CurrentHealth <= 0) return;
-        switch (upgrade)
-        {
-            case Upgrade.Damage:
-                playerStats.AddDamageMultiplier(playerStats.DamageMultiplierPerLevel);
-                break;
-            case Upgrade.Speed:
-                playerStats.AddMoveSpeedMultiplier(playerStats.SpeedMultiplierPerLevel);
-                break;
-            case Upgrade.Health:
-                playerStats.AddMaxHealth(playerStats.MaxHealthPerLevel);
-                playerHealth.Heal(playerStats.MaxHealthPerLevel);
-                break;
-            default: return;
-        }
-        PendingUpgrades--;
-        UpgradeApplied?.Invoke(upgrade);
-        StatsChanged?.Invoke();
+        int steps = level - 1;
+        return firstLevelExp + steps * expPerLevel + (int)(steps * steps * expGrowth);
     }
 
+    private void AddChoice(ChoiceType choice)
+    {
+        pendingChoices.Enqueue(choice);
+        // The other choices wait until the open page is closed.
+        if (pendingChoices.Count > 1) return;
+        if (IsChoosingRelic) relics.DrawCards();
+        UpgradeOffered?.Invoke();
+    }
 }

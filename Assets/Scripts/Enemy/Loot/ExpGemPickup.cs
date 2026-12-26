@@ -1,68 +1,103 @@
-﻿using UnityEngine;
 using System;
+using UnityEngine;
 
+// EXP gem. It drops, waits and then flies to the player once in pickup range.
+[RequireComponent(typeof(SpriteRenderer), typeof(Collider2D))]
 public class ExpGemPickup : MonoBehaviour
 {
-    [SerializeField] private int expValue = 1;
+    // Number of merged drops that are shown as a pile.
+    private const int PileSize = 3;
+    // Gems farther away than this are added to the next drop.
+    private const float MaxDistance = 36;
 
-    private Action<ExpGemPickup> returnToPoolAction;
-    private Transform target;
-    private Vector2 scatter;
-    private float age;
-    private SpriteRenderer visual;
-    private PixelClip spin;
+    [SerializeField] private int expValue = 1;
+    [SerializeField] private SpriteClip gemClip;
+    [SerializeField] private SpriteClip pileClip;
+
+    [Header("Drop")]
+    [SerializeField] private float scatterTime = 0.22f;
+    [SerializeField] private float scatterDistance = 0.85f;
+
+    [Header("Flight to the player")]
+    [Tooltip("Below zero, so the gem moves back a little first")]
+    [SerializeField] private float startSpeed = -4.5f;
+    [SerializeField] private float acceleration = 46;
+    [SerializeField] private float maxSpeed = 24;
+
+    private SpriteRenderer spriteRenderer;
     private Collider2D trigger;
+    private PlayerCombat player;
+    private Vector2 scatterVelocity;
+    private float age;
+    private float speed;
+    private bool isFlying;
+
+    public int Amount { get; private set; }
+    // Number of drops merged into this gem.
+    public int GemCount { get; private set; }
+    public int ExpValue => expValue * Amount;
+    public bool IsOnGround => !isFlying && age >= scatterTime;
+
+    public event Action<ExpGemPickup> Collected;
+    public event Action<ExpGemPickup> LeftBehind;
 
     private void Awake()
     {
-        visual = GetComponent<SpriteRenderer>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
         trigger = GetComponent<Collider2D>();
-        spin = PixelClip.Get("twirl");
-    }
-
-    public void Launch(Transform player)
-    {
-        target = player;
-        float angle = UnityEngine.Random.value * Mathf.PI * 2;
-        scatter = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (68f / 16f);
-        age = 0;
-        trigger.enabled = false;
-        visual.sprite = spin.Sample(0);
     }
 
     private void Update()
     {
-        if (!target || Time.timeScale == 0) return;
-        float dt = Time.deltaTime;
-        if (age < .2f)
-            transform.position += (Vector3)scatter * Mathf.Min(dt, .2f - age);
-        else if ((target.position - transform.position).sqrMagnitude <= 35f * 35f / 256f)
-            transform.position = Vector3.MoveTowards(transform.position, target.position, dt * (132f / 16f));
-        age += dt;
-        if (age >= .2f && !trigger.enabled) trigger.enabled = true;
-        visual.sprite = spin.Sample(age);
+        age += Time.deltaTime;
+        UpdateSprite();
+        if (age < scatterTime)
+        {
+            transform.position += (Vector3)scatterVelocity * Time.deltaTime;
+            return;
+        }
+
+        trigger.enabled = true;
+        float distance = Vector2.Distance(player.transform.position, transform.position);
+        if (distance <= player.PickupRadius) isFlying = true;
+        if (isFlying) FlyToPlayer();
+        else if (distance > MaxDistance) LeftBehind?.Invoke(this);
     }
 
-    public int ExpValue => expValue;
-
-    public void ConfigureReturnToPool(Action<ExpGemPickup> onReturnToPool)
+    public void Launch(Transform target, int amount)
     {
-        returnToPoolAction = onReturnToPool;
+        player = target.GetComponent<PlayerCombat>();
+        Amount = amount;
+        GemCount = 1;
+        age = 0;
+        speed = startSpeed;
+        isFlying = false;
+        trigger.enabled = false;
+        scatterVelocity = UnityEngine.Random.insideUnitCircle.normalized * (scatterDistance / scatterTime);
+        UpdateSprite();
+    }
+
+    public void Add(int amount)
+    {
+        Amount += amount;
+        GemCount++;
     }
 
     public void Collect()
     {
-        if (AudioManager.Instance != null)
-        {
-            AudioManager.Instance.PlayExpPickupSfx();
-        }
+        if (AudioManager.Instance) AudioManager.Instance.PlayExpPickupSfx();
+        Collected?.Invoke(this);
+    }
 
-        if (returnToPoolAction != null)
-        {
-            returnToPoolAction.Invoke(this);
-            return;
-        }
+    private void FlyToPlayer()
+    {
+        speed = Mathf.Min(maxSpeed, speed + acceleration * Time.deltaTime);
+        transform.position = Vector2.MoveTowards(transform.position, player.transform.position, speed * Time.deltaTime);
+    }
 
-        Destroy(gameObject);
+    private void UpdateSprite()
+    {
+        var clip = GemCount < PileSize ? gemClip : pileClip;
+        spriteRenderer.sprite = clip.Sample(age);
     }
 }

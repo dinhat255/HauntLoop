@@ -1,27 +1,35 @@
 using UnityEngine;
 
-public sealed class DashAttack : ContactAttack
+public class DashAttack : MeleeAttack
 {
     [SerializeField] private float dashInSpeedMultiplier = 4f;
     [SerializeField] private float dashOutSpeedMultiplier = 3f;
-    [SerializeField] private float retreatDuration = .18f;
-    private float retreat;
+    [SerializeField] private float retreatDuration = 0.18f;
+    [SerializeField] private float lineLength = 2.6f;
+    [SerializeField] private Sprite lineSprite;
 
-    protected override void Telegraph() => Agent.Marker.Line(Aim, 2.6f);
+    private float retreatTimer;
 
-    protected override void Strike()
+    protected override void OnWindup()
     {
-        base.Strike();
-        Agent.Marker.Hide();
-        retreat = retreatDuration;
+        Enemy.AttackIndicator.ShowLine(lineSprite, Aim, lineLength);
     }
 
-    protected override void TickActive(float progress, float dt) =>
-        Agent.MoveTowards(Aim, dt, dashInSpeedMultiplier);
-
-    protected override void TickRecovery(float progress, float dt)
+    protected override void OnAttack()
     {
-        if (retreat > 0) Agent.MoveTowards(-Aim, Mathf.Min(dt, retreat), dashOutSpeedMultiplier);
-        retreat -= dt;
+        base.OnAttack();
+        Enemy.AttackIndicator.Hide();
+        retreatTimer = retreatDuration;
+    }
+
+    protected override void UpdateActive(float progress, float dt)
+    {
+        Enemy.MoveTowards(Aim, dt, dashInSpeedMultiplier);
+    }
+
+    protected override void UpdateRecovery(float progress, float dt)
+    {
+        if (retreatTimer > 0) Enemy.MoveTowards(-Aim, Mathf.Min(dt, retreatTimer), dashOutSpeedMultiplier);
+        retreatTimer -= dt;
     }
 }

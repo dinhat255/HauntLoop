@@ -1,48 +1,51 @@
 using UnityEngine;
 
-[RequireComponent(typeof(PlayerStats))]
+[RequireComponent(typeof(PlayerStats), typeof(Rigidbody2D), typeof(Animator))]
 public class PlayerController : MonoBehaviour
 {
-    private const string MoveXParam = "moveX";
-    private const string MoveYParam = "moveY";
-    private const float MoveThresholdSqr = 0.01f;
-    private static readonly int StrideRate = Animator.StringToHash("StrideRate");
+    private static readonly int MoveXParam = Animator.StringToHash("moveX");
+    private static readonly int MoveYParam = Animator.StringToHash("moveY");
+    private static readonly int RunSpeedParam = Animator.StringToHash("StrideRate");
 
-    public bool FacingLeft { get; private set; }
-
-    public float CurrentMoveSpeed => playerStats.MoveSpeed;
+    [Header("Run animation")]
+    [Tooltip("Move speed that fits the normal speed of the animation")]
+    [SerializeField] private float runAnimationSpeed = 4;
+    [SerializeField] private float minAnimationSpeed = 0.75f;
+    [SerializeField] private float maxAnimationSpeed = 1.6f;
 
     private PlayerStats playerStats;
+    private PlayerWeapon weapon;
     private PlayerInput playerControls;
-    private Vector2 movement;
     private Rigidbody2D rb;
-    private Animator animatorRef;
-    private SpriteRenderer spriteRendererRef;
+    private Animator animator;
+    private SpriteRenderer spriteRenderer;
+    private Vector2 movement;
     private Vector2 lastPosition;
+
+    public bool FacingLeft { get; private set; }
+    public float CurrentMoveSpeed => playerStats.MoveSpeed * weapon.MoveSpeedMultiplier;
 
     private void Awake()
     {
         playerControls = new PlayerInput();
         rb = GetComponent<Rigidbody2D>();
-        animatorRef = GetComponent<Animator>();
-        spriteRendererRef = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
         playerStats = GetComponent<PlayerStats>();
+        weapon = GetComponentInChildren<PlayerWeapon>();
+        animator.runtimeAnimatorController = PlayerLoadout.Hero.animator;
     }
 
     private void OnEnable()
     {
         lastPosition = rb.position;
-        playerControls.Enable();
+        playerControls.Movement.Enable();
     }
 
     private void OnDisable()
     {
-        playerControls.Disable();
-
-        if (AudioManager.Instance != null)
-        {
-            AudioManager.Instance.SetPlayerMoveSfxActive(false);
-        }
+        playerControls.Movement.Disable();
+        SetFootstepSound(false);
     }
 
     private void OnDestroy()
@@ -50,41 +53,37 @@ public class PlayerController : MonoBehaviour
         playerControls.Dispose();
     }
 
-    private void Update()
-    {
-        if (Time.timeScale == 0f) return;
-        movement = playerControls.Movement.Move.ReadValue<Vector2>();
-        animatorRef.SetFloat(StrideRate, Mathf.Clamp(CurrentMoveSpeed / 4f, 0.75f, 1.6f));
-    }
-
     private void FixedUpdate()
     {
-        // Use displacement after collision resolution so pushing into a wall stops the walk cycle.
+        // Use the real movement, so running against a wall stops the animation.
         Vector2 velocity = (rb.position - lastPosition) / Time.fixedDeltaTime;
         lastPosition = rb.position;
-        animatorRef.SetFloat(MoveXParam, velocity.x);
-        animatorRef.SetFloat(MoveYParam, velocity.y);
-        Move();
-        if (AudioManager.Instance != null)
-        {
-            AudioManager.Instance.SetPlayerMoveSfxActive(velocity.sqrMagnitude > MoveThresholdSqr);
-        }
+        animator.SetFloat(MoveXParam, velocity.x);
+        animator.SetFloat(MoveYParam, velocity.y);
+        SetFootstepSound(velocity.magnitude > 0.1f);
+        rb.MovePosition(rb.position + movement * (CurrentMoveSpeed * Time.fixedDeltaTime));
     }
 
-    private void Move()
+    private void Update()
     {
-        rb.MovePosition(rb.position + movement * (CurrentMoveSpeed * Time.fixedDeltaTime));
+        if (Time.timeScale == 0) return;
+        movement = playerControls.Movement.Move.ReadValue<Vector2>();
+        // The player looks at the target, so the run cycle plays backwards while moving away from it.
+        bool isMovingBackwards = FacingLeft ? movement.x > 0 : movement.x < 0;
+        float runSpeed = Mathf.Clamp(CurrentMoveSpeed / runAnimationSpeed, minAnimationSpeed, maxAnimationSpeed);
+        animator.SetFloat(RunSpeedParam, isMovingBackwards ? -runSpeed : runSpeed);
     }
 
     public void FaceAim(Vector2 direction)
     {
+        // Do not turn while aiming straight up or down.
         if (Mathf.Abs(direction.x) < 0.025f) return;
-        FacingLeft = direction.x < 0f;
-        spriteRendererRef.flipX = FacingLeft;
+        FacingLeft = direction.x < 0;
+        spriteRenderer.flipX = FacingLeft;
     }
 
-    public void PlayStrike()
+    private static void SetFootstepSound(bool isActive)
     {
-        animatorRef.Play("Base Layer.PlayerStrike", 0, 0f);
+        if (AudioManager.Instance) AudioManager.Instance.SetPlayerMoveSfxActive(isActive);
     }
 }

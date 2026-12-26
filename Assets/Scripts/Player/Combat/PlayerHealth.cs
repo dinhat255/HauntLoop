@@ -1,32 +1,32 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
-[RequireComponent(typeof(PlayerStats))]
+// Health of the player in half hearts, with the hit and death sequence.
+[RequireComponent(typeof(PlayerStats), typeof(PlayerEffects), typeof(SpriteRenderer))]
 public class PlayerHealth : MonoBehaviour
 {
-    private float currentHealth;
-    public float CurrentHealth => currentHealth;
-    public float MaxHealth => playerStats.MaxHealth;
+    [Header("Hit")]
+    [SerializeField] private float invulnerableTime = 1;
+    [SerializeField] private float flashInterval = 0.08f;
+    [SerializeField] private Color flashColor = new Color(1, 0.56f, 0.68f);
+    [Tooltip("Pushes enemies away, so the player is not hit several times in a row")]
+    [SerializeField] private float knockbackRadius = 3.5f;
+    [SerializeField] private float knockbackForce = 12;
+    [SerializeField] private LayerMask enemyLayers;
 
-    [Header("Hit Effect")]
-    public float invulnerableTime = 0.5f;
-    public float flashInterval = 0.1f;
-    public Color flashColor = Color.red;
+    [Header("Death")]
+    [Tooltip("Seconds until the result page opens")]
+    [SerializeField] private float deathDuration = 1.15f;
 
-    [Header("Death Effect")]
-    public float deathFlashDuration = 0.2f;
-    public float deathFadeDuration = 0.35f;
-    public Color deathFlashColor = new Color(1f, 0.3f, 0.3f, 1f);
-    public ParticleSystem deathParticlePrefab;
-    public Vector3 deathParticleOffset = Vector3.zero;
-    public float deathParticleLife = 2f;
-
-    private bool isInvulnerable = false;
-    private bool isDying = false;
     private PlayerStats playerStats;
+    private PlayerEffects playerEffects;
     private SpriteRenderer spriteRenderer;
-    private Color originalColor;
-    private PlayerFeedback feedback;
+    private bool isInvulnerable;
+
+    public float CurrentHealth { get; private set; }
+    public float MaxHealth => playerStats.MaxHealth;
+    public bool IsDead => CurrentHealth <= 0;
 
     public event Action<float, float> HealthChanged;
     public event Action PlayerDied;
@@ -34,198 +34,92 @@ public class PlayerHealth : MonoBehaviour
     private void Awake()
     {
         playerStats = GetComponent<PlayerStats>();
-        feedback = GetComponent<PlayerFeedback>();
+        playerEffects = GetComponent<PlayerEffects>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        CurrentHealth = MaxHealth;
     }
 
     private void OnEnable()
     {
-        if (playerStats != null)
-        {
-            playerStats.StatsChanged += RefreshFromStats;
-        }
+        playerStats.StatsChanged += OnStatsChanged;
     }
 
     private void Start()
     {
-        currentHealth = MaxHealth;
-
-        spriteRenderer = GetComponent<SpriteRenderer>();
-        if (spriteRenderer == null)
-        {
-            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        }
-
-        if (spriteRenderer != null)
-        {
-            originalColor = spriteRenderer.color;
-        }
-
-        NotifyHealthChanged();
+        SetHealth(MaxHealth);
     }
 
     private void OnDisable()
     {
-        if (playerStats != null)
-        {
-            playerStats.StatsChanged -= RefreshFromStats;
-        }
-    }
-
-    public void TakeDamage(float damageAmount)
-    {
-        if (isInvulnerable || isDying)
-        {
-            return;
-        }
-
-        currentHealth -= damageAmount;
-        currentHealth = Mathf.Clamp(currentHealth, 0, MaxHealth);
-        NotifyHealthChanged();
-
-        if (AudioManager.Instance != null)
-        {
-            AudioManager.Instance.PlayPlayerHurtSfx();
-        }
-
-        if (currentHealth <= 0)
-        {
-            Die();
-        }
-        else if (gameObject.activeInHierarchy)
-        {
-            if (feedback != null) feedback.Hurt();
-            StartCoroutine(HitFlashRoutine());
-        }
-    }
-
-    private void Die()
-    {
-        if (isDying)
-        {
-            return;
-        }
-
-        isDying = true;
-        var movement = GetComponent<PlayerController>();
-        if (movement != null) movement.enabled = false;
-        var holder = GetComponentInChildren<WeaponHolder>();
-        if (holder != null) holder.gameObject.SetActive(false);
-        if (AudioManager.Instance != null)
-        {
-            AudioManager.Instance.SetPlayerMoveSfxActive(false);
-            AudioManager.Instance.PlayGameOverSfx();
-        }
-
-        StartCoroutine(DeathRoutine());
-    }
-
-    private System.Collections.IEnumerator DeathRoutine()
-    {
-        float deathStartTime = Time.unscaledTime;
-
-        Rigidbody2D rb = GetComponent<Rigidbody2D>();
-        if (rb != null)
-        {
-            rb.linearVelocity = Vector2.zero;
-            rb.angularVelocity = 0f;
-            rb.simulated = false;
-        }
-
-        foreach (Collider2D col in GetComponentsInChildren<Collider2D>())
-        {
-            col.enabled = false;
-        }
-
-        foreach (var sr in GetComponentsInChildren<SpriteRenderer>())
-        {
-            sr.enabled = false;
-        }
-
-        if (feedback != null)
-        {
-            spriteRenderer.enabled = true;
-            feedback.BeginDeath();
-            yield return WaitUnscaled(1f / 3f);
-            feedback.FinishDeath();
-        }
-        SpawnDeathParticle();
-        float elapsedSinceDeathStart = Time.unscaledTime - deathStartTime;
-        float remainingDelay = deathParticleLife - elapsedSinceDeathStart;
-        if (remainingDelay > 0f)
-        {
-            yield return WaitUnscaled(remainingDelay);
-        }
-
-        PlayerDied?.Invoke();
-        gameObject.SetActive(false);
-    }
-
-    private void SpawnDeathParticle()
-    {
-        if (deathParticlePrefab == null)
-        {
-            return;
-        }
-
-        ParticleSystem vfx = Instantiate(
-            deathParticlePrefab,
-            transform.position + deathParticleOffset,
-            Quaternion.identity);
-
-        Destroy(vfx.gameObject, Mathf.Max(0.1f, deathParticleLife));
-    }
-
-    private static System.Collections.IEnumerator WaitUnscaled(float duration)
-    {
-        float elapsed = 0f;
-        while (elapsed < duration)
-        {
-            elapsed += Time.unscaledDeltaTime;
-            yield return null;
-        }
-    }
-
-    private System.Collections.IEnumerator HitFlashRoutine()
-    {
-        isInvulnerable = true;
-
-        float timer = 0f;
-        bool flip = true;
-
-        while (timer < invulnerableTime)
-        {
-            if (spriteRenderer != null)
-            {
-                spriteRenderer.color = flip ? flashColor : originalColor;
-            }
-
-            flip = !flip;
-            timer += flashInterval;
-            yield return new WaitForSeconds(flashInterval);
-        }
-
-        if (spriteRenderer != null)
-        {
-            spriteRenderer.color = originalColor;
-        }
-
-        isInvulnerable = false;
-    }
-
-    private void RefreshFromStats()
-    {
-        currentHealth = Mathf.Clamp(currentHealth, 0, MaxHealth);
-        NotifyHealthChanged();
-    }
-
-    private void NotifyHealthChanged()
-    {
-        HealthChanged?.Invoke(currentHealth, MaxHealth);
+        playerStats.StatsChanged -= OnStatsChanged;
     }
 
     public void Heal(float amount)
     {
-        currentHealth = Mathf.Clamp(currentHealth + amount, 0, MaxHealth);
-        NotifyHealthChanged();
+        if (!IsDead) SetHealth(CurrentHealth + amount);
+    }
+
+    public void TakeDamage(float amount)
+    {
+        if (amount <= 0 || isInvulnerable || IsDead) return;
+        SetHealth(CurrentHealth - amount);
+        if (AudioManager.Instance) AudioManager.Instance.PlayPlayerHurtSfx();
+        if (IsDead)
+        {
+            Die();
+            return;
+        }
+        playerEffects.PlayHurt();
+        EnemyKnockback.PushAway(transform.position, knockbackRadius, knockbackForce, enemyLayers);
+        StartCoroutine(FlashRoutine());
+    }
+
+    private void OnStatsChanged()
+    {
+        SetHealth(CurrentHealth);
+    }
+
+    private void SetHealth(float health)
+    {
+        CurrentHealth = Mathf.Clamp(health, 0, MaxHealth);
+        HealthChanged?.Invoke(CurrentHealth, MaxHealth);
+    }
+
+    private IEnumerator FlashRoutine()
+    {
+        isInvulnerable = true;
+        for (float time = 0; time < invulnerableTime; time += flashInterval * 2)
+        {
+            spriteRenderer.color = flashColor;
+            yield return new WaitForSeconds(flashInterval);
+            spriteRenderer.color = Color.white;
+            yield return new WaitForSeconds(flashInterval);
+        }
+        isInvulnerable = false;
+    }
+
+    private void Die()
+    {
+        GetComponent<PlayerController>().enabled = false;
+        GetComponent<Rigidbody2D>().simulated = false;
+        GetComponentInChildren<WeaponHolder>().gameObject.SetActive(false);
+        if (AudioManager.Instance) AudioManager.Instance.PlayGameOverSfx();
+        StartCoroutine(DeathRoutine());
+    }
+
+    private IEnumerator DeathRoutine()
+    {
+        float animationTime = playerEffects.PlayDeath();
+        yield return WaitUnscaled(animationTime);
+        playerEffects.PlayDeathSmoke();
+        yield return WaitUnscaled(deathDuration - animationTime);
+        PlayerDied?.Invoke();
+        gameObject.SetActive(false);
+    }
+
+    // The game can be in a hit stop when the player dies.
+    private static IEnumerator WaitUnscaled(float duration)
+    {
+        for (float time = 0; time < duration; time += UnscaledTime.DeltaTime) yield return null;
     }
 }

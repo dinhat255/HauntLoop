@@ -1,91 +1,103 @@
-using System;
+using System.Collections.Generic;
 using UnityEngine;
 
-// A single fixed-step snapshot. All agents see the same neighbors regardless of tick order.
-public sealed class EnemyCrowd
+// Grid around the player, filled again every physics step. Enemies only compare
+// their distance with the enemies in the cells next to them.
+public class EnemyCrowd
 {
-    private const float CellSize = 3f;
-    private readonly Vector2 origin;
-    private readonly int columns, rows;
-    private readonly int[] heads;
-    private Member[] members;
-    private int count;
-    private Vector2 previousTarget;
-    private float attackDelay;
-    public Vector2 TargetVelocity { get; private set; }
-
     private struct Member
     {
-        public int Id, Next;
+        public int Id;
         public Vector2 Position;
         public float Radius;
     }
 
-    public EnemyCrowd(Rect bounds, int capacity, Vector2 target)
+    // At least the distance that two large enemies keep.
+    private const float CellSize = 2.5f;
+    private const int Columns = 24;
+    private const int Rows = 16;
+    private const float MaxTargetSpeed = 6;
+    // Seconds between the start of two attacks.
+    private const float AttackDelay = 0.12f;
+    private const float BossAttackDelay = 0.32f;
+
+    private readonly List<Member>[,] cells = new List<Member>[Columns, Rows];
+    private Vector2 gridCorner;
+    private Vector2 previousTarget;
+    private float attackDelay;
+
+    // Smoothed velocity of the player.
+    public Vector2 TargetVelocity { get; private set; }
+
+    public EnemyCrowd(Vector2 target)
     {
-        origin = bounds.min;
-        columns = Mathf.Max(1, Mathf.CeilToInt(bounds.width / CellSize));
-        rows = Mathf.Max(1, Mathf.CeilToInt(bounds.height / CellSize));
-        heads = new int[columns * rows];
-        members = new Member[Mathf.Max(1, capacity)];
+        previousTarget = target;
+        for (int x = 0; x < Columns; x++)
+        {
+            for (int y = 0; y < Rows; y++) cells[x, y] = new List<Member>();
+        }
+    }
+
+    public void BeginStep(Vector2 target, float dt)
+    {
+        foreach (var cell in cells) cell.Clear();
+        gridCorner = target - new Vector2(Columns, Rows) * CellSize / 2;
+        attackDelay -= dt;
+        Vector2 velocity = Vector2.ClampMagnitude((target - previousTarget) / dt, MaxTargetSpeed);
+        TargetVelocity = Vector2.Lerp(TargetVelocity, velocity, dt * 7);
         previousTarget = target;
     }
 
-    public void BeginStep(Vector2 target, float deltaTime)
+    // Limits how many attacks can start at the same time.
+    public bool TryStartAttack(bool isBoss)
     {
-        Array.Clear(heads, 0, heads.Length);
-        count = 0;
-        attackDelay -= deltaTime;
-        Vector2 velocity = Vector2.ClampMagnitude((target - previousTarget) / deltaTime, 6f);
-        TargetVelocity = Vector2.Lerp(TargetVelocity, velocity, deltaTime * 7f);
-        previousTarget = target;
-    }
-
-    // Stagger new warnings only. Never retime a committed attack.
-    public bool TryStartAttack(bool boss)
-    {
-        if (!boss && attackDelay > 0f) return false;
-        attackDelay = boss ? .32f : .12f;
+        if (!isBoss && attackDelay > 0) return false;
+        attackDelay = isBoss ? BossAttackDelay : AttackDelay;
         return true;
     }
 
-    private int Column(float x) => Mathf.Clamp(Mathf.FloorToInt((x - origin.x) / CellSize), 0, columns - 1);
-    private int Row(float y) => Mathf.Clamp(Mathf.FloorToInt((y - origin.y) / CellSize), 0, rows - 1);
-
     public void Add(int id, Vector2 position, float radius)
     {
-        if (count == members.Length) Array.Resize(ref members, count * 2);
-        int cell = Row(position.y) * columns + Column(position.x);
-        members[count] = new Member { Id = id, Position = position, Radius = radius, Next = heads[cell] };
-        heads[cell] = ++count; // 1-based links, zero marks the end of a bucket.
+        Vector2Int cell = GetCell(position);
+        cells[cell.x, cell.y].Add(new Member { Id = id, Position = position, Radius = radius });
     }
 
-    public Vector2 Separation(int id, Vector2 position, float radius)
+    // Direction away from all enemies that are too close.
+    public Vector2 GetSeparation(int id, Vector2 position, float radius)
     {
-        int x = Column(position.x), y = Row(position.y);
         Vector2 push = Vector2.zero;
-        for (int row = Mathf.Max(0, y - 1); row <= Mathf.Min(rows - 1, y + 1); row++)
-        for (int col = Mathf.Max(0, x - 1); col <= Mathf.Min(columns - 1, x + 1); col++)
+        Vector2Int cell = GetCell(position);
+        for (int x = Mathf.Max(0, cell.x - 1); x <= Mathf.Min(Columns - 1, cell.x + 1); x++)
         {
-            for (int link = heads[row * columns + col]; link != 0;)
+            for (int y = Mathf.Max(0, cell.y - 1); y <= Mathf.Min(Rows - 1, cell.y + 1); y++)
             {
-                Member neighbor = members[link - 1];
-                link = neighbor.Next;
-                if (id == neighbor.Id) continue;
-                Vector2 gap = position - neighbor.Position;
-                float desired = radius + neighbor.Radius;
-                float squared = gap.sqrMagnitude;
-                if (squared >= desired * desired) continue;
-                if (squared < .000001f)
+                foreach (var neighbor in cells[x, y])
                 {
-                    // Opposite directions for a coincident pair, even on a grid boundary.
-                    push += id < neighbor.Id ? Vector2.left : Vector2.right;
-                    continue;
+                    if (neighbor.Id != id) push += GetPush(id, position, radius, neighbor);
                 }
-                float distance = Mathf.Sqrt(squared);
-                push += gap * ((1f - distance / desired) / distance);
             }
         }
         return Vector2.ClampMagnitude(push * 2.3f, 1.45f);
+    }
+
+    // Gets stronger the closer the neighbor is.
+    private static Vector2 GetPush(int id, Vector2 position, float radius, Member neighbor)
+    {
+        Vector2 offset = position - neighbor.Position;
+        float minDistance = radius + neighbor.Radius;
+        // Most neighbors are far enough away, so check that without a square root.
+        if (offset.sqrMagnitude >= minDistance * minDistance) return Vector2.zero;
+        float distance = offset.magnitude;
+        // Two enemies at the same position are pushed in opposite directions.
+        if (distance < 0.001f) return id < neighbor.Id ? Vector2.left : Vector2.right;
+        return offset / distance * (1 - distance / minDistance);
+    }
+
+    // Enemies outside the grid count to the cells at the edge.
+    private Vector2Int GetCell(Vector2 position)
+    {
+        Vector2Int cell = Vector2Int.FloorToInt((position - gridCorner) / CellSize);
+        cell.Clamp(Vector2Int.zero, new Vector2Int(Columns - 1, Rows - 1));
+        return cell;
     }
 }

@@ -1,121 +1,60 @@
-﻿using UnityEngine;
-using System.Collections.Generic;
+using UnityEngine;
 
+// Drops EXP gems and limits how many lie on the ground.
 public class ExpGemPool
 {
-    private readonly Dictionary<GameObject, Queue<ExpGemPickup>> pools = new Dictionary<GameObject, Queue<ExpGemPickup>>();
-    private readonly Dictionary<ExpGemPickup, GameObject> instanceToPrefab = new Dictionary<ExpGemPickup, GameObject>();
+    // Above this number, a new drop is merged into the nearest gem.
+    private const int MaxGemsOnGround = 40;
+    private const float MergeRadius = 4;
 
-    public void PrewarmFromEnemies(IEnumerable<GameObject> enemyPrefabs, int countPerGem)
+    private readonly PrefabPool<ExpGemPickup> pool;
+    private readonly Transform player;
+    // EXP of gems that were left behind. It is added to the next drop.
+    private int pendingAmount;
+
+    public ExpGemPool(ExpGemPickup prefab, Transform player, int prewarmCount)
     {
-        if (enemyPrefabs == null || countPerGem <= 0)
-        {
-            return;
-        }
-
-        foreach (GameObject enemyPrefab in enemyPrefabs)
-        {
-            if (enemyPrefab == null)
-            {
-                continue;
-            }
-
-            EnemyAgent enemy = enemyPrefab.GetComponent<EnemyAgent>();
-            if (enemy == null || enemy.expGem == null)
-            {
-                continue;
-            }
-
-            if (pools.ContainsKey(enemy.expGem)) continue;
-            EnsurePoolExists(enemy.expGem);
-
-            for (int i = 0; i < countPerGem; i++)
-            {
-                ExpGemPickup pickup = CreatePooledGem(enemy.expGem);
-                if (pickup != null)
-                {
-                    pools[enemy.expGem].Enqueue(pickup);
-                }
-            }
-        }
+        this.player = player;
+        pool = new PrefabPool<ExpGemPickup>(prefab, prewarmCount, null, SubscribeToGem);
     }
 
-    public void Spawn(GameObject expPrefab, Vector3 position, Transform target)
+    public void Spawn(Vector2 position, int amount)
     {
-        if (expPrefab == null)
-        {
-            return;
-        }
-
-        ExpGemPickup pickup = Rent(expPrefab);
-        if (pickup == null)
-        {
-            return;
-        }
-
-        pickup.transform.SetPositionAndRotation(position, Quaternion.identity);
-        pickup.Launch(target);
+        amount += pendingAmount;
+        pendingAmount = 0;
+        var nearestGem = pool.ActiveItems.Count >= MaxGemsOnGround ? FindNearestGem(position) : null;
+        if (nearestGem) nearestGem.Add(amount);
+        else pool.Get(position).Launch(player, amount);
     }
 
-    private ExpGemPickup Rent(GameObject expPrefab)
+    private void SubscribeToGem(ExpGemPickup gem)
     {
-        EnsurePoolExists(expPrefab);
-        Queue<ExpGemPickup> pool = pools[expPrefab];
-
-        while (pool.Count > 0)
-        {
-            ExpGemPickup pickup = pool.Dequeue();
-            if (pickup != null)
-            {
-                pickup.gameObject.SetActive(true);
-                return pickup;
-            }
-        }
-
-        var created = CreatePooledGem(expPrefab);
-        if (created != null) created.gameObject.SetActive(true);
-        return created;
+        gem.Collected += OnCollected;
+        gem.LeftBehind += OnLeftBehind;
     }
 
-    private void Return(ExpGemPickup pickup)
+    private void OnCollected(ExpGemPickup gem)
     {
-        if (pickup == null)
-        {
-            return;
-        }
-
-        if (!instanceToPrefab.TryGetValue(pickup, out GameObject expPrefab) || expPrefab == null)
-        {
-            Object.Destroy(pickup.gameObject);
-            return;
-        }
-
-        EnsurePoolExists(expPrefab);
-        pickup.gameObject.SetActive(false);
-        pools[expPrefab].Enqueue(pickup);
+        pool.Release(gem);
     }
 
-    private void EnsurePoolExists(GameObject expPrefab)
+    private void OnLeftBehind(ExpGemPickup gem)
     {
-        if (!pools.ContainsKey(expPrefab))
-        {
-            pools[expPrefab] = new Queue<ExpGemPickup>();
-        }
+        pendingAmount += gem.Amount;
+        pool.Release(gem);
     }
 
-    private ExpGemPickup CreatePooledGem(GameObject expPrefab)
+    private ExpGemPickup FindNearestGem(Vector2 position)
     {
-        GameObject expObj = Object.Instantiate(expPrefab);
-        expObj.SetActive(false);
-
-        ExpGemPickup pickup = expObj.GetComponent<ExpGemPickup>();
-        if (pickup == null)
+        ExpGemPickup nearest = null;
+        float nearestDistance = MergeRadius;
+        foreach (var gem in pool.ActiveItems)
         {
-            pickup = expObj.AddComponent<ExpGemPickup>();
+            float distance = Vector2.Distance(gem.transform.position, position);
+            if (!gem.IsOnGround || distance >= nearestDistance) continue;
+            nearestDistance = distance;
+            nearest = gem;
         }
-
-        pickup.ConfigureReturnToPool(Return);
-        instanceToPrefab[pickup] = expPrefab;
-        return pickup;
+        return nearest;
     }
 }

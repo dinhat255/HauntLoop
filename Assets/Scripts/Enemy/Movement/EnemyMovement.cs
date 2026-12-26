@@ -3,50 +3,64 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public abstract class EnemyMovement : MonoBehaviour
 {
-    [Header("Approach")]
-    [SerializeField, Range(.35f, 1.5f)] private float personalRadius = .75f;
+    [Header("Movement")]
+    [Tooltip("Space to other enemies")]
+    [SerializeField, Range(0.35f, 1.5f)] private float separationRadius = 0.75f;
+    [SerializeField, Range(0, 1)] private float separationStrength = 1;
+    [Tooltip("Enemies come from the sides instead of in one line")]
     [SerializeField, Range(0, 3)] private float flankWidth = 1.4f;
-    [SerializeField, Range(0, .8f)] private float leadSeconds = .2f;
-    [SerializeField, Range(0, .8f)] private float sway = .1f;
-    [SerializeField, Range(0, 1)] private float yieldStrength = 1f;
+    [Tooltip("Seconds the enemy looks ahead while the player moves")]
+    [SerializeField, Range(0, 0.8f)] private float predictionTime = 0.2f;
+    [Tooltip("Small movement to the left and right")]
+    [SerializeField, Range(0, 0.8f)] private float sway = 0.1f;
 
-    public float PersonalRadius => personalRadius;
-    protected float Side { get; private set; }
-    private float phase, pace;
+    private float swayTime;
+    private float pace;
     private Vector2 steering;
 
+    public float SeparationRadius => separationRadius;
+    // Side and distance to the direct way. Negative values are on the right.
+    protected float Side { get; private set; }
+
+    // The values depend on the spawn, so enemies do not all move the same way.
     public void ResetApproach(int spawnId)
     {
-        // Stable per-life variation. No random samples in the physics loop.
-        float variation = Mathf.Repeat(spawnId * .618034f, 1f);
-        Side = (spawnId % 2 == 0 ? 1 : -1) * (.55f + variation * .55f);
-        phase = variation * Mathf.PI * 2;
-        pace = .91f + variation * .09f;
+        float variation = Mathf.Repeat(spawnId * 0.618f, 1);
+        Side = 0.55f + variation * 0.55f;
+        if (spawnId % 2 != 0) Side = -Side;
+        swayTime = variation * Mathf.PI * 2;
+        pace = 0.91f + variation * 0.09f;
         steering = Vector2.zero;
     }
 
-    public Vector2 Steer(Vector2 offset, float range, bool visible, Vector2 targetVelocity,
-        Vector2 separation, float deltaTime)
+    public void Stop()
     {
-        phase += deltaTime * (2.1f + Mathf.Abs(Side));
+        steering = Vector2.zero;
+    }
+
+    // Returns the movement direction. The offset is the way to the player.
+    public Vector2 Steer(Vector2 offset, float range, bool isInView, Vector2 targetVelocity, Vector2 separation, float dt)
+    {
+        swayTime += dt * (2.1f + Mathf.Abs(Side));
         float distance = offset.magnitude;
-        Vector2 forward = distance > .001f ? offset / distance : Vector2.right;
-        Vector2 tangent = new Vector2(-forward.y, forward.x);
-        float approach = Mathf.InverseLerp(range, range + 3f, distance);
-        float lateral = Side * flankWidth + sway * Mathf.Sin(phase);
-        // Lead only across the pursuit line. Never turn away when the player reverses.
-        lateral += Vector2.Dot(targetVelocity, tangent) * leadSeconds;
-        Vector2 course = (offset + tangent * (lateral * approach)).normalized;
-        Vector2 desired = visible ? DesiredMotion(course, tangent, distance, range) : course;
-        // A blocked follower peels to one side instead of braking in a straight queue.
+        Vector2 forward = offset.normalized;
+        Vector2 tangent = Vector2.Perpendicular(forward);
+
+        // Predict only sideways movement, so enemies never turn away from the player.
+        float prediction = Vector2.Dot(targetVelocity, tangent) * predictionTime;
+        float sideOffset = Side * flankWidth + sway * Mathf.Sin(swayTime) + prediction;
+        // Close enemies go straight to the player.
+        sideOffset *= Mathf.InverseLerp(range, range + 3, distance);
+        Vector2 direction = (offset + tangent * sideOffset).normalized;
+        Vector2 desired = isInView ? GetDesiredVelocity(direction, tangent, distance, range) : direction;
+
+        // Move around a blocked enemy instead of queueing behind it.
         float obstruction = Mathf.Max(0, -Vector2.Dot(separation, forward));
-        desired += tangent * (Side * obstruction * .8f);
-        desired = Vector2.ClampMagnitude(desired * pace + separation * yieldStrength, 1f);
-        steering = Vector2.MoveTowards(steering, desired, deltaTime * 9f);
+        desired += tangent * (Side * obstruction * 0.8f);
+        desired = Vector2.ClampMagnitude(desired * pace + separation * separationStrength, 1);
+        steering = Vector2.MoveTowards(steering, desired, dt * 9);
         return steering;
     }
 
-    public void Stop() => steering = Vector2.zero;
-
-    protected abstract Vector2 DesiredMotion(Vector2 course, Vector2 tangent, float distance, float range);
+    protected abstract Vector2 GetDesiredVelocity(Vector2 direction, Vector2 tangent, float distance, float range);
 }

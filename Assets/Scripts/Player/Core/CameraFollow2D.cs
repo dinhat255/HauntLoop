@@ -1,117 +1,77 @@
 using UnityEngine;
-using UnityEngine.Rendering.Universal;
 
+// Follows the player and shakes. Runs after all other movement.
 [DefaultExecutionOrder(10000)]
 public class CameraFollow2D : MonoBehaviour
 {
-    [Header("References")]
-    [SerializeField] private Transform target;
-    [SerializeField] private Transform mapBounds;
-
     [Header("Follow")]
-    [SerializeField] private Vector3 followOffset = new Vector3(0f, 0f, -10f);
-    [SerializeField] private float followSpeed = 12f;
-    [SerializeField] private bool smoothFollow = true;
+    [SerializeField] private Transform target;
+    [SerializeField] private Vector3 followOffset = new Vector3(0, 0, -10);
+    [SerializeField] private float followSpeed = 12;
 
-    private BoxCollider2D boundsCollider;
-    private Camera targetCamera;
-    private PixelPerfectCamera pixelCamera;
+    [Header("Shake, in pixels")]
+    [Tooltip("How fast a shake gets weaker per second")]
+    [SerializeField] private float shakeDecay = 26;
+    [Tooltip("Seconds between two positions of a shake")]
+    [SerializeField] private float shakeInterval = 0.033f;
+    [Tooltip("How fast the camera moves back after a kick")]
+    [SerializeField] private float kickDecay = 22;
 
-    private void Awake()
-    {
-        targetCamera = GetComponent<Camera>();
-        if (targetCamera == null)
-        {
-            targetCamera = Camera.main;
-        }
-        if (targetCamera != null) pixelCamera = targetCamera.GetComponent<PixelPerfectCamera>();
-    }
+    // Exact position. The transform is snapped to whole pixels.
+    private Vector3 smoothPosition;
+    private Vector3 shakeOffset;
+    private Vector2 kick;
+    private float shakeStrength;
+    private float shakeTimer;
 
     private void Start()
     {
-        if (target == null)
-        {
-            PlayerController player = FindFirstObjectByType<PlayerController>();
-            if (player != null)
-            {
-                target = player.transform;
-            }
-        }
-
-        if (mapBounds != null)
-        {
-            boundsCollider = mapBounds.GetComponent<BoxCollider2D>();
-        }
+        smoothPosition = target.position + followOffset;
     }
 
     private void LateUpdate()
     {
-        if (target == null)
-        {
-            return;
-        }
-
-        Vector3 desiredPosition = target.position + followOffset;
-
-        if (smoothFollow)
-        {
-            float t = 1f - Mathf.Exp(-followSpeed * Time.deltaTime);
-            desiredPosition = Vector3.Lerp(transform.position, desiredPosition, t);
-        }
-
-        desiredPosition = ClampToBounds(desiredPosition);
-        transform.position = desiredPosition;
+        Vector3 targetPosition = target.position + followOffset;
+        smoothPosition = Vector3.Lerp(smoothPosition, targetPosition, 1 - Mathf.Exp(-followSpeed * Time.deltaTime));
+        // Round the target and the distance to it separately, so the player does not jitter.
+        Vector3 distance = smoothPosition - targetPosition;
+        transform.position = new Vector3(
+            PixelGrid.Snap(targetPosition.x) + PixelGrid.Snap(distance.x),
+            PixelGrid.Snap(targetPosition.y) + PixelGrid.Snap(distance.y),
+            targetPosition.z);
+        if (Time.timeScale == 0) return;
+        UpdateShake();
+        UpdateKick();
     }
 
-    private Vector3 ClampToBounds(Vector3 position)
+    // Only the strongest shake counts.
+    public void Shake(float pixels)
     {
-        if (boundsCollider == null)
-        {
-            return position;
-        }
+        shakeStrength = Mathf.Max(shakeStrength, pixels);
+    }
 
-        Bounds map = boundsCollider.bounds;
+    // Short push in one direction.
+    public void Kick(Vector2 pixels)
+    {
+        kick = pixels;
+    }
 
-        if (targetCamera == null || !targetCamera.orthographic)
+    private void UpdateShake()
+    {
+        shakeStrength = Mathf.MoveTowards(shakeStrength, 0, shakeDecay * UnscaledTime.DeltaTime);
+        shakeTimer -= UnscaledTime.DeltaTime;
+        if (shakeTimer <= 0)
         {
-            position.x = Mathf.Clamp(position.x, map.min.x, map.max.x);
-            position.y = Mathf.Clamp(position.y, map.min.y, map.max.y);
-            return position;
+            shakeTimer = shakeInterval;
+            Vector2 offset = Random.insideUnitCircle.normalized * shakeStrength;
+            shakeOffset = PixelGrid.ToUnits(Mathf.Round(offset.x), Mathf.Round(offset.y));
         }
+        transform.position += shakeOffset;
+    }
 
-        float verticalExtent = targetCamera.orthographicSize;
-        float horizontalExtent = verticalExtent * targetCamera.aspect;
-        // Stretch Fill renders the reference rectangle, even on a taller Game view.
-        if (pixelCamera && pixelCamera.isActiveAndEnabled &&
-            pixelCamera.cropFrame == PixelPerfectCamera.CropFrame.StretchFill)
-        {
-            verticalExtent = pixelCamera.refResolutionY * .5f / pixelCamera.assetsPPU;
-            horizontalExtent = pixelCamera.refResolutionX * .5f / pixelCamera.assetsPPU;
-        }
-
-        float minX = map.min.x + horizontalExtent;
-        float maxX = map.max.x - horizontalExtent;
-        float minY = map.min.y + verticalExtent;
-        float maxY = map.max.y - verticalExtent;
-
-        if (minX > maxX)
-        {
-            position.x = map.center.x;
-        }
-        else
-        {
-            position.x = Mathf.Clamp(position.x, minX, maxX);
-        }
-
-        if (minY > maxY)
-        {
-            position.y = map.center.y;
-        }
-        else
-        {
-            position.y = Mathf.Clamp(position.y, minY, maxY);
-        }
-
-        return position;
+    private void UpdateKick()
+    {
+        kick = Vector2.MoveTowards(kick, Vector2.zero, kickDecay * UnscaledTime.DeltaTime);
+        transform.position += PixelGrid.ToUnits(Mathf.Round(kick.x), Mathf.Round(kick.y));
     }
 }

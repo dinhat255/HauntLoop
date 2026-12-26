@@ -1,26 +1,21 @@
-﻿using UnityEngine;
+using UnityEngine;
 
+// Damages the player once every time it is switched on.
 public class EnemyHitbox : MonoBehaviour
 {
-    private const string PlayerTag = "Player";
+    private bool hasHit;
 
-    public float damage;
-    private bool landed;
+    public float Damage { get; set; }
 
-    private void OnEnable() => landed = false;
+    private void OnEnable()
+    {
+        hasHit = false;
+    }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (landed || !other.CompareTag(PlayerTag))
-        {
-            return;
-        }
-
-        PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
-        if (playerHealth != null)
-        {
-            landed = true;
-            playerHealth.TakeDamage(damage);
-        }
+        if (hasHit || !other.TryGetComponent<PlayerHealth>(out var player)) return;
+        hasHit = true;
+        player.TakeDamage(Damage);
     }
 }
