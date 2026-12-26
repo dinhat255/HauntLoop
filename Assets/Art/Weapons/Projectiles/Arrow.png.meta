@@ -1,0 +1,975 @@
+fileFormatVersion: 2
+guid: 2bd4851b3ee14ac7b1f2f5c14c21213c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: Arrow_0
+  - first:
+      213: 21300002
+    second: Arrow_1
+  - first:
+      213: 21300004
+    second: Arrow_2
+  - first:
+      213: 21300006
+    second: Arrow_3
+  - first:
+      213: 21300008
+    second: Arrow_4
+  - first:
+      213: 21300010
+    second: Arrow_5
+  - first:
+      213: 21300012
+    second: Arrow_6
+  - first:
+      213: 21300014
+    second: Arrow_7
+  - first:
+      213: 21300016
+    second: Arrow_8
+  - first:
+      213: 21300018
+    second: Arrow_9
+  - first:
+      213: 21300020
+    second: Arrow_10
+  - first:
+      213: 21300022
+    second: Arrow_11
+  - first:
+      213: 21300024
+    second: Arrow_12
+  - first:
+      213: 21300026
+    second: Arrow_13
+  - first:
+      213: 21300028
+    second: Arrow_14
+  - first:
+      213: 21300030
+    second: Arrow_15
+  - first:
+      213: 21300032
+    second: Arrow_16
+  - first:
+      213: 21300034
+    second: Arrow_17
+  - first:
+      213: 21300036
+    second: Arrow_18
+  - first:
+      213: 21300038
+    second: Arrow_19
+  - first:
+      213: 21300040
+    second: Arrow_20
+  - first:
+      213: 21300042
+    second: Arrow_21
+  - first:
+      213: 21300044
+    second: Arrow_22
+  - first:
+      213: 21300046
+    second: Arrow_23
+  - first:
+      213: 21300048
+    second: Arrow_24
+  - first:
+      213: 21300050
+    second: Arrow_25
+  - first:
+      213: 21300052
+    second: Arrow_26
+  - first:
+      213: 21300054
+    second: Arrow_27
+  - first:
+      213: 21300056
+    second: Arrow_28
+  - first:
+      213: 21300058
+    second: Arrow_29
+  - first:
+      213: 21300060
+    second: Arrow_30
+  - first:
+      213: 21300062
+    second: Arrow_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Arrow_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 585
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5db9db14a83643ef9cc168e20b4aca22
+      internalID: 21300000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_1
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 585
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 760c496c0f8f427d81b761becda75571
+      internalID: 21300002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 546
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fe3ec62b8f44b2f9cded5c4054fd8c0
+      internalID: 21300004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_3
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 546
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83627e93cc9e472f9f82043b8be086ca
+      internalID: 21300006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 507
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 082771e54ca044c78868e3d7573b7762
+      internalID: 21300008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_5
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 507
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f02fe2712e8e4fc08c6a861941da2a84
+      internalID: 21300010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 468
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f7cafd0b3974ec494f782c7a49ce894
+      internalID: 21300012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_7
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 468
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29930490008b408d88e1b51f8d3ee85b
+      internalID: 21300014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 429
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d206f32589f45659d919d895cc4f5ff
+      internalID: 21300016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_9
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 429
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1452f77295e24244ab112d839aa8231f
+      internalID: 21300018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 390
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95de6c4957274a339b5c4d4190107776
+      internalID: 21300020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_11
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 390
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f2f87206b5d49d8af7843109a1ed863
+      internalID: 21300022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 351
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a62ac224260c4c33815b95d4a3142f67
+      internalID: 21300024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_13
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 351
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5487548dce204c65a8381cc7555b3f84
+      internalID: 21300026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 312
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7557f265e03442ba8c179d44be35ef69
+      internalID: 21300028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_15
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 312
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abacf087ac2a489da10d877c2c56a285
+      internalID: 21300030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 273
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc9d146fb4094489bf5419f6fb270c66
+      internalID: 21300032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_17
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 273
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 380ff99474f94496b18a3331182dd9ad
+      internalID: 21300034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 234
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca90aa4fffab4d8da79d61bcdecd9276
+      internalID: 21300036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_19
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 234
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 902c60f7e81d435bacef131eef5dff12
+      internalID: 21300038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 195
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35c8b7dc410746c080b92fafa0b8cdcf
+      internalID: 21300040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_21
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 195
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d8c3cdd43034098995ac7e2751648f0
+      internalID: 21300042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 156
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0c2b10d52ec43d48ecbe79b28396c97
+      internalID: 21300044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_23
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 156
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c33950bc0114e2192c659c4b3453680
+      internalID: 21300046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 117
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40149ff9de964c3b88c02591d0e883d4
+      internalID: 21300048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_25
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 117
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23b84c4981b14d56bdafaca49715ce60
+      internalID: 21300050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 78
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb93f6114fc544c1835c7114ab02751e
+      internalID: 21300052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_27
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 78
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10e26accf6f941669856c9c56240fc91
+      internalID: 21300054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 39
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95739b8478c04131b6e50739f41e3518
+      internalID: 21300056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_29
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 39
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de57572902df43df94b2ae2a5443f920
+      internalID: 21300058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c357e7964fd749d1a4f8507932382072
+      internalID: 21300060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Arrow_31
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 0
+        width: 39
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5128205, y: 0.5128205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8c7084f54b941ec86c33760e373d423
+      internalID: 21300062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b5314f451cca4641972e56527533343d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Arrow_0: 21300000
+      Arrow_1: 21300002
+      Arrow_2: 21300004
+      Arrow_3: 21300006
+      Arrow_4: 21300008
+      Arrow_5: 21300010
+      Arrow_6: 21300012
+      Arrow_7: 21300014
+      Arrow_8: 21300016
+      Arrow_9: 21300018
+      Arrow_10: 21300020
+      Arrow_11: 21300022
+      Arrow_12: 21300024
+      Arrow_13: 21300026
+      Arrow_14: 21300028
+      Arrow_15: 21300030
+      Arrow_16: 21300032
+      Arrow_17: 21300034
+      Arrow_18: 21300036
+      Arrow_19: 21300038
+      Arrow_20: 21300040
+      Arrow_21: 21300042
+      Arrow_22: 21300044
+      Arrow_23: 21300046
+      Arrow_24: 21300048
+      Arrow_25: 21300050
+      Arrow_26: 21300052
+      Arrow_27: 21300054
+      Arrow_28: 21300056
+      Arrow_29: 21300058
+      Arrow_30: 21300060
+      Arrow_31: 21300062
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

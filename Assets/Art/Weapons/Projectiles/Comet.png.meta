@@ -1,0 +1,3471 @@
+fileFormatVersion: 2
+guid: 40cb6f682b61402f989e55fa94a0fbf9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: Comet_0
+  - first:
+      213: 21300002
+    second: Comet_1
+  - first:
+      213: 21300004
+    second: Comet_2
+  - first:
+      213: 21300006
+    second: Comet_3
+  - first:
+      213: 21300008
+    second: Comet_4
+  - first:
+      213: 21300010
+    second: Comet_5
+  - first:
+      213: 21300012
+    second: Comet_6
+  - first:
+      213: 21300014
+    second: Comet_7
+  - first:
+      213: 21300016
+    second: Comet_8
+  - first:
+      213: 21300018
+    second: Comet_9
+  - first:
+      213: 21300020
+    second: Comet_10
+  - first:
+      213: 21300022
+    second: Comet_11
+  - first:
+      213: 21300024
+    second: Comet_12
+  - first:
+      213: 21300026
+    second: Comet_13
+  - first:
+      213: 21300028
+    second: Comet_14
+  - first:
+      213: 21300030
+    second: Comet_15
+  - first:
+      213: 21300032
+    second: Comet_16
+  - first:
+      213: 21300034
+    second: Comet_17
+  - first:
+      213: 21300036
+    second: Comet_18
+  - first:
+      213: 21300038
+    second: Comet_19
+  - first:
+      213: 21300040
+    second: Comet_20
+  - first:
+      213: 21300042
+    second: Comet_21
+  - first:
+      213: 21300044
+    second: Comet_22
+  - first:
+      213: 21300046
+    second: Comet_23
+  - first:
+      213: 21300048
+    second: Comet_24
+  - first:
+      213: 21300050
+    second: Comet_25
+  - first:
+      213: 21300052
+    second: Comet_26
+  - first:
+      213: 21300054
+    second: Comet_27
+  - first:
+      213: 21300056
+    second: Comet_28
+  - first:
+      213: 21300058
+    second: Comet_29
+  - first:
+      213: 21300060
+    second: Comet_30
+  - first:
+      213: 21300062
+    second: Comet_31
+  - first:
+      213: 21300064
+    second: Comet_32
+  - first:
+      213: 21300066
+    second: Comet_33
+  - first:
+      213: 21300068
+    second: Comet_34
+  - first:
+      213: 21300070
+    second: Comet_35
+  - first:
+      213: 21300072
+    second: Comet_36
+  - first:
+      213: 21300074
+    second: Comet_37
+  - first:
+      213: 21300076
+    second: Comet_38
+  - first:
+      213: 21300078
+    second: Comet_39
+  - first:
+      213: 21300080
+    second: Comet_40
+  - first:
+      213: 21300082
+    second: Comet_41
+  - first:
+      213: 21300084
+    second: Comet_42
+  - first:
+      213: 21300086
+    second: Comet_43
+  - first:
+      213: 21300088
+    second: Comet_44
+  - first:
+      213: 21300090
+    second: Comet_45
+  - first:
+      213: 21300092
+    second: Comet_46
+  - first:
+      213: 21300094
+    second: Comet_47
+  - first:
+      213: 21300096
+    second: Comet_48
+  - first:
+      213: 21300098
+    second: Comet_49
+  - first:
+      213: 21300100
+    second: Comet_50
+  - first:
+      213: 21300102
+    second: Comet_51
+  - first:
+      213: 21300104
+    second: Comet_52
+  - first:
+      213: 21300106
+    second: Comet_53
+  - first:
+      213: 21300108
+    second: Comet_54
+  - first:
+      213: 21300110
+    second: Comet_55
+  - first:
+      213: 21300112
+    second: Comet_56
+  - first:
+      213: 21300114
+    second: Comet_57
+  - first:
+      213: 21300116
+    second: Comet_58
+  - first:
+      213: 21300118
+    second: Comet_59
+  - first:
+      213: 21300120
+    second: Comet_60
+  - first:
+      213: 21300122
+    second: Comet_61
+  - first:
+      213: 21300124
+    second: Comet_62
+  - first:
+      213: 21300126
+    second: Comet_63
+  - first:
+      213: 21300128
+    second: Comet_64
+  - first:
+      213: 21300130
+    second: Comet_65
+  - first:
+      213: 21300132
+    second: Comet_66
+  - first:
+      213: 21300134
+    second: Comet_67
+  - first:
+      213: 21300136
+    second: Comet_68
+  - first:
+      213: 21300138
+    second: Comet_69
+  - first:
+      213: 21300140
+    second: Comet_70
+  - first:
+      213: 21300142
+    second: Comet_71
+  - first:
+      213: 21300144
+    second: Comet_72
+  - first:
+      213: 21300146
+    second: Comet_73
+  - first:
+      213: 21300148
+    second: Comet_74
+  - first:
+      213: 21300150
+    second: Comet_75
+  - first:
+      213: 21300152
+    second: Comet_76
+  - first:
+      213: 21300154
+    second: Comet_77
+  - first:
+      213: 21300156
+    second: Comet_78
+  - first:
+      213: 21300158
+    second: Comet_79
+  - first:
+      213: 21300160
+    second: Comet_80
+  - first:
+      213: 21300162
+    second: Comet_81
+  - first:
+      213: 21300164
+    second: Comet_82
+  - first:
+      213: 21300166
+    second: Comet_83
+  - first:
+      213: 21300168
+    second: Comet_84
+  - first:
+      213: 21300170
+    second: Comet_85
+  - first:
+      213: 21300172
+    second: Comet_86
+  - first:
+      213: 21300174
+    second: Comet_87
+  - first:
+      213: 21300176
+    second: Comet_88
+  - first:
+      213: 21300178
+    second: Comet_89
+  - first:
+      213: 21300180
+    second: Comet_90
+  - first:
+      213: 21300182
+    second: Comet_91
+  - first:
+      213: 21300184
+    second: Comet_92
+  - first:
+      213: 21300186
+    second: Comet_93
+  - first:
+      213: 21300188
+    second: Comet_94
+  - first:
+      213: 21300190
+    second: Comet_95
+  - first:
+      213: 21300192
+    second: Comet_96
+  - first:
+      213: 21300194
+    second: Comet_97
+  - first:
+      213: 21300196
+    second: Comet_98
+  - first:
+      213: 21300198
+    second: Comet_99
+  - first:
+      213: 21300200
+    second: Comet_100
+  - first:
+      213: 21300202
+    second: Comet_101
+  - first:
+      213: 21300204
+    second: Comet_102
+  - first:
+      213: 21300206
+    second: Comet_103
+  - first:
+      213: 21300208
+    second: Comet_104
+  - first:
+      213: 21300210
+    second: Comet_105
+  - first:
+      213: 21300212
+    second: Comet_106
+  - first:
+      213: 21300214
+    second: Comet_107
+  - first:
+      213: 21300216
+    second: Comet_108
+  - first:
+      213: 21300218
+    second: Comet_109
+  - first:
+      213: 21300220
+    second: Comet_110
+  - first:
+      213: 21300222
+    second: Comet_111
+  - first:
+      213: 21300224
+    second: Comet_112
+  - first:
+      213: 21300226
+    second: Comet_113
+  - first:
+      213: 21300228
+    second: Comet_114
+  - first:
+      213: 21300230
+    second: Comet_115
+  - first:
+      213: 21300232
+    second: Comet_116
+  - first:
+      213: 21300234
+    second: Comet_117
+  - first:
+      213: 21300236
+    second: Comet_118
+  - first:
+      213: 21300238
+    second: Comet_119
+  - first:
+      213: 21300240
+    second: Comet_120
+  - first:
+      213: 21300242
+    second: Comet_121
+  - first:
+      213: 21300244
+    second: Comet_122
+  - first:
+      213: 21300246
+    second: Comet_123
+  - first:
+      213: 21300248
+    second: Comet_124
+  - first:
+      213: 21300250
+    second: Comet_125
+  - first:
+      213: 21300252
+    second: Comet_126
+  - first:
+      213: 21300254
+    second: Comet_127
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Comet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 435
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87e92cb0d4cf418fbe3d6876f5235c3e
+      internalID: 21300000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_1
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 435
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9330f6b6d70a44e283f52ad953fcc13f
+      internalID: 21300002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_2
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 435
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a68a768605a462d84973514c9c45926
+      internalID: 21300004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_3
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 435
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a58946ac56444c1b860d7fb2dd29c98d
+      internalID: 21300006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_4
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 435
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf63b1e8f94d48f799dd188d6e808b2c
+      internalID: 21300008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_5
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 435
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3d2dffe02d34fb093078a21a9abb48c
+      internalID: 21300010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_6
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 435
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 646dc1dc036441c0a86e483e80498f46
+      internalID: 21300012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_7
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 435
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abf2d8f165f746b0b770f955c75d2127
+      internalID: 21300014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 406
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aaf7d216cd254338a688b6e614385d16
+      internalID: 21300016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_9
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 406
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 262712b88b6d4361979fedc09fa55e38
+      internalID: 21300018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_10
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 406
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe6944340969431b8a3942f08316ea9f
+      internalID: 21300020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_11
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 406
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e4c55b7606d4ac7a83c61d31062025a
+      internalID: 21300022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_12
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 406
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e13b792d0c7f4dcb94e77956cdfd0fce
+      internalID: 21300024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_13
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 406
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bab21b74ff7e45d4a52674a2308ad930
+      internalID: 21300026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_14
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 406
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34c2cabfffe64333b14733bacb8cf082
+      internalID: 21300028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_15
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 406
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccd29dc213c749c48ab6cc0e6c4781f3
+      internalID: 21300030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 377
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54cd431f5deb40718b62596cc9a24525
+      internalID: 21300032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_17
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 377
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2217ebdc65cf4d6c9649b80b38e587ea
+      internalID: 21300034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_18
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 377
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b77f3ba862f404ea5196e0e03d80731
+      internalID: 21300036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_19
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 377
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6c2b7ddfc794b24935d6ff82c663928
+      internalID: 21300038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_20
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 377
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb2b063656f24b76af46b80c0c1845cf
+      internalID: 21300040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_21
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 377
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09e92160fbd942eba8c196b1da9282e3
+      internalID: 21300042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_22
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 377
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0442d0fe39604bfdb16c80c970875384
+      internalID: 21300044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_23
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 377
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e7b62b50a17448bac37e3e1eecaad50
+      internalID: 21300046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 348
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 918af6970b15464486e099a90a8c1b0a
+      internalID: 21300048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_25
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 348
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30fea4c1fa3547a9995691d266906640
+      internalID: 21300050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_26
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 348
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2c801fcfdbc428a8eb10d7cf0b436e6
+      internalID: 21300052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_27
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 348
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bd4df9d8484484f8a15cb4b7898093d
+      internalID: 21300054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_28
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 348
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b42b4fa7c5d4adb93f2787ecb43ab27
+      internalID: 21300056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_29
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 348
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8984f83b6d844b5a9d74f309ad8048bd
+      internalID: 21300058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_30
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 348
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e15b7fdfdb9b47cdb61da4b213a605bd
+      internalID: 21300060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_31
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 348
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 967e5b32934d4e8ba02895aaa851ece0
+      internalID: 21300062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 319
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa786c452b7c4a638ecc8585df9031df
+      internalID: 21300064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_33
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 319
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94c536f74412461dac7c361afab1b2a8
+      internalID: 21300066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_34
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 319
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42c90e8ea1e241bd8c35ed8d846d956f
+      internalID: 21300068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_35
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 319
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6bbe8aad41f4dd991a71f132178a4cc
+      internalID: 21300070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_36
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 319
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67a6691d4d1441d5b3aceb9df0dbf191
+      internalID: 21300072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_37
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 319
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 479938ed16a048bfab8fd213bf37b6b2
+      internalID: 21300074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_38
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 319
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3a6ab9afdce43e6a9fdfc40ad9c9caa
+      internalID: 21300076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_39
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 319
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0eafa2057bc1405c8513255500187aed
+      internalID: 21300078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 290
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87f66dfd5abe4844b1c58b11eff214e3
+      internalID: 21300080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_41
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 290
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4309cbef140d40a0a65190e2c88c1e58
+      internalID: 21300082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_42
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 290
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc2f2968356d4c74a88cbcad699f3895
+      internalID: 21300084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_43
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 290
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d829cbde8cef42beae9958614f0dfd98
+      internalID: 21300086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_44
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 290
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20c7e798526d4825821965e37f9eff4d
+      internalID: 21300088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_45
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 290
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82f90130df494e689ab61b9b83e68619
+      internalID: 21300090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_46
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 290
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c89229efc8c47a2b526382ef492fc53
+      internalID: 21300092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_47
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 290
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14a102d3df9f4c98ad4487a84f33d79d
+      internalID: 21300094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 261
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 026f743651d5444eac7a6b24f41182b7
+      internalID: 21300096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_49
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 261
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11537d149d5e4370901cad1beb41e34f
+      internalID: 21300098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_50
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 261
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdc75ae00f6045489ea4e250418c8b4f
+      internalID: 21300100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_51
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 261
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e479a5cb81746d0bfa42f09e6237b80
+      internalID: 21300102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_52
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 261
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c558d9bbfe145618d7e9bf2e584936f
+      internalID: 21300104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_53
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 261
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df37032b79de452ea90e31bdf292fb01
+      internalID: 21300106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_54
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 261
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2496894dde4a46409e98b991d028924d
+      internalID: 21300108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_55
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 261
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cffb0bca967b489ea5c6a955d0b2c2c4
+      internalID: 21300110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 232
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d288651893494765a3a581a2a2b1289b
+      internalID: 21300112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_57
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 232
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d171de044ce4df4988daf08a2f1f23e
+      internalID: 21300114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_58
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 232
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b57b1162d1ba4842a9d78d6f2b7f3046
+      internalID: 21300116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_59
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 232
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fc4aae3262b48259b0a8a317c12fe9b
+      internalID: 21300118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_60
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 232
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b697a06b8f7842438e913e8e0b3edb9c
+      internalID: 21300120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_61
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 232
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bfe313389c74b61bd12b41a22e7d1e9
+      internalID: 21300122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_62
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 232
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54c7d468dfb7441486866e4243cf551c
+      internalID: 21300124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_63
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 232
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ccc2fd28ef44704a0c8646b549838e0
+      internalID: 21300126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_64
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 203
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3abf2161629641b99cb2b4aee65f298a
+      internalID: 21300128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_65
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 203
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ca2f254f8af4e73ab3764962e6b224e
+      internalID: 21300130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_66
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 203
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc42a43f43f4412cba1c66fd1097a213
+      internalID: 21300132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_67
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 203
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07dbc5b5ef4a4f60803c9cd4d675e0e8
+      internalID: 21300134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_68
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 203
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 822fefef7fd84b91bb4e9d58fa8ad070
+      internalID: 21300136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_69
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 203
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90077abe13c14aa9bdb69746d097b64e
+      internalID: 21300138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_70
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 203
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0051ef7771a4bd98f51e93927c9dde1
+      internalID: 21300140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_71
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 203
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f9a3a5dcb9d4f00b7f8de0a17ebd7c4
+      internalID: 21300142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_72
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 174
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08b02043051a4f9e98fc25ecd14427b8
+      internalID: 21300144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_73
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 174
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb8669731a9f457fb4979b8f96be1568
+      internalID: 21300146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_74
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 174
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7b8584a5bac4a9f852b3e7e0389b865
+      internalID: 21300148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_75
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 174
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ef3cc7a79dc41ba89c4902b589e36f8
+      internalID: 21300150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_76
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 174
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0e57272ff64468497b940c7000baa1c
+      internalID: 21300152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_77
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 174
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f826b34152744a21a492cc612f0591f6
+      internalID: 21300154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_78
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 174
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f699742b54e6446dbf1a2254fa002157
+      internalID: 21300156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_79
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 174
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c55883ce893d490e817616d6be67443b
+      internalID: 21300158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_80
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 145
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c8fc851f98f4667b11f0312a581d42e
+      internalID: 21300160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_81
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 145
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c8e01d9e92544139633a5acbd740da4
+      internalID: 21300162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_82
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 145
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cbc736d733b4440a1f489b78243513d
+      internalID: 21300164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_83
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 145
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33b3cf0d9875471cb9697d2a0fbe1faa
+      internalID: 21300166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_84
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 145
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 782278a1d55d4f319a5d0fff5a053469
+      internalID: 21300168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_85
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 145
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43c022e1692c41d9828df73d32403da7
+      internalID: 21300170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_86
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 145
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 632916ad4b9e415c8ee3bc98454822d1
+      internalID: 21300172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_87
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 145
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cca8fbfe13c46ac8b4fe7f4530a17fc
+      internalID: 21300174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_88
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 116
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 660cef156eae41c0a33989a357c3d331
+      internalID: 21300176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_89
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 116
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b377a2fe0d14e0d883dfdd9a40b78e2
+      internalID: 21300178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_90
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 116
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbc3db9f11ab4afcbfcee601bd0d7905
+      internalID: 21300180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_91
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 116
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 186728451aff4f62859df3ea87f2f830
+      internalID: 21300182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_92
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 116
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78b0380824144e2fb9dd38872bf1da66
+      internalID: 21300184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_93
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 116
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a32b701722145219fd80205ff03ee7f
+      internalID: 21300186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_94
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 116
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d958424bf3d84bcdbe5a05395e6dd8b4
+      internalID: 21300188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_95
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 116
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c71030fd6a2476b8c0d757a4fb6f16b
+      internalID: 21300190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_96
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 87
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f51f204f49ec410da919af2155791460
+      internalID: 21300192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_97
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 87
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb1aaf8f9dcd4c8189125cf66772f0ac
+      internalID: 21300194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_98
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 87
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 056fd0d58b694a7e9b1b392037388cfa
+      internalID: 21300196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_99
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 87
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5f3c74c4c984c4c97afaf7f8f45d6ac
+      internalID: 21300198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_100
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 87
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8061f9a04f1c4ee3995ddf4683ead61c
+      internalID: 21300200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_101
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 87
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d843888f0694c93b6965bfe6545a78c
+      internalID: 21300202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_102
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 87
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90780267805945208302bb7eef5857f6
+      internalID: 21300204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_103
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 87
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94103b3079c747e5b62e2b979776e231
+      internalID: 21300206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_104
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 58
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bf8dcd0e2bf41b78e42611e03868818
+      internalID: 21300208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_105
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 58
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a1ab2783cc74ba8aeaacb3260b47997
+      internalID: 21300210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_106
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 58
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 774f1326d74a489eaf240605b97eb2e3
+      internalID: 21300212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_107
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 58
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5186994b09d14c219070f6de982d4ac4
+      internalID: 21300214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_108
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 58
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7013330e9c3e4db586496043d11d57bb
+      internalID: 21300216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_109
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 58
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11d12a2fc194421199e427aae269e135
+      internalID: 21300218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_110
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 58
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 478db952dd5a4a0dad70a80633d54d41
+      internalID: 21300220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_111
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 58
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12cb939d577c496080dcac474e857834
+      internalID: 21300222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_112
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 29
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 959f30989cc54b54a03184088c8ae011
+      internalID: 21300224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_113
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 29
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96ba540416b04d17b0b7c2c4d95ea8aa
+      internalID: 21300226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_114
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 29
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e57688b332754b148b5597e78d074916
+      internalID: 21300228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_115
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 29
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5dca30a898774025bf0ba511c289fbc4
+      internalID: 21300230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_116
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 29
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e830b15243e543f4b40544a504f62e93
+      internalID: 21300232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_117
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 29
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c99346c3c48d4083a224ee6b0f7f230f
+      internalID: 21300234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_118
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 29
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0fe96efd5a84affa1e685a9797d6b85
+      internalID: 21300236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_119
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 29
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2eaa666bfa5949a8bf6582c9c37a3d80
+      internalID: 21300238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_120
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3db62ad748de4740b7d6e7a438785cda
+      internalID: 21300240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_121
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 0
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 719ccbc4bed64112ae4747a968926c82
+      internalID: 21300242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_122
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 0
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4651a5857aa4eda89d5c854ffcfad7b
+      internalID: 21300244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_123
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 0
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55642bfe357c42348fd8ddbb0afc6bc1
+      internalID: 21300246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_124
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 0
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3fc50c115c54036baa7efd192d5804b
+      internalID: 21300248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_125
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 0
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 037972a710d04ad998756374f7c6bfab
+      internalID: 21300250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_126
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 0
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b57bfd9d5434582a799da295dc32f7b
+      internalID: 21300252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet_127
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 0
+        width: 29
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5172414, y: 0.5172414}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6edfd320a764b58b0eebf4394bc33e0
+      internalID: 21300254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d86e698c72c74b9e998ea76454b25657
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Comet_0: 21300000
+      Comet_1: 21300002
+      Comet_2: 21300004
+      Comet_3: 21300006
+      Comet_4: 21300008
+      Comet_5: 21300010
+      Comet_6: 21300012
+      Comet_7: 21300014
+      Comet_8: 21300016
+      Comet_9: 21300018
+      Comet_10: 21300020
+      Comet_11: 21300022
+      Comet_12: 21300024
+      Comet_13: 21300026
+      Comet_14: 21300028
+      Comet_15: 21300030
+      Comet_16: 21300032
+      Comet_17: 21300034
+      Comet_18: 21300036
+      Comet_19: 21300038
+      Comet_20: 21300040
+      Comet_21: 21300042
+      Comet_22: 21300044
+      Comet_23: 21300046
+      Comet_24: 21300048
+      Comet_25: 21300050
+      Comet_26: 21300052
+      Comet_27: 21300054
+      Comet_28: 21300056
+      Comet_29: 21300058
+      Comet_30: 21300060
+      Comet_31: 21300062
+      Comet_32: 21300064
+      Comet_33: 21300066
+      Comet_34: 21300068
+      Comet_35: 21300070
+      Comet_36: 21300072
+      Comet_37: 21300074
+      Comet_38: 21300076
+      Comet_39: 21300078
+      Comet_40: 21300080
+      Comet_41: 21300082
+      Comet_42: 21300084
+      Comet_43: 21300086
+      Comet_44: 21300088
+      Comet_45: 21300090
+      Comet_46: 21300092
+      Comet_47: 21300094
+      Comet_48: 21300096
+      Comet_49: 21300098
+      Comet_50: 21300100
+      Comet_51: 21300102
+      Comet_52: 21300104
+      Comet_53: 21300106
+      Comet_54: 21300108
+      Comet_55: 21300110
+      Comet_56: 21300112
+      Comet_57: 21300114
+      Comet_58: 21300116
+      Comet_59: 21300118
+      Comet_60: 21300120
+      Comet_61: 21300122
+      Comet_62: 21300124
+      Comet_63: 21300126
+      Comet_64: 21300128
+      Comet_65: 21300130
+      Comet_66: 21300132
+      Comet_67: 21300134
+      Comet_68: 21300136
+      Comet_69: 21300138
+      Comet_70: 21300140
+      Comet_71: 21300142
+      Comet_72: 21300144
+      Comet_73: 21300146
+      Comet_74: 21300148
+      Comet_75: 21300150
+      Comet_76: 21300152
+      Comet_77: 21300154
+      Comet_78: 21300156
+      Comet_79: 21300158
+      Comet_80: 21300160
+      Comet_81: 21300162
+      Comet_82: 21300164
+      Comet_83: 21300166
+      Comet_84: 21300168
+      Comet_85: 21300170
+      Comet_86: 21300172
+      Comet_87: 21300174
+      Comet_88: 21300176
+      Comet_89: 21300178
+      Comet_90: 21300180
+      Comet_91: 21300182
+      Comet_92: 21300184
+      Comet_93: 21300186
+      Comet_94: 21300188
+      Comet_95: 21300190
+      Comet_96: 21300192
+      Comet_97: 21300194
+      Comet_98: 21300196
+      Comet_99: 21300198
+      Comet_100: 21300200
+      Comet_101: 21300202
+      Comet_102: 21300204
+      Comet_103: 21300206
+      Comet_104: 21300208
+      Comet_105: 21300210
+      Comet_106: 21300212
+      Comet_107: 21300214
+      Comet_108: 21300216
+      Comet_109: 21300218
+      Comet_110: 21300220
+      Comet_111: 21300222
+      Comet_112: 21300224
+      Comet_113: 21300226
+      Comet_114: 21300228
+      Comet_115: 21300230
+      Comet_116: 21300232
+      Comet_117: 21300234
+      Comet_118: 21300236
+      Comet_119: 21300238
+      Comet_120: 21300240
+      Comet_121: 21300242
+      Comet_122: 21300244
+      Comet_123: 21300246
+      Comet_124: 21300248
+      Comet_125: 21300250
+      Comet_126: 21300252
+      Comet_127: 21300254
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

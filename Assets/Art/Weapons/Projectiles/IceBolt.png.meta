@@ -1,0 +1,2223 @@
+fileFormatVersion: 2
+guid: d5d7e65664f3470fbca3767f3875bc99
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: IceBolt_0
+  - first:
+      213: 21300002
+    second: IceBolt_1
+  - first:
+      213: 21300004
+    second: IceBolt_2
+  - first:
+      213: 21300006
+    second: IceBolt_3
+  - first:
+      213: 21300008
+    second: IceBolt_4
+  - first:
+      213: 21300010
+    second: IceBolt_5
+  - first:
+      213: 21300012
+    second: IceBolt_6
+  - first:
+      213: 21300014
+    second: IceBolt_7
+  - first:
+      213: 21300016
+    second: IceBolt_8
+  - first:
+      213: 21300018
+    second: IceBolt_9
+  - first:
+      213: 21300020
+    second: IceBolt_10
+  - first:
+      213: 21300022
+    second: IceBolt_11
+  - first:
+      213: 21300024
+    second: IceBolt_12
+  - first:
+      213: 21300026
+    second: IceBolt_13
+  - first:
+      213: 21300028
+    second: IceBolt_14
+  - first:
+      213: 21300030
+    second: IceBolt_15
+  - first:
+      213: 21300032
+    second: IceBolt_16
+  - first:
+      213: 21300034
+    second: IceBolt_17
+  - first:
+      213: 21300036
+    second: IceBolt_18
+  - first:
+      213: 21300038
+    second: IceBolt_19
+  - first:
+      213: 21300040
+    second: IceBolt_20
+  - first:
+      213: 21300042
+    second: IceBolt_21
+  - first:
+      213: 21300044
+    second: IceBolt_22
+  - first:
+      213: 21300046
+    second: IceBolt_23
+  - first:
+      213: 21300048
+    second: IceBolt_24
+  - first:
+      213: 21300050
+    second: IceBolt_25
+  - first:
+      213: 21300052
+    second: IceBolt_26
+  - first:
+      213: 21300054
+    second: IceBolt_27
+  - first:
+      213: 21300056
+    second: IceBolt_28
+  - first:
+      213: 21300058
+    second: IceBolt_29
+  - first:
+      213: 21300060
+    second: IceBolt_30
+  - first:
+      213: 21300062
+    second: IceBolt_31
+  - first:
+      213: 21300064
+    second: IceBolt_32
+  - first:
+      213: 21300066
+    second: IceBolt_33
+  - first:
+      213: 21300068
+    second: IceBolt_34
+  - first:
+      213: 21300070
+    second: IceBolt_35
+  - first:
+      213: 21300072
+    second: IceBolt_36
+  - first:
+      213: 21300074
+    second: IceBolt_37
+  - first:
+      213: 21300076
+    second: IceBolt_38
+  - first:
+      213: 21300078
+    second: IceBolt_39
+  - first:
+      213: 21300080
+    second: IceBolt_40
+  - first:
+      213: 21300082
+    second: IceBolt_41
+  - first:
+      213: 21300084
+    second: IceBolt_42
+  - first:
+      213: 21300086
+    second: IceBolt_43
+  - first:
+      213: 21300088
+    second: IceBolt_44
+  - first:
+      213: 21300090
+    second: IceBolt_45
+  - first:
+      213: 21300092
+    second: IceBolt_46
+  - first:
+      213: 21300094
+    second: IceBolt_47
+  - first:
+      213: 21300096
+    second: IceBolt_48
+  - first:
+      213: 21300098
+    second: IceBolt_49
+  - first:
+      213: 21300100
+    second: IceBolt_50
+  - first:
+      213: 21300102
+    second: IceBolt_51
+  - first:
+      213: 21300104
+    second: IceBolt_52
+  - first:
+      213: 21300106
+    second: IceBolt_53
+  - first:
+      213: 21300108
+    second: IceBolt_54
+  - first:
+      213: 21300110
+    second: IceBolt_55
+  - first:
+      213: 21300112
+    second: IceBolt_56
+  - first:
+      213: 21300114
+    second: IceBolt_57
+  - first:
+      213: 21300116
+    second: IceBolt_58
+  - first:
+      213: 21300118
+    second: IceBolt_59
+  - first:
+      213: 21300120
+    second: IceBolt_60
+  - first:
+      213: 21300122
+    second: IceBolt_61
+  - first:
+      213: 21300124
+    second: IceBolt_62
+  - first:
+      213: 21300126
+    second: IceBolt_63
+  - first:
+      213: 21300128
+    second: IceBolt_64
+  - first:
+      213: 21300130
+    second: IceBolt_65
+  - first:
+      213: 21300132
+    second: IceBolt_66
+  - first:
+      213: 21300134
+    second: IceBolt_67
+  - first:
+      213: 21300136
+    second: IceBolt_68
+  - first:
+      213: 21300138
+    second: IceBolt_69
+  - first:
+      213: 21300140
+    second: IceBolt_70
+  - first:
+      213: 21300142
+    second: IceBolt_71
+  - first:
+      213: 21300144
+    second: IceBolt_72
+  - first:
+      213: 21300146
+    second: IceBolt_73
+  - first:
+      213: 21300148
+    second: IceBolt_74
+  - first:
+      213: 21300150
+    second: IceBolt_75
+  - first:
+      213: 21300152
+    second: IceBolt_76
+  - first:
+      213: 21300154
+    second: IceBolt_77
+  - first:
+      213: 21300156
+    second: IceBolt_78
+  - first:
+      213: 21300158
+    second: IceBolt_79
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: IceBolt_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 645
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d831fed5db84a7a88f1f0a80fbfbe23
+      internalID: 21300000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_1
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 645
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68a8b3c7b69a4834b219d424e98a6dfd
+      internalID: 21300002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_2
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 645
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ba6da64ebd342bfa9f5209b1b051c7f
+      internalID: 21300004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_3
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 645
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01951a43c9c04c15b750fa23827842a0
+      internalID: 21300006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_4
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 645
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 822ebd67dc414425bf18b43ad337245b
+      internalID: 21300008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 602
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85cca59a17704020a712ea1f7b1b67a6
+      internalID: 21300010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_6
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 602
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62049558271844ef9960d01a5bdd2600
+      internalID: 21300012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_7
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 602
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e11e75eebbe4173a0efc15e63c83a46
+      internalID: 21300014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_8
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 602
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b21dcb22acc4fa6b5b646d00fe2d2c0
+      internalID: 21300016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_9
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 602
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df89bcae4409429da12dbe339aec94e8
+      internalID: 21300018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 559
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 612588078f8149089d854225e72058e1
+      internalID: 21300020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_11
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 559
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e04d2802051472cab2fb454068fa8f3
+      internalID: 21300022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_12
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 559
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8374b681ff2043089cd9955d99012cf5
+      internalID: 21300024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_13
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 559
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e508b8b421ad45d0bcbee160d004c8bf
+      internalID: 21300026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_14
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 559
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c94363649da45d2883afcae6e5973a3
+      internalID: 21300028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 516
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4abdc225c60e486b9660e4d89731ec5e
+      internalID: 21300030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_16
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 516
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d5bf67654bc44bd845148b88943da03
+      internalID: 21300032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_17
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 516
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a015b58ae56e46e7b2f5362bea80b13e
+      internalID: 21300034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_18
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 516
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8902356f41d4813b914f184fd608e10
+      internalID: 21300036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_19
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 516
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b446558e7dc1416685f88f66340f1023
+      internalID: 21300038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 473
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23d7df04d72d444f85812d7020df2cd2
+      internalID: 21300040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_21
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 473
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e41637fdd58447c78d55a0e354d567e5
+      internalID: 21300042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_22
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 473
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a6f15b6dea7444da45888ef7214bdf7
+      internalID: 21300044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_23
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 473
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4f09dfd59ee41deb73af32ef4a3ef16
+      internalID: 21300046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_24
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 473
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6ac16b24a2b428fbd729fc7137ad47f
+      internalID: 21300048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 430
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e99fcde0a09845789eb8e3fc92736f95
+      internalID: 21300050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_26
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 430
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b450c54709154204babfb7717bee8b5d
+      internalID: 21300052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_27
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 430
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c8f36b6c99b4fcdb2d511bfaeb27113
+      internalID: 21300054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_28
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 430
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed0d10d66fc44b5080f2b95ffe598212
+      internalID: 21300056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_29
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 430
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19f937635c5e4447b4499d7d01f87e23
+      internalID: 21300058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 387
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9787005dc574942b6b1424208f78675
+      internalID: 21300060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_31
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 387
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 060a9caaa9e445dda3c1d1ae9f3a6d7e
+      internalID: 21300062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_32
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 387
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6640a2e224ca4d02b0b9da3ecfa636b7
+      internalID: 21300064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_33
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 387
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 867d7161fdf549909ac6231785a725f4
+      internalID: 21300066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_34
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 387
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bc330d36e4b41e2a7375ccfaebd5ee2
+      internalID: 21300068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 344
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eabf4108292e411388b8cd1664b8d4bc
+      internalID: 21300070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_36
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 344
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 369a62eb8d6a4b6c9bc02fb63557a8ba
+      internalID: 21300072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_37
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 344
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 902f1c09fa214c53b630dce963e2aeb0
+      internalID: 21300074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_38
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 344
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b9ae436459b4322bf592ab16c2c5800
+      internalID: 21300076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_39
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 344
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbbce4e9b95c4512a752201b77cc9ba5
+      internalID: 21300078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 301
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ec48b88fc6e45c5bf6109b49ecf5b5e
+      internalID: 21300080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_41
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 301
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b9e32642c99473ab8691b9fa570c5ea
+      internalID: 21300082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_42
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 301
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3cf493e19b441a8b5b4d6aad3ffa184
+      internalID: 21300084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_43
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 301
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 065e585aafc644dfaa4eea2ac1fa7def
+      internalID: 21300086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_44
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 301
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d48bcd6c8f50427eb2e5b73bd6d7e795
+      internalID: 21300088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_45
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 258
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05706f8f1611470f942487dbdbc8d455
+      internalID: 21300090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_46
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 258
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a648d27a58084fab9a8bff9dc1a05860
+      internalID: 21300092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_47
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 258
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23220ed4cfe1445a8974e8a41a5b1348
+      internalID: 21300094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_48
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 258
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cee3de0c24344f9193560cccd6b401a1
+      internalID: 21300096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_49
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 258
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 629bd37e2af745028c7503bc976e512c
+      internalID: 21300098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_50
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 215
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a00502e32600422d8c13c042cfe6c790
+      internalID: 21300100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_51
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 215
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e41a913826d470e961d34588f3cb647
+      internalID: 21300102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_52
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 215
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a0d5fb51dd34b6f987f82d7aed0ee9a
+      internalID: 21300104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_53
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 215
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1be1647873d7424cb4fe03c098232fb3
+      internalID: 21300106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_54
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 215
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7194595e1eeb4c59bb87228c6d74e6ff
+      internalID: 21300108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_55
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 172
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e97fcafeaca74d958478b88228431e68
+      internalID: 21300110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_56
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 172
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f04819a70f8648bba584985b89980e40
+      internalID: 21300112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_57
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 172
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cae66d26ac2c4578bd7b2241d4feddb3
+      internalID: 21300114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_58
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 172
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efad6224eadb41c1a1153c133d398158
+      internalID: 21300116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_59
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 172
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da6bab5566f14a5cae5738bc72079c46
+      internalID: 21300118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 129
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7210a43b5ae24eee8754c8d5c251a2b7
+      internalID: 21300120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_61
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 129
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 886a06756bc848ed8e5e2b81492f2f37
+      internalID: 21300122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_62
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 129
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c1fc0239e56446992493dc3c84b141d
+      internalID: 21300124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_63
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 129
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0137dc5698094ed0a156e45f81ed8a5f
+      internalID: 21300126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_64
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 129
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 494de846e945403b913ce9eb148cf093
+      internalID: 21300128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_65
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 86
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58f0437cecdd49088bae23db86ffb873
+      internalID: 21300130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_66
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 86
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c55662afc244b12bd31d7436d19e1bc
+      internalID: 21300132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_67
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 86
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc0dfd03fd0b41d796edf84a6a1c67d0
+      internalID: 21300134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_68
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 86
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90a8be0f50a6405b989bc1b98ba81e1c
+      internalID: 21300136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_69
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 86
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee31a4330b6847cdbdd1d9a785a02c48
+      internalID: 21300138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_70
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 43
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b868d459a9b34fc6b439725ddb9b3889
+      internalID: 21300140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_71
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 43
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4005522e241c4765beee557183c5abb1
+      internalID: 21300142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_72
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 43
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e988ad1a5f134bd18c799e642cab6745
+      internalID: 21300144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_73
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 43
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adeaa2b97b2c4635b68af5318e5c5881
+      internalID: 21300146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_74
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 43
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4afcff591a504a8d82025cf72c12ef7a
+      internalID: 21300148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_75
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42aae1d7bfdb49ef8240a217086f4462
+      internalID: 21300150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_76
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 0
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1d267ad6f3f4bc98a4679a24c84d19d
+      internalID: 21300152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_77
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 0
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcbfa428a5ef4a89924c8c85dd77ea35
+      internalID: 21300154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_78
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 0
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df59780c254f4e1db1db6ae396a1e453
+      internalID: 21300156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IceBolt_79
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 0
+        width: 43
+        height: 43
+      alignment: 9
+      pivot: {x: 0.5116279, y: 0.5116279}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 796a81b10ea04c5bb3657c620836df3f
+      internalID: 21300158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9847b279dc7a4e0b8d6fb6454bc831d2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      IceBolt_0: 21300000
+      IceBolt_1: 21300002
+      IceBolt_2: 21300004
+      IceBolt_3: 21300006
+      IceBolt_4: 21300008
+      IceBolt_5: 21300010
+      IceBolt_6: 21300012
+      IceBolt_7: 21300014
+      IceBolt_8: 21300016
+      IceBolt_9: 21300018
+      IceBolt_10: 21300020
+      IceBolt_11: 21300022
+      IceBolt_12: 21300024
+      IceBolt_13: 21300026
+      IceBolt_14: 21300028
+      IceBolt_15: 21300030
+      IceBolt_16: 21300032
+      IceBolt_17: 21300034
+      IceBolt_18: 21300036
+      IceBolt_19: 21300038
+      IceBolt_20: 21300040
+      IceBolt_21: 21300042
+      IceBolt_22: 21300044
+      IceBolt_23: 21300046
+      IceBolt_24: 21300048
+      IceBolt_25: 21300050
+      IceBolt_26: 21300052
+      IceBolt_27: 21300054
+      IceBolt_28: 21300056
+      IceBolt_29: 21300058
+      IceBolt_30: 21300060
+      IceBolt_31: 21300062
+      IceBolt_32: 21300064
+      IceBolt_33: 21300066
+      IceBolt_34: 21300068
+      IceBolt_35: 21300070
+      IceBolt_36: 21300072
+      IceBolt_37: 21300074
+      IceBolt_38: 21300076
+      IceBolt_39: 21300078
+      IceBolt_40: 21300080
+      IceBolt_41: 21300082
+      IceBolt_42: 21300084
+      IceBolt_43: 21300086
+      IceBolt_44: 21300088
+      IceBolt_45: 21300090
+      IceBolt_46: 21300092
+      IceBolt_47: 21300094
+      IceBolt_48: 21300096
+      IceBolt_49: 21300098
+      IceBolt_50: 21300100
+      IceBolt_51: 21300102
+      IceBolt_52: 21300104
+      IceBolt_53: 21300106
+      IceBolt_54: 21300108
+      IceBolt_55: 21300110
+      IceBolt_56: 21300112
+      IceBolt_57: 21300114
+      IceBolt_58: 21300116
+      IceBolt_59: 21300118
+      IceBolt_60: 21300120
+      IceBolt_61: 21300122
+      IceBolt_62: 21300124
+      IceBolt_63: 21300126
+      IceBolt_64: 21300128
+      IceBolt_65: 21300130
+      IceBolt_66: 21300132
+      IceBolt_67: 21300134
+      IceBolt_68: 21300136
+      IceBolt_69: 21300138
+      IceBolt_70: 21300140
+      IceBolt_71: 21300142
+      IceBolt_72: 21300144
+      IceBolt_73: 21300146
+      IceBolt_74: 21300148
+      IceBolt_75: 21300150
+      IceBolt_76: 21300152
+      IceBolt_77: 21300154
+      IceBolt_78: 21300156
+      IceBolt_79: 21300158
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

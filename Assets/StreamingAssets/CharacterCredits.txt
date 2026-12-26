@@ -1,0 +1,39 @@
+HauntLoop: Endless Waves
+Character art credits
+
+Tiny Heroes - Free Sample by Fadi Al Zuabi
+https://zzfadi.itch.io/tiny-heroes-free-sample
+Base bodies and run cycle for the fighter, ranger, wizard and cleric.
+HauntLoop changes the costumes, palette and poses.
+
+Bat, pumpkin, pumpkin warlock and wizard packs by Akari21
+https://akari21.itch.io/
+Bat, pumpkin, Pumpkin Warlock, Hex Witch, Ember Witch, fire and ice.
+HauntLoop changes the palettes, the timing and the hit frames.
+
+Free Weapons Pack by Frakassets
+https://frakassets.itch.io/free-weapons-pack
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+HauntLoop combines the lit and shine layers, redraws the held weapons
+in 16 directions with an outline, and recombines
+parts for the Moon Katana, Briar Bow, Ember Staff and Rune Hammer.
+
+Rogue Pixel Pack by Æscleah
+https://aescleah.itch.io/rogue-pixel-pack-heroes-and-monsters
+Arrow and impact frames.
+
+SHADOW Series - Hallokin by Escape Pixell
+https://escape-pixel.itch.io/shadow-series-hallokin
+Hallokin with a new palette, outline and timing.
+
+Pixel VFX packs by Pimen
+https://pimen.itch.io/
+Hit sparks, fire, ice, holy, dark, thunder and Halloween effects.
+HauntLoop recolors every frame to its own palette, removes the soft
+edges, trims and retimes the clips and bakes projectiles in 16 directions.
+
+496 pixel art icons by Henrique Lazarini (7Soul1)
+https://opengameart.org/content/496-pixel-art-icons-for-medievalfantasy-rpg
+Creative Commons Zero (CC0)
+Upgrade, relic and chest icons with a new outline.
