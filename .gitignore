@@ -104,5 +104,6 @@ InitTestScene*.unity*
 # Visual Studio generated solution format
 *.slnx
 
-# Local notes / personal scratch files
-HR_Interview_Questions_HauntLoop.txt
+# Performance test metadata
+/Assets/Resources/PerformanceTestRun*.json
+/Assets/Resources/PerformanceTestRun*.json.meta
