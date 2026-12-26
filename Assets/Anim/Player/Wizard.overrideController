@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Wizard
+  m_Controller: {fileID: 9100000, guid: de93d8f130bdca04c82cb768f6cfa5ec, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: f5b585bad7ad3fc45b6d98ebab4b9305, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b8e78d295caf48f7973cd49406b51577, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 4cc9439be064c36499a814941a531496, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 455fa2d650764f41bbc19be3df96cf1a, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 07354d6828283789ed81c22a45980512, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: df7abcb0c0104476a52b243827e2c866, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: a546352799dbdd6eefaca0cb41708a4d, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 827ce015e4574a0882664013a9213167, type: 2}

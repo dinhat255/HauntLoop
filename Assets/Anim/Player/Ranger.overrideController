@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Ranger
+  m_Controller: {fileID: 9100000, guid: de93d8f130bdca04c82cb768f6cfa5ec, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: f5b585bad7ad3fc45b6d98ebab4b9305, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 810c1b48bed847ba88f6076621c7dfd6, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 4cc9439be064c36499a814941a531496, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 4052f1c0823d4e27b84d81f88c10880d, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 07354d6828283789ed81c22a45980512, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 35df2a8ebe514e8d9a251192b0e50443, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: a546352799dbdd6eefaca0cb41708a4d, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 57b263c13f8f42078b57f5b72f022c3f, type: 2}
