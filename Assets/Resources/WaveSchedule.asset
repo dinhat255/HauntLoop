@@ -1,0 +1,129 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc3695f1b7883a546bb290e66b176a07, type: 3}
+  m_Name: WaveSchedule
+  m_EditorClassIdentifier: Assembly-CSharp::WaveSchedule
+  defaultEnemy: {fileID: 11400000, guid: 9e481d9fca344f388bd1ded314c3a70e, type: 2}
+  spawnObstacles: 1
+  endless:
+    restartTime: 150
+    maxEnemies: 220
+    healthGrowth: 4
+    enemyCountGrowth: 1.6
+    speedGrowth: 1.2
+    maxSpeedMultiplier: 1.7
+    damageGrowth: 1
+  stages:
+  - startTime: 0
+    enemiesPerWave: 4
+    waveInterval: 3
+    maxEnemies: 21
+    healthMultiplier: 1
+    specialEnemy: {fileID: 0}
+    eliteHealth: 0
+    otherEnemies: []
+  - startTime: 15
+    enemiesPerWave: 6
+    waveInterval: 2.6
+    maxEnemies: 46
+    healthMultiplier: 1
+    specialEnemy: {fileID: 0}
+    eliteHealth: 0
+    otherEnemies: []
+  - startTime: 45
+    enemiesPerWave: 6
+    waveInterval: 2.1
+    maxEnemies: 55
+    healthMultiplier: 1
+    specialEnemy: {fileID: 0}
+    eliteHealth: 0
+    otherEnemies:
+    - enemy: {fileID: 11400000, guid: a96daa59ebdf4d83bfc493a28aeb0f2f, type: 2}
+      every: 10
+  - startTime: 90
+    enemiesPerWave: 6
+    waveInterval: 1.8
+    maxEnemies: 56
+    healthMultiplier: 1
+    specialEnemy: {fileID: 11400000, guid: 8ec54c5d216b4f4ca3f69cc4e5cc9a38, type: 2}
+    eliteHealth: 240
+    otherEnemies:
+    - enemy: {fileID: 11400000, guid: a96daa59ebdf4d83bfc493a28aeb0f2f, type: 2}
+      every: 8
+  - startTime: 150
+    enemiesPerWave: 8
+    waveInterval: 2.4
+    maxEnemies: 74
+    healthMultiplier: 1
+    specialEnemy: {fileID: 11400000, guid: 353ae0ae6dd145fbb70407858ea50e3e, type: 2}
+    eliteHealth: 420
+    otherEnemies:
+    - enemy: {fileID: 11400000, guid: 8ec54c5d216b4f4ca3f69cc4e5cc9a38, type: 2}
+      every: 9
+    - enemy: {fileID: 11400000, guid: a96daa59ebdf4d83bfc493a28aeb0f2f, type: 2}
+      every: 10
+  - startTime: 180
+    enemiesPerWave: 10
+    waveInterval: 1.7
+    maxEnemies: 100
+    healthMultiplier: 1.5
+    specialEnemy: {fileID: 11400000, guid: 37cc216be5c94e08a9156ebccc44fd42, type: 2}
+    eliteHealth: 900
+    otherEnemies:
+    - enemy: {fileID: 11400000, guid: 8ec54c5d216b4f4ca3f69cc4e5cc9a38, type: 2}
+      every: 7
+    - enemy: {fileID: 11400000, guid: a96daa59ebdf4d83bfc493a28aeb0f2f, type: 2}
+      every: 11
+  - startTime: 240
+    enemiesPerWave: 14
+    waveInterval: 1.7
+    maxEnemies: 140
+    healthMultiplier: 2
+    specialEnemy: {fileID: 11400000, guid: 058f1f3ba03e4551b756d03a0450641b, type: 2}
+    eliteHealth: 1300
+    otherEnemies:
+    - enemy: {fileID: 11400000, guid: 8ec54c5d216b4f4ca3f69cc4e5cc9a38, type: 2}
+      every: 6
+    - enemy: {fileID: 11400000, guid: a96daa59ebdf4d83bfc493a28aeb0f2f, type: 2}
+      every: 9
+  - startTime: 300
+    enemiesPerWave: 11
+    waveInterval: 2
+    maxEnemies: 110
+    healthMultiplier: 2.4
+    specialEnemy: {fileID: 11400000, guid: 353ae0ae6dd145fbb70407858ea50e3e, type: 2}
+    eliteHealth: 1600
+    otherEnemies:
+    - enemy: {fileID: 11400000, guid: 8ec54c5d216b4f4ca3f69cc4e5cc9a38, type: 2}
+      every: 6
+    - enemy: {fileID: 11400000, guid: 058f1f3ba03e4551b756d03a0450641b, type: 2}
+      every: 9
+  - startTime: 340
+    enemiesPerWave: 4
+    waveInterval: 3
+    maxEnemies: 42
+    healthMultiplier: 2.4
+    specialEnemy: {fileID: 0}
+    eliteHealth: 0
+    otherEnemies:
+    - enemy: {fileID: 11400000, guid: 8ec54c5d216b4f4ca3f69cc4e5cc9a38, type: 2}
+      every: 6
+    - enemy: {fileID: 11400000, guid: 058f1f3ba03e4551b756d03a0450641b, type: 2}
+      every: 9
+  - startTime: 360
+    enemiesPerWave: 2
+    waveInterval: 5
+    maxEnemies: 5
+    healthMultiplier: 26
+    specialEnemy: {fileID: 11400000, guid: 6b904824d74e451890de8c481f32a534, type: 2}
+    eliteHealth: 0
+    otherEnemies: []

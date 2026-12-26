@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5721af3b1c8d4b8abfc29c0c8e7bfd5e, type: 3}
+  m_Name: Heroes
+  m_EditorClassIdentifier: Assembly-CSharp::HeroDatabase
+  heroes:
+  - {fileID: 11400000, guid: 0405ae5883a34aae98fe496582fa8aff, type: 2}
+  - {fileID: 11400000, guid: fa3b5b54c8ec492b8e551b19a0915e91, type: 2}
+  - {fileID: 11400000, guid: fb0a67228d5947f5ae21ebcfdcbe3fa5, type: 2}
+  - {fileID: 11400000, guid: de7eecccb18d420fb90b3fc46617e880, type: 2}
+  - {fileID: 11400000, guid: 9110d8b570944515b924d6bb0fb6438f, type: 2}
+  - {fileID: 11400000, guid: 837a7fcf012b4879813aa7d5c711bfe1, type: 2}
+  - {fileID: 11400000, guid: 44f058e0b9e84c0ca95fa8afc5d2d864, type: 2}
+  - {fileID: 11400000, guid: 29e8197483484b5691ca318d44ba33dc, type: 2}
+  - {fileID: 11400000, guid: 366fa0c5291a4a84b0b6b28e6b672a6f, type: 2}
+  - {fileID: 11400000, guid: e994a540ce8e40b0b644d2bddeb838bf, type: 2}

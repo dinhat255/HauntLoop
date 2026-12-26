@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8cafc2adf2e4ef6a3f97afc87ac541e, type: 3}
+  m_Name: Wizard
+  m_EditorClassIdentifier: Assembly-CSharp::HeroData
+  heroName: WIZARD
+  comingSoon: 0
+  idleFrames:
+  - {fileID: 21300000, guid: 752fd949b3a549178d43626178f6a8fc, type: 3}
+  - {fileID: 21300002, guid: 752fd949b3a549178d43626178f6a8fc, type: 3}
+  - {fileID: 21300004, guid: 752fd949b3a549178d43626178f6a8fc, type: 3}
+  - {fileID: 21300006, guid: 752fd949b3a549178d43626178f6a8fc, type: 3}
+  animator: {fileID: 22100000, guid: f77477d960804d44a4c64bbc64fd2c00, type: 2}
+  armSprites:
+  - {fileID: 1945222245, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: 764442740, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: -1322506817, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: -593971816, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: 715474910, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: -1051740381, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: -1507895170, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: 1458313863, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: 1090810723, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: 2087548090, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: -1940571668980194317, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: -5407176300506307679, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: -7353907065230343893, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: 2999455996057958034, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: -5034221336093244981, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: 1042223244394299526, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: 2680097153125789823, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: 762297111488596913, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: 6861320481847350275, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: 3107767394964610019, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: 530720979167574253, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: -4835286118584588062, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: -4297505950157595135, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: -1960285561649616337, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: 3742666723513982595, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: 5027233613176542397, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: 5450737696046095944, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: 2892947870787260938, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: 5414378310950514132, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: -7568673485885991019, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: -2011164471789121126, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  - {fileID: -1884673112282909181, guid: 9bb0a96737d18b849bae6e4656f1a828, type: 3}
+  weapons:
+  - {fileID: 11400000, guid: 0a6259bd8c77482591c2df22fe4b78fe, type: 2}
+  - {fileID: 11400000, guid: cdb6acc7646347d4921daec00636b0d1, type: 2}

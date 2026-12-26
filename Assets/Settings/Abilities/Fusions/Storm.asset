@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 149632a60f3e457391d016311afaedc9, type: 3}
+  m_Name: Storm
+  m_EditorClassIdentifier: Assembly-CSharp::StormFusion
+  title: Storm
+  icon: {fileID: 21300000, guid: 481fe50d2d8d41038f09f42bb0ce6501, type: 3}
+  hudIcon: {fileID: 21300000, guid: 98b7fbb2710c410a83f6b727d1f156bd, type: 3}
+  color: {r: 1, g: 0.851, b: 0.3686, a: 1}
+  type: 1
+  weaponRequirement: 0
+  levels:
+  - description: 'Lightning on
+
+      4th attack'
+    statChanges: []
+  first: {fileID: 11400000, guid: 429314b37d644c858d02bcca42472667, type: 2}
+  second: {fileID: 11400000, guid: 6d15d829222b410fbab0d0b1644dd7a8, type: 2}
+  attacksNeeded: 4
+  maxTargets: 4
+  range: 9
+  radius: 1.7
+  damage: 1.8

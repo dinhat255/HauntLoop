@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2b60cd229d74e2db65829783d08cdba, type: 3}
+  m_Name: SunHammer
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  weaponName: SUN HAMMER
+  description: Holy ring
+  icon: {fileID: 21300000, guid: 44f4f74020ab43e2b5a152063d33a49e, type: 3}
+  portrait: {fileID: 21300000, guid: a514a7e34d664039b3f506fc4a97fcfa, type: 3}
+  type: 4
+  damageMultiplier: 1.95
+  cooldown: 0.6
+  range: 1.8
+  moveSpeedMultiplier: 0.72
+  hitsAround: 1
+  projectileSpeed: 0
+  projectileCount: 1
+  spreadAngle: 5
+  explosionRadius: 0
+  muzzleDistance: 0
+  heldClip: {fileID: 11400000, guid: 0b268c5a304d4a3b97432051cd646857, type: 2}
+  projectileClip: {fileID: 0}
+  explosionClip: {fileID: 0}
+  hitClip: {fileID: 11400000, guid: 233a8393b57b473287215f6e31171b4a, type: 2}
+  effectColor: {r: 1, g: 0.81, b: 0.36, a: 1}
+  attackSound: {fileID: 8300000, guid: e361a813280443698d7a8aa31e432df6, type: 3}

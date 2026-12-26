@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57577c8034dc484bbc8631b8df18adbf, type: 3}
+  m_Name: Hallokin
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  prefab: {fileID: 1691774343687700868, guid: 26c58c3ca94e40c3aeaa83fe064776c4, type: 3}
+  health: 50
+  speed: 2.7
+  damage: 1
+  attackCooldown: 2
+  attackRange: 1.2
+  expDrop: 8
+  isFlying: 0
+  specialInterval: 15
+  moveClip: {fileID: 11400000, guid: 6d0319fe60e048b295e0c86de20a720b, type: 2}
+  walkClip: {fileID: 11400000, guid: a9b285af0a9d4e50918eb7428d089b3c, type: 2}
+  hurtClip: {fileID: 11400000, guid: 3ad8e79e95154f10b1238654fe87115f, type: 2}
+  attackClip: {fileID: 11400000, guid: a6444c691d9541b9b26210e476c272de, type: 2}
+  deathClip: {fileID: 11400000, guid: c491e13a2a724a5b87ba58885bc283f0, type: 2}
+  debrisColor: {r: 0.9, g: 0.45, b: 0.15, a: 1}

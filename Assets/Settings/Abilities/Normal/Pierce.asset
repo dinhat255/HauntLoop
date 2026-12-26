@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4888e870e2e645828473f82ca95caf2a, type: 3}
+  m_Name: Pierce
+  m_EditorClassIdentifier: Assembly-CSharp::PierceAbility
+  title: Pierce
+  icon: {fileID: 21300000, guid: fc504138bc61da147aa147602714baea, type: 3}
+  hudIcon: {fileID: 21300000, guid: 64e2101d20364d2ea8003c755e5462d8, type: 3}
+  color: {r: 0.5686, g: 0.8078, b: 1, a: 1}
+  type: 0
+  weaponRequirement: 2
+  levels:
+  - description: Pierce 1 foe
+    statChanges: []
+  - description: +20% range
+    statChanges: []
+  - description: '+50% damage
+
+      to 2nd foe'
+    statChanges: []
+  - description: +1 shot
+    statChanges: []
+  range:
+  - 1
+  - 1.2
+  - 1.2
+  - 1.2
+  pierceDamage:
+  - 1
+  - 1
+  - 1.5
+  - 1.5
+  extraProjectiles: 00000000000000000000000001000000

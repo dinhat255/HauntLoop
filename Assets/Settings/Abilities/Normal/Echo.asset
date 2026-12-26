@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72117a05804d49d294b929deb4bcffa4, type: 3}
+  m_Name: Echo
+  m_EditorClassIdentifier: Assembly-CSharp::EchoAbility
+  title: Echo
+  icon: {fileID: 21300000, guid: f657aa59686aefb4ea553f8dbad62695, type: 3}
+  hudIcon: {fileID: 21300000, guid: 50e986b028b04c0eb77b24a0c32cbde8, type: 3}
+  color: {r: 0.6235, g: 0.8471, b: 1, a: 1}
+  type: 0
+  weaponRequirement: 0
+  levels:
+  - description: 'A ghost
+
+      fights too'
+    statChanges: []
+  - description: Faster ghost
+    statChanges: []
+  - description: '+60% ghost
+
+      damage'
+    statChanges: []
+  - description: 2x ghosts
+    statChanges: []
+  interval:
+  - 1.2
+  - 0.84
+  - 0.84
+  - 0.42
+  damage:
+  - 1
+  - 1
+  - 1.6
+  - 1.6
+  ghostPrefab: {fileID: 1768901341487008312, guid: beef2f045244a2341af54b167e6a4cae, type: 3}
+  aimRange: 9

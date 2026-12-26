@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e06559f6733f47e2b89d965f3b272e51, type: 3}
+  m_Name: Edge
+  m_EditorClassIdentifier: Assembly-CSharp::EdgeAbility
+  title: Edge
+  icon: {fileID: 21300000, guid: 04de2b933ef54014a84dd442baf5631b, type: 3}
+  hudIcon: {fileID: 21300000, guid: 55f2de3f444346d48b26e60256eb5735, type: 3}
+  color: {r: 1, g: 0.7725, b: 0.4, a: 1}
+  type: 0
+  weaponRequirement: 0
+  levels:
+  - description: +25% damage
+    statChanges:
+    - stat: 0
+      amount: 0.25
+  - description: '+25% damage
+
+      +knockback'
+    statChanges:
+    - stat: 0
+      amount: 0.25
+    - stat: 6
+      amount: 0.6
+  - description: 'Finish foes
+
+      at 15% HP'
+    statChanges: []
+  - description: '+25% damage
+
+      +knockback'
+    statChanges:
+    - stat: 0
+      amount: 0.25
+    - stat: 6
+      amount: 0.5
+  executeLevel: 3
+  executeThreshold: 0.15

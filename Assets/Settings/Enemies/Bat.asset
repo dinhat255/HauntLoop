@@ -11,12 +11,19 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57577c8034dc484bbc8631b8df18adbf, type: 3}
   m_Name: Bat
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyDefinition
-  id: bat
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  prefab: {fileID: 1704996350858367910, guid: 83ce05c5381cd8c4e9bcb0a048b4dd96, type: 3}
   health: 40
   speed: 4
-  damage: 10
-  cooldown: 1.35
-  range: 1
-  gems: 4
-  moveClip: fly
+  damage: 1
+  attackCooldown: 1.35
+  attackRange: 1
+  expDrop: 4
+  isFlying: 1
+  specialInterval: 15
+  moveClip: {fileID: 11400000, guid: b75215f6575d46838b30a3ad907d5f8e, type: 2}
+  walkClip: {fileID: 0}
+  hurtClip: {fileID: 11400000, guid: ee36de63d7a34a2cb66f99a76c9b4c86, type: 2}
+  attackClip: {fileID: 11400000, guid: ed9e01709fbc42958568ce4f5befcb4d, type: 2}
+  deathClip: {fileID: 11400000, guid: 8ca732a2f055435cbb38e8bd506e2cff, type: 2}
+  debrisColor: {r: 0.45, g: 0.32, b: 0.66, a: 1}

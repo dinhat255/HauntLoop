@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8cafc2adf2e4ef6a3f97afc87ac541e, type: 3}
+  m_Name: Ranger
+  m_EditorClassIdentifier: Assembly-CSharp::HeroData
+  heroName: RANGER
+  comingSoon: 0
+  idleFrames:
+  - {fileID: 21300000, guid: a35bc914c65744048c486b86d6614487, type: 3}
+  - {fileID: 21300002, guid: a35bc914c65744048c486b86d6614487, type: 3}
+  - {fileID: 21300004, guid: a35bc914c65744048c486b86d6614487, type: 3}
+  - {fileID: 21300006, guid: a35bc914c65744048c486b86d6614487, type: 3}
+  animator: {fileID: 22100000, guid: b9c6b79e54bf4ab29c56ace027a61805, type: 2}
+  armSprites:
+  - {fileID: -1206419334, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: -1045617570, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: -1755956833, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: 1781204535, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: 1614692423, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: 1281925232, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: 2137306521, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: 35366338, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: -237240118, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: -1539734252, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: 7234608060515681020, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: 6338250537267432950, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: 6185163593382446266, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: -7670825182805518367, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: -919529358202058088, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: -553811801386471638, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: 5236128127727951044, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: -8362969674304268573, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: -3953349883769441271, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: -7769001854492970012, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: -2374768130172348619, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: -7289709220475250805, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: 1882423102591368923, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: -7264757136994385394, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: -7566666275404157886, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: -8420729685227259434, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: 3321923291208567030, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: -6125975036004887638, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: 3207933071202179899, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: 8078498473159796129, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: -829946535547056738, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  - {fileID: -5967287023878063797, guid: 767fd5c4978ceb842a1ff579bf3255f7, type: 3}
+  weapons:
+  - {fileID: 11400000, guid: 7c70d30eedd244ef92fde491a38c7979, type: 2}
+  - {fileID: 11400000, guid: 687d052fb49f4e189033c4272b017bee, type: 2}

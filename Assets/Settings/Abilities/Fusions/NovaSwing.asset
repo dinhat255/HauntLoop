@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a606260b0ed44762a71e79b93fbe91f3, type: 3}
+  m_Name: NovaSwing
+  m_EditorClassIdentifier: Assembly-CSharp::NovaFusion
+  title: Nova
+  icon: {fileID: 21300000, guid: e2d452493c3c44d3af00c3a29019ddb4, type: 3}
+  hudIcon: {fileID: 21300000, guid: a5f00529f91145d68cf5986a551371d7, type: 3}
+  color: {r: 1, g: 0.9412, b: 0.6902, a: 1}
+  type: 1
+  weaponRequirement: 1
+  levels:
+  - description: '12 gems fire
+
+      a full ring'
+    statChanges: []
+  first: {fileID: 11400000, guid: 745a86b8ba354eb4b16864e29e5abf1f, type: 2}
+  second: {fileID: 11400000, guid: 02de5011e6a6471286eaac74ccbcdfcf, type: 2}
+  gemsNeeded: 12
+  damage: 0.9

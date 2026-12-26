@@ -12,12 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b15672e6e117411abee2ef87b15b709c, type: 3}
   m_Name: DefaultPlayerStats
   m_EditorClassIdentifier:
-  maxHealth: 500
+  maxHealth: 10
   moveSpeed: 4
   damage: 10
-  pickupRadius: 1
-  attackCooldown: 0
-  healPerLevel: 60
-  damageMultiplierPerLevel: 1.1
-  speedMultiplierPerLevel: 1.05
-  maxHealthPerLevel: 50
+  lightRadius: 7

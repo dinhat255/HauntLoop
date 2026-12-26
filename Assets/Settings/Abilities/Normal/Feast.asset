@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11f7355d815e41d89be472e7ca3d40f8, type: 3}
+  m_Name: Feast
+  m_EditorClassIdentifier: Assembly-CSharp::FeastAbility
+  title: Feast
+  icon: {fileID: 21300000, guid: 3e00fb0177578f2458951b142cae5bba, type: 3}
+  hudIcon: {fileID: 21300000, guid: b8e60155e6dc4b42a270240b311f85ee, type: 3}
+  color: {r: 1, g: 0.5176, b: 0.6039, a: 1}
+  type: 0
+  weaponRequirement: 0
+  levels:
+  - description: '30 gems:
+
+      heal + blast'
+    statChanges: []
+  - description: '24 gems:
+
+      heal + blast'
+    statChanges: []
+  - description: '18 gems:
+
+      heal + blast'
+    statChanges: []
+  - description: '14 gems:
+
+      heal + blast'
+    statChanges: []
+  gemsNeeded: 1e00000018000000120000000e000000
+  healAmount: 1
+  radius: 3
+  damage: 2

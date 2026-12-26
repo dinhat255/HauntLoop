@@ -11,13 +11,19 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57577c8034dc484bbc8631b8df18adbf, type: 3}
   m_Name: Pumpkin
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyDefinition
-  id: puff
-  health: 45
-  speed: 3
-  damage: 20
-  cooldown: 2
-  range: 1.2
-  gems: 8
-  moveClip: hop
-  attackClip: bite
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  prefab: {fileID: 1691774343687700868, guid: 044d0aaa84ad013498370923bc577753, type: 3}
+  health: 42
+  speed: 2.2
+  damage: 1
+  attackCooldown: 2
+  attackRange: 1.2
+  expDrop: 8
+  isFlying: 0
+  specialInterval: 15
+  moveClip: {fileID: 11400000, guid: c3762640965641b5a5a3f86ccadfc518, type: 2}
+  walkClip: {fileID: 0}
+  hurtClip: {fileID: 11400000, guid: 9a44732229d242a686b86b8bfe63db40, type: 2}
+  attackClip: {fileID: 11400000, guid: 70c4039d0a01436ba18f9c64a0f9e764, type: 2}
+  deathClip: {fileID: 11400000, guid: 9518d11532424eeca74fa8752da5c73c, type: 2}
+  debrisColor: {r: 0.93, g: 0.45, b: 0.13, a: 1}

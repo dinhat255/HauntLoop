@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57577c8034dc484bbc8631b8df18adbf, type: 3}
+  m_Name: PumpkinWarlock
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  prefab: {fileID: 4379122295439051924, guid: 395dbfd5636f4347ad5b1dc87eb1a6cd, type: 3}
+  health: 120
+  speed: 1.85
+  damage: 2
+  attackCooldown: 2.7
+  attackRange: 2.8
+  expDrop: 12
+  isFlying: 0
+  specialInterval: 25
+  moveClip: {fileID: 11400000, guid: 3da355c7a1474d8e9f2f1619728cdf12, type: 2}
+  walkClip: {fileID: 11400000, guid: 24672664574341fbaa10fbf5512995af, type: 2}
+  hurtClip: {fileID: 11400000, guid: d949634b1c8840f29f886152545e7f60, type: 2}
+  attackClip: {fileID: 11400000, guid: 08a20a722a114c2d8756a1f1dba23a10, type: 2}
+  deathClip: {fileID: 11400000, guid: 9e0e2ad1495c435793341bbacea5845b, type: 2}
+  debrisColor: {r: 0.9, g: 0.42, b: 0.6, a: 1}

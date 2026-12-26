@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6e83dcb48da4f09b2fafc65f3145123, type: 3}
+  m_Name: Reaper
+  m_EditorClassIdentifier: Assembly-CSharp::ReaperFusion
+  title: Reaper
+  icon: {fileID: 21300000, guid: 92e91ff6d030487d8a8c905526393369, type: 3}
+  hudIcon: {fileID: 21300000, guid: 5e9aa5e3360f49b882f7173d7a55f62e, type: 3}
+  color: {r: 0.7882, g: 0.6902, b: 1, a: 1}
+  type: 1
+  weaponRequirement: 0
+  levels:
+  - description: 'Finish foes
+
+      at 30% HP'
+    statChanges: []
+  first: {fileID: 11400000, guid: 1a460003b73347dcb1ca7ebaa4246b4a, type: 2}
+  second: {fileID: 11400000, guid: 3c3094526f93434c88166725e36abff9, type: 2}
+  executeThreshold: 0.3
+  soulsNeeded: 25
+  healAmount: 1

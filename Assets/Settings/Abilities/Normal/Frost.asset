@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 822329400a06487ea2d9cb4226bb7a5c, type: 3}
+  m_Name: Frost
+  m_EditorClassIdentifier: Assembly-CSharp::FrostAbility
+  title: Frost
+  icon: {fileID: 21300000, guid: aaceeca72342cd546b9e099f7fe37fea, type: 3}
+  hudIcon: {fileID: 21300000, guid: f6bd147d4e464176882a15606c2b261e, type: 3}
+  color: {r: 0.5333, g: 0.9176, b: 1, a: 1}
+  type: 0
+  weaponRequirement: 0
+  levels:
+  - description: 'Hits slow
+
+      foes'
+    statChanges: []
+  - description: '2x longer
+
+      slow'
+    statChanges: []
+  - description: '+30% damage
+
+      to slowed'
+    statChanges: []
+  - description: 'Ice burst
+
+      on kill'
+    statChanges: []
+  slowDuration:
+  - 1
+  - 2
+  - 2
+  - 2
+  damage:
+  - 1
+  - 1
+  - 1.3
+  - 1.3
+  iceBurstLevel: 4
+  iceBurstRadius: 2.2
+  iceBurstDamage: 0.8
+  explosionClip: {fileID: 11400000, guid: e7454efab002409b879e63bd31a5a4a3, type: 2}

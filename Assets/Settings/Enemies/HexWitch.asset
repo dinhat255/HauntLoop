@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57577c8034dc484bbc8631b8df18adbf, type: 3}
+  m_Name: HexWitch
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  prefab: {fileID: 4379122295439051924, guid: 8b8b278d85541cf4b87a49d019b9a9af, type: 3}
+  health: 62
+  speed: 2
+  damage: 1
+  attackCooldown: 2.6
+  attackRange: 5
+  expDrop: 12
+  isFlying: 0
+  specialInterval: 15
+  moveClip: {fileID: 11400000, guid: 349e6b64c3bc47478af0cf0af983ed86, type: 2}
+  walkClip: {fileID: 11400000, guid: b1ed2594616b4e6283f44fd22b26efaa, type: 2}
+  hurtClip: {fileID: 11400000, guid: c4770bf931f9486da7c5033db39d76f6, type: 2}
+  attackClip: {fileID: 11400000, guid: 5bbab413f0b04f5d8d1117358c85ab80, type: 2}
+  deathClip: {fileID: 11400000, guid: 245d482283a3426e8f5a45a60f9b1ec8, type: 2}
+  debrisColor: {r: 0.55, g: 0.36, b: 0.78, a: 1}

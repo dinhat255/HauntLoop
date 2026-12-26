@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f32370031904a65bef99eb01c13d2d8, type: 3}
+  m_Name: Blaze
+  m_EditorClassIdentifier: Assembly-CSharp::BlazeAbility
+  title: Blaze
+  icon: {fileID: 21300000, guid: e0086726b63b061449a001972c1284d4, type: 3}
+  hudIcon: {fileID: 21300000, guid: 7e64bfd72b634e8393e2b3733eb5f7d1, type: 3}
+  color: {r: 1, g: 0.6078, b: 0.3412, a: 1}
+  type: 0
+  weaponRequirement: 0
+  levels:
+  - description: 'Foes explode
+
+      on death'
+    statChanges: []
+  - description: '+31% blast
+
+      radius'
+    statChanges: []
+  - description: '2x blast
+
+      damage'
+    statChanges: []
+  - description: '+30% blast
+
+      radius'
+    statChanges: []
+  radius:
+  - 1.75
+  - 2.3
+  - 2.3
+  - 3
+  damage:
+  - 0.65
+  - 0.65
+  - 1.3
+  - 1.3
+  explosionClip: {fileID: 11400000, guid: 11e9b60087b446b6bacafaf1ae185c29, type: 2}

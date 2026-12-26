@@ -11,13 +11,20 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57577c8034dc484bbc8631b8df18adbf, type: 3}
   m_Name: CountTickTock
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyDefinition
-  id: count
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  prefab: {fileID: 4379122295439051924, guid: b4fc690b8acb45ad8aed301296c1123d, type: 3}
   health: 295
   speed: 1.75
-  damage: 32
-  cooldown: 2.05
-  range: 3.35
-  gems: 22
-  moveClip: count
-  attackClip: chime
+  damage: 2
+  attackCooldown: 2.05
+  attackRange: 3.35
+  expDrop: 22
+  isFlying: 0
+  specialInterval: 15
+  moveClip: {fileID: 11400000, guid: 227f87dadb204c019b0aee197bab2797, type: 2}
+  walkClip: {fileID: 11400000, guid: e114df8c42284585b84443bd4400e35b, type: 2}
+  hurtClip: {fileID: 11400000, guid: d2e0bfeeefde4a4bac9f37eb8766cbc0, type: 2}
+  attackClip: {fileID: 11400000, guid: a7c1e098961249468d850a336837e914, type: 2}
+  deathClip: {fileID: 11400000, guid: da3aa3d583ee4fd9b5a29094b5034c96, type: 2}
+  debrisColor: {r: 1, g: 0.78, b: 0.36, a: 1}
+  debrisCount: 18
