@@ -1,0 +1,2223 @@
+fileFormatVersion: 2
+guid: 7179d41b3eaf47f6910c33efad1cddac
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: SkullBolt_0
+  - first:
+      213: 21300002
+    second: SkullBolt_1
+  - first:
+      213: 21300004
+    second: SkullBolt_2
+  - first:
+      213: 21300006
+    second: SkullBolt_3
+  - first:
+      213: 21300008
+    second: SkullBolt_4
+  - first:
+      213: 21300010
+    second: SkullBolt_5
+  - first:
+      213: 21300012
+    second: SkullBolt_6
+  - first:
+      213: 21300014
+    second: SkullBolt_7
+  - first:
+      213: 21300016
+    second: SkullBolt_8
+  - first:
+      213: 21300018
+    second: SkullBolt_9
+  - first:
+      213: 21300020
+    second: SkullBolt_10
+  - first:
+      213: 21300022
+    second: SkullBolt_11
+  - first:
+      213: 21300024
+    second: SkullBolt_12
+  - first:
+      213: 21300026
+    second: SkullBolt_13
+  - first:
+      213: 21300028
+    second: SkullBolt_14
+  - first:
+      213: 21300030
+    second: SkullBolt_15
+  - first:
+      213: 21300032
+    second: SkullBolt_16
+  - first:
+      213: 21300034
+    second: SkullBolt_17
+  - first:
+      213: 21300036
+    second: SkullBolt_18
+  - first:
+      213: 21300038
+    second: SkullBolt_19
+  - first:
+      213: 21300040
+    second: SkullBolt_20
+  - first:
+      213: 21300042
+    second: SkullBolt_21
+  - first:
+      213: 21300044
+    second: SkullBolt_22
+  - first:
+      213: 21300046
+    second: SkullBolt_23
+  - first:
+      213: 21300048
+    second: SkullBolt_24
+  - first:
+      213: 21300050
+    second: SkullBolt_25
+  - first:
+      213: 21300052
+    second: SkullBolt_26
+  - first:
+      213: 21300054
+    second: SkullBolt_27
+  - first:
+      213: 21300056
+    second: SkullBolt_28
+  - first:
+      213: 21300058
+    second: SkullBolt_29
+  - first:
+      213: 21300060
+    second: SkullBolt_30
+  - first:
+      213: 21300062
+    second: SkullBolt_31
+  - first:
+      213: 21300064
+    second: SkullBolt_32
+  - first:
+      213: 21300066
+    second: SkullBolt_33
+  - first:
+      213: 21300068
+    second: SkullBolt_34
+  - first:
+      213: 21300070
+    second: SkullBolt_35
+  - first:
+      213: 21300072
+    second: SkullBolt_36
+  - first:
+      213: 21300074
+    second: SkullBolt_37
+  - first:
+      213: 21300076
+    second: SkullBolt_38
+  - first:
+      213: 21300078
+    second: SkullBolt_39
+  - first:
+      213: 21300080
+    second: SkullBolt_40
+  - first:
+      213: 21300082
+    second: SkullBolt_41
+  - first:
+      213: 21300084
+    second: SkullBolt_42
+  - first:
+      213: 21300086
+    second: SkullBolt_43
+  - first:
+      213: 21300088
+    second: SkullBolt_44
+  - first:
+      213: 21300090
+    second: SkullBolt_45
+  - first:
+      213: 21300092
+    second: SkullBolt_46
+  - first:
+      213: 21300094
+    second: SkullBolt_47
+  - first:
+      213: 21300096
+    second: SkullBolt_48
+  - first:
+      213: 21300098
+    second: SkullBolt_49
+  - first:
+      213: 21300100
+    second: SkullBolt_50
+  - first:
+      213: 21300102
+    second: SkullBolt_51
+  - first:
+      213: 21300104
+    second: SkullBolt_52
+  - first:
+      213: 21300106
+    second: SkullBolt_53
+  - first:
+      213: 21300108
+    second: SkullBolt_54
+  - first:
+      213: 21300110
+    second: SkullBolt_55
+  - first:
+      213: 21300112
+    second: SkullBolt_56
+  - first:
+      213: 21300114
+    second: SkullBolt_57
+  - first:
+      213: 21300116
+    second: SkullBolt_58
+  - first:
+      213: 21300118
+    second: SkullBolt_59
+  - first:
+      213: 21300120
+    second: SkullBolt_60
+  - first:
+      213: 21300122
+    second: SkullBolt_61
+  - first:
+      213: 21300124
+    second: SkullBolt_62
+  - first:
+      213: 21300126
+    second: SkullBolt_63
+  - first:
+      213: 21300128
+    second: SkullBolt_64
+  - first:
+      213: 21300130
+    second: SkullBolt_65
+  - first:
+      213: 21300132
+    second: SkullBolt_66
+  - first:
+      213: 21300134
+    second: SkullBolt_67
+  - first:
+      213: 21300136
+    second: SkullBolt_68
+  - first:
+      213: 21300138
+    second: SkullBolt_69
+  - first:
+      213: 21300140
+    second: SkullBolt_70
+  - first:
+      213: 21300142
+    second: SkullBolt_71
+  - first:
+      213: 21300144
+    second: SkullBolt_72
+  - first:
+      213: 21300146
+    second: SkullBolt_73
+  - first:
+      213: 21300148
+    second: SkullBolt_74
+  - first:
+      213: 21300150
+    second: SkullBolt_75
+  - first:
+      213: 21300152
+    second: SkullBolt_76
+  - first:
+      213: 21300154
+    second: SkullBolt_77
+  - first:
+      213: 21300156
+    second: SkullBolt_78
+  - first:
+      213: 21300158
+    second: SkullBolt_79
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SkullBolt_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 675
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64a9049ecc3646aa94873b91d538fec9
+      internalID: 21300000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_1
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 675
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7e58e03413944ec8f907fb8ad079bfc
+      internalID: 21300002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_2
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 675
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec0efe8157294e16b876b4a63b799c22
+      internalID: 21300004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_3
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 675
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09441d0a255f453ab35c727b1912a2f1
+      internalID: 21300006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_4
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 675
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7a73df2d4f94405abe2994c6d2b006a
+      internalID: 21300008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 630
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c390687724cc40b69c59dabc9351e5fa
+      internalID: 21300010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_6
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 630
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41bfeee134d14854824f1c04e15bfecb
+      internalID: 21300012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_7
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 630
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49d161bb8ab24d439802c18a6603ca1b
+      internalID: 21300014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_8
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 630
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88fd2ff432ce4311a2c896c3a1ff9b46
+      internalID: 21300016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_9
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 630
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ca3f8c465e44fa2a117f4c17d127065
+      internalID: 21300018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 585
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd16b189556f4efbb0e5f9755d161b54
+      internalID: 21300020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_11
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 585
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49718755cce340a7aa0546aea8eb6bf0
+      internalID: 21300022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_12
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 585
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b913449c0c242e79d62f22ca44b2496
+      internalID: 21300024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_13
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 585
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c540d2d12804aa790d980f474ebf532
+      internalID: 21300026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_14
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 585
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b1391c2c25f4366a00c4fc3841e2c6e
+      internalID: 21300028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 540
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01653aab7c1e4bbeab0d992ebd77a753
+      internalID: 21300030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_16
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 540
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aac555f7db784d1e97170e0864f0308a
+      internalID: 21300032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_17
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 540
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71eaf37c82f24eca96cb532ba817f8b8
+      internalID: 21300034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_18
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 540
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97d43a94e5914a8b8e1b2cdf7de1289e
+      internalID: 21300036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_19
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 540
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b44638b6253432a9d16b019f7535a84
+      internalID: 21300038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 495
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79ed6b1462f7427b96280739b496a679
+      internalID: 21300040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_21
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 495
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d718af027fc3488d97b54076682798b4
+      internalID: 21300042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_22
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 495
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3436576e3ee14b9eab63da59f4d33453
+      internalID: 21300044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_23
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 495
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c76e05fdd044243a011e44ee4db3c94
+      internalID: 21300046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_24
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 495
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e6610a0f7d042ed8894906acd8bc307
+      internalID: 21300048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 450
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a069c87607a45448f2f7642f682b3bb
+      internalID: 21300050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_26
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 450
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b826ff00da644bc4a8fa36a0e22c5a6d
+      internalID: 21300052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_27
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 450
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9834eb32aa8e4c32b4aabe053e5d9707
+      internalID: 21300054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_28
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 450
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75719fc64c9047ad94b2a76ae96466d5
+      internalID: 21300056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_29
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 450
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a40de3c08554676ba872a4b907847e0
+      internalID: 21300058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 405
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a14ab0beee374eeda7b013d019992694
+      internalID: 21300060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_31
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 405
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2ffbb36506e43a8838fb099359ed500
+      internalID: 21300062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_32
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 405
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b2b2991e07a4c329cc090d8dae146b7
+      internalID: 21300064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_33
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 405
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19c33fbcff5b47deac02f870dc1db721
+      internalID: 21300066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_34
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 405
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c11eb5e990824b9fa0f20be70ca562f2
+      internalID: 21300068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 360
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6423c4a15794dc6a310135e4463e43a
+      internalID: 21300070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_36
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 360
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40f4ab02ce3b46908bf12b571aca286d
+      internalID: 21300072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_37
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 360
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbb426dd93dc49ce914f737fd199a7d2
+      internalID: 21300074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_38
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 360
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 899896c69de94b5f8e123f5f1fd5523a
+      internalID: 21300076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_39
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 360
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a2161bf01974027a1fb06d7031ce1f3
+      internalID: 21300078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 315
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29aa3990d7d24eae876b9b0e7b2b9429
+      internalID: 21300080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_41
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 315
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e6e4f913a124a99ae1ccbef02541f8e
+      internalID: 21300082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_42
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 315
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58e6f76f5d9f4732b808a704e7efceee
+      internalID: 21300084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_43
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 315
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99165f6ae8654832b8496e11dbd28261
+      internalID: 21300086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_44
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 315
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77967f0aa68945f089c138d14110b9e5
+      internalID: 21300088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_45
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 270
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7924e8963b50411c9c7c2d2bc1a13de2
+      internalID: 21300090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_46
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 270
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 523371a8ef5349fba4395933f38b8e6a
+      internalID: 21300092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_47
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 270
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 747ba12dd5884bb0b5bdb0e029e0d330
+      internalID: 21300094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_48
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 270
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e61b7a393aa84272b1da8c49fb93b65e
+      internalID: 21300096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_49
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 270
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b123e73c8df4226805e2b4b61638230
+      internalID: 21300098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_50
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 225
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61a0c02d7eb142f98ff04353abcc85a9
+      internalID: 21300100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_51
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 225
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4381e644b9f4c4694439a144c01ed12
+      internalID: 21300102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_52
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 225
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c9b221217d445bab6658d0215bf4ac9
+      internalID: 21300104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_53
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 225
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 229e9cbc2ee04d94adf96d4d0bfc35a7
+      internalID: 21300106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_54
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 225
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 940dbb68728e4d23bfc5a48e4d99c2ec
+      internalID: 21300108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_55
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 180
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77f09df6813d4b6cb3f8107733cf6bef
+      internalID: 21300110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_56
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 180
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d04ec36a28a4ff498dd30dc7e789f7a
+      internalID: 21300112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_57
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 180
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdde3e702c7242a2ad73831dc9579c10
+      internalID: 21300114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_58
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 180
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cedbb5e9b3e248caa80adcaf9688a483
+      internalID: 21300116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_59
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 180
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4252881ac021498cae53cd34aca1b0c6
+      internalID: 21300118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 135
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80c6e531b4b64c3aaa6ac583583b672b
+      internalID: 21300120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_61
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 135
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b4281bdc73548a5b4873e5563bd1c68
+      internalID: 21300122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_62
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 135
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94428382dd1443be9e720d157c682dab
+      internalID: 21300124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_63
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 135
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6792278caa6d43b9b81062f268cf69c7
+      internalID: 21300126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_64
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 135
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 126f9fc52fb849df9180dbc66322d72d
+      internalID: 21300128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_65
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 90
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b74e81dd043e40379407adeb40ca7b66
+      internalID: 21300130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_66
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 90
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f78af144e78460b9178f7375989ece9
+      internalID: 21300132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_67
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 90
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f867dd0813d469e98dd5aa6885da265
+      internalID: 21300134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_68
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 90
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7138beddbc341f08bc76b9759bb362c
+      internalID: 21300136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_69
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 90
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c1af4e12f174d97ae815de4f54b4476
+      internalID: 21300138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_70
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 45
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e505db18f4634970b4848904266a041a
+      internalID: 21300140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_71
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 45
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05d9bdc2a8ec45939f5898b2142e528b
+      internalID: 21300142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_72
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 45
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 411b5f278ccc46879434b4d832d495c9
+      internalID: 21300144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_73
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 45
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffd42d2de1ce4c2e84d0bac03d4b093a
+      internalID: 21300146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_74
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 45
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5154c8961f74924a2e2de869e91df1d
+      internalID: 21300148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_75
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ab3e43fdcbe460a9be057c930b44e36
+      internalID: 21300150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_76
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 0
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ec49b963d1b4256891ddf63645b9f07
+      internalID: 21300152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_77
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 0
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08984f630747469eb02b0abcc50c7a91
+      internalID: 21300154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_78
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 0
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 449340b6184d4d2eb53f1e950ca25110
+      internalID: 21300156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkullBolt_79
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 0
+        width: 45
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5111111, y: 0.5111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4843b80e5c04ba6be1e0617723bd99d
+      internalID: 21300158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1d6409e9b8ad4dd9aa2672b9da4003e1
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SkullBolt_0: 21300000
+      SkullBolt_1: 21300002
+      SkullBolt_2: 21300004
+      SkullBolt_3: 21300006
+      SkullBolt_4: 21300008
+      SkullBolt_5: 21300010
+      SkullBolt_6: 21300012
+      SkullBolt_7: 21300014
+      SkullBolt_8: 21300016
+      SkullBolt_9: 21300018
+      SkullBolt_10: 21300020
+      SkullBolt_11: 21300022
+      SkullBolt_12: 21300024
+      SkullBolt_13: 21300026
+      SkullBolt_14: 21300028
+      SkullBolt_15: 21300030
+      SkullBolt_16: 21300032
+      SkullBolt_17: 21300034
+      SkullBolt_18: 21300036
+      SkullBolt_19: 21300038
+      SkullBolt_20: 21300040
+      SkullBolt_21: 21300042
+      SkullBolt_22: 21300044
+      SkullBolt_23: 21300046
+      SkullBolt_24: 21300048
+      SkullBolt_25: 21300050
+      SkullBolt_26: 21300052
+      SkullBolt_27: 21300054
+      SkullBolt_28: 21300056
+      SkullBolt_29: 21300058
+      SkullBolt_30: 21300060
+      SkullBolt_31: 21300062
+      SkullBolt_32: 21300064
+      SkullBolt_33: 21300066
+      SkullBolt_34: 21300068
+      SkullBolt_35: 21300070
+      SkullBolt_36: 21300072
+      SkullBolt_37: 21300074
+      SkullBolt_38: 21300076
+      SkullBolt_39: 21300078
+      SkullBolt_40: 21300080
+      SkullBolt_41: 21300082
+      SkullBolt_42: 21300084
+      SkullBolt_43: 21300086
+      SkullBolt_44: 21300088
+      SkullBolt_45: 21300090
+      SkullBolt_46: 21300092
+      SkullBolt_47: 21300094
+      SkullBolt_48: 21300096
+      SkullBolt_49: 21300098
+      SkullBolt_50: 21300100
+      SkullBolt_51: 21300102
+      SkullBolt_52: 21300104
+      SkullBolt_53: 21300106
+      SkullBolt_54: 21300108
+      SkullBolt_55: 21300110
+      SkullBolt_56: 21300112
+      SkullBolt_57: 21300114
+      SkullBolt_58: 21300116
+      SkullBolt_59: 21300118
+      SkullBolt_60: 21300120
+      SkullBolt_61: 21300122
+      SkullBolt_62: 21300124
+      SkullBolt_63: 21300126
+      SkullBolt_64: 21300128
+      SkullBolt_65: 21300130
+      SkullBolt_66: 21300132
+      SkullBolt_67: 21300134
+      SkullBolt_68: 21300136
+      SkullBolt_69: 21300138
+      SkullBolt_70: 21300140
+      SkullBolt_71: 21300142
+      SkullBolt_72: 21300144
+      SkullBolt_73: 21300146
+      SkullBolt_74: 21300148
+      SkullBolt_75: 21300150
+      SkullBolt_76: 21300152
+      SkullBolt_77: 21300154
+      SkullBolt_78: 21300156
+      SkullBolt_79: 21300158
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
