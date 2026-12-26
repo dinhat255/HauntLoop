@@ -1,6 +1,5 @@
 // World sprites after dark. Light comes from the light map that LightMap renders on the pixel grid.
-// Two alpha codes mark light sources inside a sprite. Glow pixels stay bright everywhere.
-// Ember pixels are dark holes that light up away from the lantern, like the face of a jack-o'-lantern.
+// The lighting itself is in NightLight.hlsl.
 Shader "HauntLoop/Lit Sprite"
 {
     Properties
@@ -25,7 +24,7 @@ Shader "HauntLoop/Lit Sprite"
         {
             HLSLPROGRAM
             #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Core2D.hlsl"
-            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl"
+            #include "NightLight.hlsl"
             #pragma vertex Vertex
             #pragma fragment Fragment
             #pragma multi_compile_instancing
@@ -40,16 +39,12 @@ Shader "HauntLoop/Lit Sprite"
             {
                 float4 positionCS : SV_POSITION;
                 float2 uv : TEXCOORD0;
-                float2 mapUV : TEXCOORD1;
+                float2 world : TEXCOORD1;
                 half4 color : COLOR;
             };
 
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
-            // Written by LightMap.cs. The rect is zero while no light map is running, for example in the menu.
-            TEXTURE2D(_LightMapTex);
-            SAMPLER(sampler_point_clamp);
-            float4 _LightMapRect;
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _Color, _NightColor;
@@ -65,7 +60,7 @@ Shader "HauntLoop/Lit Sprite"
                 Varyings output;
                 output.positionCS = TransformWorldToHClip(world);
                 output.uv = input.uv;
-                output.mapUV = (world.xy - _LightMapRect.xy) * _LightMapRect.zw;
+                output.world = world.xy;
                 output.color = input.color * _Color * unity_SpriteColor;
                 return output;
             }
@@ -80,8 +75,8 @@ Shader "HauntLoop/Lit Sprite"
             half4 Fragment(Varyings input) : SV_Target
             {
                 half4 texel = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
-                bool glows = texel.a > .97 && texel.a < .99, ember = texel.a > .95 && texel.a <= .97;
-                half alpha = glows || ember ? 1 : texel.a;
+                bool ember = IsEmber(texel.a);
+                half alpha = IsGlow(texel.a) || ember ? 1 : texel.a;
                 half3 rgb = LinearToSRGB(texel.rgb);
                 half value = dot(rgb, half3(.3, .59, .11));
                 if (_Flash > 0)
@@ -90,10 +85,7 @@ Shader "HauntLoop/Lit Sprite"
                     return half4(SRGBToLinear(rgb), alpha * step(.6, alpha) * input.color.a);
                 }
                 if (_Frozen > 0) rgb = Freeze(rgb, value);
-                half4 light = _LightMapRect.z > 0 ? SAMPLE_TEXTURE2D(_LightMapTex, sampler_point_clamp, input.mapUV) : half4(1, 1, 1, 1);
-                half3 dark = lerp(rgb, value * _NightColor.rgb * 1.7, _NightColorAmount) * _NightBrightness;
-                half3 lit = min(1, rgb * light.rgb * _LightBrightness);
-                rgb = glows ? rgb : ember ? lerp(rgb, half3(.07, .03, .08), light.a) : lerp(dark, lit, light.a);
+                rgb = ApplyNight(rgb, texel.a, input.world, _NightColor.rgb, _NightBrightness, _NightColorAmount, _LightBrightness);
                 return half4(SRGBToLinear(rgb) * input.color.rgb, alpha * input.color.a);
             }
             ENDHLSL
