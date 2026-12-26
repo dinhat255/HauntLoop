@@ -1,0 +1,871 @@
+fileFormatVersion: 2
+guid: 6de08bd051034a12b6fefd52799fede7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: PumpkinWarlockFall_0
+  - first:
+      213: 21300002
+    second: PumpkinWarlockFall_1
+  - first:
+      213: 21300004
+    second: PumpkinWarlockFall_2
+  - first:
+      213: 21300006
+    second: PumpkinWarlockFall_3
+  - first:
+      213: 21300008
+    second: PumpkinWarlockFall_4
+  - first:
+      213: 21300010
+    second: PumpkinWarlockFall_5
+  - first:
+      213: 21300012
+    second: PumpkinWarlockFall_6
+  - first:
+      213: 21300014
+    second: PumpkinWarlockFall_7
+  - first:
+      213: 21300016
+    second: PumpkinWarlockFall_8
+  - first:
+      213: 21300018
+    second: PumpkinWarlockFall_9
+  - first:
+      213: 21300020
+    second: PumpkinWarlockFall_10
+  - first:
+      213: 21300022
+    second: PumpkinWarlockFall_11
+  - first:
+      213: 21300024
+    second: PumpkinWarlockFall_12
+  - first:
+      213: 21300026
+    second: PumpkinWarlockFall_13
+  - first:
+      213: 21300028
+    second: PumpkinWarlockFall_14
+  - first:
+      213: 21300030
+    second: PumpkinWarlockFall_15
+  - first:
+      213: 21300032
+    second: PumpkinWarlockFall_16
+  - first:
+      213: 21300034
+    second: PumpkinWarlockFall_17
+  - first:
+      213: 21300036
+    second: PumpkinWarlockFall_18
+  - first:
+      213: 21300038
+    second: PumpkinWarlockFall_19
+  - first:
+      213: 21300040
+    second: PumpkinWarlockFall_20
+  - first:
+      213: 21300042
+    second: PumpkinWarlockFall_21
+  - first:
+      213: 21300044
+    second: PumpkinWarlockFall_22
+  - first:
+      213: 21300046
+    second: PumpkinWarlockFall_23
+  - first:
+      213: 21300048
+    second: PumpkinWarlockFall_24
+  - first:
+      213: 21300050
+    second: PumpkinWarlockFall_25
+  - first:
+      213: 21300052
+    second: PumpkinWarlockFall_26
+  - first:
+      213: 21300054
+    second: PumpkinWarlockFall_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 216
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15735a733b324060b9e868b7d053f4ff
+      internalID: 21300000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_1
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 216
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b896b048967e47d89c4ea0700ffba751
+      internalID: 21300002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_2
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 216
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6053d93083904a4197c1dccdbca0fac0
+      internalID: 21300004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_3
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 216
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 176bbe5a7d3d4c908c53de8f3a84cbe2
+      internalID: 21300006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_4
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 216
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20d798ba88c2482abb155a3276808c28
+      internalID: 21300008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_5
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 216
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f09ef9587ebb460d92b10cec70b62fc8
+      internalID: 21300010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_6
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 216
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 973234377f184a0d9203d3397d5f7d7e
+      internalID: 21300012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c27e37b5be1d4eba89c7cc6fd0559aa3
+      internalID: 21300014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_8
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 144
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2415ed7f39ae4192be94619429395c5a
+      internalID: 21300016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_9
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 144
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5222e5f08599459caa9bcded9531db6d
+      internalID: 21300018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_10
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 144
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c4060e4619346498ca472c8cc649962
+      internalID: 21300020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_11
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 144
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8e09b0c95e444de8f838549b141cd6a
+      internalID: 21300022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_12
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 144
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fb66bf37ec14b28a008961f4dc20aa8
+      internalID: 21300024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_13
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 144
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fded1db8c324e17b695b1651ce21568
+      internalID: 21300026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 72
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2100664b5c61446ca876a653f467f6df
+      internalID: 21300028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_15
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 72
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3176598c15484058979d318f8330e22a
+      internalID: 21300030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_16
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 72
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07136cdf4b2c4d6db4718439e642db65
+      internalID: 21300032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_17
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 72
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c10581c5cee426e81eef50733d8688f
+      internalID: 21300034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_18
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 72
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d913915c7d54b7e9226687cb531e8b9
+      internalID: 21300036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_19
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 72
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3dcedcaa4b554ce6b1f5f037aaa1a9ea
+      internalID: 21300038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_20
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 72
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2438a8460f1a49c7b36b179d965bca7a
+      internalID: 21300040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7811ea11463e4c4a99138ab9ea5b4178
+      internalID: 21300042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_22
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 0
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cd209691cd346e3b9a3661c532915c4
+      internalID: 21300044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_23
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 0
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d3994778a6f46d2833adde925ed11ec
+      internalID: 21300046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_24
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 0
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5abc10bdb1c34df2942ace75f5bf603d
+      internalID: 21300048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_25
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 0
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f39c82c8da149269e0c53c40fc074d8
+      internalID: 21300050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_26
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 0
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af8e0008ca0141d39516b6e64681b455
+      internalID: 21300052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PumpkinWarlockFall_27
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 0
+        width: 104
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.22222222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6f81e31465645c58c0cf997da2072d3
+      internalID: 21300054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: cdf42715fe6f4348824fff4bc73a2b17
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PumpkinWarlockFall_0: 21300000
+      PumpkinWarlockFall_1: 21300002
+      PumpkinWarlockFall_2: 21300004
+      PumpkinWarlockFall_3: 21300006
+      PumpkinWarlockFall_4: 21300008
+      PumpkinWarlockFall_5: 21300010
+      PumpkinWarlockFall_6: 21300012
+      PumpkinWarlockFall_7: 21300014
+      PumpkinWarlockFall_8: 21300016
+      PumpkinWarlockFall_9: 21300018
+      PumpkinWarlockFall_10: 21300020
+      PumpkinWarlockFall_11: 21300022
+      PumpkinWarlockFall_12: 21300024
+      PumpkinWarlockFall_13: 21300026
+      PumpkinWarlockFall_14: 21300028
+      PumpkinWarlockFall_15: 21300030
+      PumpkinWarlockFall_16: 21300032
+      PumpkinWarlockFall_17: 21300034
+      PumpkinWarlockFall_18: 21300036
+      PumpkinWarlockFall_19: 21300038
+      PumpkinWarlockFall_20: 21300040
+      PumpkinWarlockFall_21: 21300042
+      PumpkinWarlockFall_22: 21300044
+      PumpkinWarlockFall_23: 21300046
+      PumpkinWarlockFall_24: 21300048
+      PumpkinWarlockFall_25: 21300050
+      PumpkinWarlockFall_26: 21300052
+      PumpkinWarlockFall_27: 21300054
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
